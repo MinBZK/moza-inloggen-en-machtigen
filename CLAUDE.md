@@ -12,9 +12,10 @@ Werkafspraken voor deze repo: de concept-roadmap inlog- en machtigingsmiddelen v
 - Lokaal met opmerkingen en inlog: `SITE_DIR=dist DATA_DIR=.data DEV_USER=voornaam.achternaam@rijksoverheid.nl python3 server.py`.
   Zonder server: `python3 -m http.server` in de map (opmerkingen staan dan uit).
 - Een push op `main` bouwt een image en rolt uit naar ZAD (project `mr-7qd`, workflow `deploy.yml`).
-- Werkafspraak: collega's werken via een branch en pull request. De beheerder pusht kleine wijzigingen
-  direct naar `main`; wijzigingen aan `eherkenning.html` gaan via een pull request.
-- Haal altijd eerst de laatste stand op (`git pull --rebase origin main`); er werken meer mensen en sessies aan.
+- Werkafspraak: elke wijziging krijgt standaard een eigen pull request, van iedereen (ook de beheerder, ook kleine
+  wijzigingen). Haal eerst main op (`git fetch origin`), maak een nieuwe branch vanaf `origin/main` en open een nieuwe PR.
+  Werk een bestaande PR alleen bij als daar uitdrukkelijk om gevraagd wordt. Niet direct naar `main` pushen.
+- Er werken meer mensen en sessies aan: begin daarom altijd vanaf de laatste stand van `origin/main`.
 
 ## Inloggen en openbare pagina's
 
