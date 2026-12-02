@@ -188,7 +188,7 @@
       <nldd-title size="4"><h2>Ontwerp</h2><p slot="supporting-text">De flow hangt af van hoe het platform is ontworpen. Kies het ontwerp dat je wilt bekijken.</p></nldd-title>
       <nldd-spacer size="12"></nldd-spacer>
       <nldd-segmented-control id="ontwerp-keuze" class="ontwerp-keuze" value="ontwerp-1" width="fit-content" aria-label="Ontwerp">
-        <nldd-segmented-control-item value="ontwerp-1" text="Ontwerp 1"></nldd-segmented-control-item>
+        <nldd-segmented-control-item value="ontwerp-1" text="MOZa dienstverlener-dienstbemiddelaar"></nldd-segmented-control-item>
         <nldd-segmented-control-item value="betaaloverzicht" text="Conform Mijnbetaaloverzicht"></nldd-segmented-control-item>
         <nldd-segmented-control-item value="souverein" text="Souverein"></nldd-segmented-control-item>
         <nldd-segmented-control-item value="niet-souverein" text="Niet souverein"></nldd-segmented-control-item>
@@ -839,7 +839,7 @@ document.querySelectorAll('.canvas').forEach(pannen);
    De flow hangt af van het ontwerp van het platform. Alleen een ontwerp met klaar: true heeft een uitgewerkte flow
    (NODES en EDGES hierboven); de andere tonen een plaatshouder. */
 const ONTWERPEN = {
-  'ontwerp-1': { naam: 'Ontwerp 1', klaar: true },
+  'ontwerp-1': { naam: 'MOZa dienstverlener-dienstbemiddelaar', klaar: true },
   betaaloverzicht: { naam: 'Conform Mijnbetaaloverzicht', klaar: false, uitleg: 'De flow volgt de opzet van Mijnbetaaloverzicht.' },
   souverein: { naam: 'Souverein', klaar: false, uitleg: 'De flow voor een souvereine opzet van het platform.' },
   'niet-souverein': { naam: 'Niet souverein', klaar: false, uitleg: 'De flow voor een niet-souvereine opzet van het platform.' },
