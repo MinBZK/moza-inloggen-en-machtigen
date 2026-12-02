@@ -194,6 +194,13 @@
         <nldd-segmented-control-item value="niet-souverein" text="Niet souverein"></nldd-segmented-control-item>
       </nldd-segmented-control>
       <nldd-spacer size="24"></nldd-spacer>
+      <nldd-title size="4"><h2>Dienstverlening</h2><p slot="supporting-text">Hoe een dienstverlener zijn diensten aanbiedt: volledig in MOZa, of door de ondernemer door te verwijzen naar de eigen site. Ter illustratie: de Belastingdienst.</p></nldd-title>
+      <nldd-spacer size="12"></nldd-spacer>
+      <nldd-segmented-control id="dv-keuze" class="dv-keuze" value="doorverwijzen" width="fit-content" aria-label="Dienstverlening">
+        <nldd-segmented-control-item value="naadloos" text="Naadloze ervaring"></nldd-segmented-control-item>
+        <nldd-segmented-control-item value="doorverwijzen" text="Doorverwijzen"></nldd-segmented-control-item>
+      </nldd-segmented-control>
+      <nldd-spacer size="24"></nldd-spacer>
       <nldd-container layout="wrap" gap="8">
         <nldd-button id="doorloop-start" appearance="primary" start-icon="desk-with-screen" text="Doorloop de flow (Shift+P)"></nldd-button>
       </nldd-container>
@@ -254,7 +261,7 @@
   <div id="dl-rechts">
     <div class="gs-kop"><div class="gs-stap" aria-hidden="true"></div><div class="gs-inlog" role="status"></div></div>
     <div class="gs-vlak" tabindex="0" aria-label="Scherm bij de actieve stap"></div>
-    <div class="gs-flowkop"><span>Waar je bent in de flow</span><div class="gs-flowacties"><nldd-segmented-control id="dl-ontwerp" class="ontwerp-keuze" size="sm" width="fit-content" aria-label="Ontwerp"></nldd-segmented-control><button type="button" class="gs-knop" data-dl="overzicht" title="Toets O">Hele flow (overzicht)</button></div></div>
+    <div class="gs-flowkop"><span>Waar je bent in de flow</span><div class="gs-flowacties"><nldd-segmented-control id="dl-ontwerp" class="ontwerp-keuze" size="sm" width="fit-content" aria-label="Ontwerp"></nldd-segmented-control><nldd-segmented-control id="dl-dv" class="dv-keuze" size="sm" width="fit-content" aria-label="Dienstverlening"></nldd-segmented-control><button type="button" class="gs-knop" data-dl="overzicht" title="Toets O">Hele flow (overzicht)</button></div></div>
     <div class="canvas" id="dl-flow" role="group" aria-label="Het gekozen pad door de flow, met de volgende keuzes"></div>
   </div>
 </div>
@@ -526,7 +533,7 @@ const NODES = {
     ],
     bron: 'Conceptscherm in de stijl van het MOZa-prototype.' },
   gebruik: { type: 'taak', col: 18.2, row: 2.5, groep: 'Dienstverlener', label: 'Dienst gebruiken', wie: 'de ondernemer, bij de dienstverlener', inlog: NAMENS,
-    context: 'De ondernemer regelt de zaak bij de dienstverlener.',
+    context: 'MOZa verwijst door: de ondernemer regelt de zaak op de site van de dienstverlener.',
     scherm: 'schermen/platform-m-gebruik.png',
     hotspots: [
       { x: 18.8, y: 68.1, b: 20.5, h: 7.3, naar: 'klaar', label: 'Verder bij de Belastingdienst' },
@@ -624,15 +631,15 @@ const NODES = {
     scherm: 'schermen/platform-bericht-vpb.png',
     prototype: 'https://toon.rijks.app/moza-regelrecht/moza-vragen/#/bericht/vpb-2027',
     bron: 'Scherm uit het prototype van het MOZa platform (moza-vragen).' },
-  actie: { type: 'taak', col: 16.2, row: 1, groep: 'Belastingdienst', label: 'Actie uitvoeren', wie: 'de ondernemer, bij de Belastingdienst', inlog: NAMENS,
-    context: 'Karin voert de actie uit die in het bericht staat, bijvoorbeeld een aangifte doen of gegevens aanvullen.',
-    punten: ['MOZa brengt Karin naar de Belastingdienst. Vraagt de actie een hoger inlogniveau, dan logt ze daar extra in.'],
+  actie: { type: 'taak', col: 16.2, row: 1, groep: 'Belastingdienst', label: 'Aanslag aanpassen bij de Belastingdienst', wie: 'de ondernemer, bij de Belastingdienst', inlog: NAMENS,
+    context: 'MOZa verwijst Karin door naar Mijn Belastingdienst Zakelijk. Daar past ze de voorlopige aanslag aan.',
+    punten: ['Karin verlaat MOZa en gaat verder op de site van de Belastingdienst.', 'Vraagt de wijziging een hoger inlogniveau, dan logt ze bij de Belastingdienst extra in.'],
     scherm: 'schermen/platform-m-actie.png',
     hotspots: [
       { x: 18.8, y: 67.7, b: 27.7, h: 7.4, naar: 'uitgevoerd', label: 'Aanslag aanpassen bij de Belastingdienst' },
     ],
     bron: 'Conceptscherm in de stijl van het MOZa-prototype.' },
-  uitgevoerd: { type: 'einde', col: 17.2, row: 1, groep: 'Belastingdienst', label: 'Actie uitgevoerd', wie: '', inlog: NAMENS,
+  uitgevoerd: { type: 'einde', col: 17.2, row: 1, groep: 'Belastingdienst', label: 'Aanslag aangepast', wie: '', inlog: NAMENS,
     context: 'Einde van deze route.' },
 };
 
@@ -853,6 +860,42 @@ const ONTWERPEN = {
 const ONTWERP_STD = 'ontwerp-1';
 let ontwerp = ONTWERP_STD;
 
+/* ---------------- dienstverlening ----------------
+   Doorverwijzen (de basis in NODES): MOZa brengt de ondernemer naar de site van de dienstverlener.
+   Naadloze ervaring: het aanbod van de dienstverlener zit volledig in MOZa. De velden hieronder vervangen dan die
+   van de stap; de lijnen blijven gelijk, dus een gekozen pad blijft geldig bij het wisselen. */
+const DIENSTVERLENING = { naadloos: 'Naadloze ervaring', doorverwijzen: 'Doorverwijzen' };
+const DV_STD = 'doorverwijzen';
+let dv = DV_STD;
+const ZONDER_SCHERM = { scherm: undefined, hotspots: undefined, prototype: undefined, bron: undefined, schermNotitie: 'Conceptscherm volgt' };
+const NAADLOOS = {
+  dienst: { context: 'Bijvoorbeeld de btw-aangifte. De Belastingdienst biedt die volledig aan in MOZa.',
+    varianten: { bilal: { context: 'Bilal start de loonaangifte in MOZa, de dienst waarvoor hij gemachtigd is.',
+      punten: ['MOZa toont alleen de diensten waarvoor Bilal gemachtigd is.'], ...ZONDER_SCHERM, prototype: null } } },
+  extra: { label: 'Hoger inlogniveau in MOZa', groep: 'MOZa', wie: 'de ondernemer, bij MOZa', inlog: ['bezig', 'Bezig met opnieuw inloggen'],
+    context: 'De dienst vraagt een hoger betrouwbaarheidsniveau dan waarmee de ondernemer is ingelogd. De ondernemer logt opnieuw in, maar blijft in MOZa.',
+    punten: ['MOZa vraagt het hogere niveau aan bij het inlogmiddel, bijvoorbeeld eHerkenning EH3.', 'Er is geen aparte inlog bij de Belastingdienst: die vertrouwt op wat MOZa doorgeeft over wie er inlogt en namens wie.'],
+    ...ZONDER_SCHERM },
+  gebruik: { label: 'Btw-aangifte doen in MOZa', groep: 'MOZa', wie: 'de ondernemer, in MOZa',
+    context: 'De ondernemer doet de btw-aangifte helemaal in MOZa. Het aanbod van de Belastingdienst zit in het platform; de ondernemer gaat niet naar een andere site.',
+    punten: ['MOZa haalt de gegevens op bij de Belastingdienst en stuurt de aangifte via een koppeling terug.', 'De Belastingdienst blijft verantwoordelijk voor de aangifte; MOZa is het loket.'],
+    ...ZONDER_SCHERM },
+  klaar: { groep: 'MOZa' },
+  actie: { label: 'Aanslag aanpassen in MOZa', groep: 'MOZa', wie: 'de ondernemer, in MOZa',
+    context: 'Karin past de voorlopige aanslag direct in MOZa aan, vanuit het bericht. Ze verlaat MOZa niet.',
+    punten: ['MOZa toont de aanslag en stuurt de wijziging via een koppeling naar de Belastingdienst.', 'Vraagt de wijziging een hoger inlogniveau, dan logt Karin opnieuw in, binnen MOZa.', 'De Belastingdienst blijft verantwoordelijk voor de aanslag; MOZa is het loket.'],
+    ...ZONDER_SCHERM },
+  uitgevoerd: { groep: 'MOZa' },
+};
+const DV_BASIS = Object.fromEntries(Object.keys(NAADLOOS).map(id => [id, { ...NODES[id] }]));
+function pasDienstverleningToe() {
+  for (const id in NAADLOOS) {
+    const n = NODES[id];
+    for (const k of Object.keys(n)) delete n[k];
+    Object.assign(n, DV_BASIS[id], dv === 'naadloos' ? NAADLOOS[id] : {});
+  }
+}
+
 /* ---------------- toestand ---------------- */
 let pad = [START];
 let open = false;
@@ -861,6 +904,9 @@ function leesHash() {
   const h = decodeURIComponent(location.hash.slice(1));
   const o = h.match(/ontwerp=([^&]+)/);
   ontwerp = o && ONTWERPEN[o[1]] ? o[1] : ONTWERP_STD;
+  const d = h.match(/dv=([^&]+)/);
+  dv = d && DIENSTVERLENING[d[1]] ? d[1] : DV_STD;
+  pasDienstverleningToe();
   const m = h.match(/pad=([^&]+)/);
   if (m && !ONTWERPEN[ontwerp].klaar) { pad = [START]; open = true; }
   else if (m) {
@@ -873,6 +919,7 @@ function leesHash() {
 function schrijfHash() {
   const delen = [];
   if (ontwerp !== ONTWERP_STD) delen.push('ontwerp=' + ontwerp);
+  if (dv !== DV_STD) delen.push('dv=' + dv);
   if (open) delen.push('pad=' + pad.join(','));
   history.replaceState(null, '', location.pathname + location.search + (delen.length ? '#' + delen.join('&') : ''));
 }
@@ -894,6 +941,7 @@ function sluit() {
   open = false;
   const zoek = new URLSearchParams(location.search); zoek.delete('presentatie');
   history.replaceState(null, '', location.pathname + (zoek.size ? '?' + zoek : ''));
+  schrijfHash();
   render();
   document.getElementById('doorloop-start').focus?.({ preventScroll: true });
 }
@@ -949,7 +997,7 @@ function renderPaneel() {
   const id = pad[pad.length - 1], n = knoopInPad(id), volgende = opties(id);
   const nietKiezen = alleOpties(id).filter(e => nietVoor(e)), wie = NODES[personaIn(pad)];
   const keuzes = n.type === 'keuze'
-    ? `<h3 class="att-kop">Maak een keuze</h3><div class="dl-keuzes">${volgende.map((e, i) =>
+    ? `<h3 class="att-kop">${n.systeem ? `Achter de schermen: ${esc(n.wie)} bepaalt` : 'Maak een keuze'}</h3><div class="dl-keuzes">${volgende.map((e, i) =>
         `<button type="button" data-kies="${e.to}"><b>${i + 1}</b><span>${esc(e.label)}${NODES[e.to].label !== e.label ? `<small>${esc(NODES[e.to].label)}</small>` : ''}</span></button>`).join('')}${nietKiezen.map(e =>
         `<button type="button" disabled aria-disabled="true"><b>-</b><span>${esc(e.label)}<small>${esc(nietVoor(e))}</small></span></button>`).join('')}</div>${nietKiezen.length ? `<p class="dl-hint">Gestippeld: ${nietKiezen.length === 1 ? 'deze keuze maakt' : 'deze keuzes maakt'} ${esc(wie.wie.split(' ')[0])} niet.</p>` : ''}`
     : '';
@@ -1106,7 +1154,7 @@ function renderOverzicht() {
   document.getElementById('keuzes').innerHTML = ids.filter(id => NODES[id].type === 'keuze').map(id => `
     <nldd-list-item href="#pad=${kortstePad(id).join(',')}">
       <nldd-spacer-cell size="12"></nldd-spacer-cell>
-      <nldd-icon-cell icon="git-branch" color="accent" size="20" vertical-alignment="top"></nldd-icon-cell>
+      <nldd-icon-cell icon="${NODES[id].systeem ? 'gear' : 'git-branch'}" color="accent" size="20" vertical-alignment="top"></nldd-icon-cell>
       <nldd-spacer-cell size="8"></nldd-spacer-cell>
       <nldd-text-cell text="**${esc(NODES[id].label)}**" supporting-text="${esc(uit(id).map(e => e.label).join(' / '))}"></nldd-text-cell>
       <nldd-icon-cell icon="chevron-right" color="secondary" size="20"></nldd-icon-cell>
@@ -1152,6 +1200,7 @@ function renderNietUitgewerkt() {
 function renderOntwerp() {
   const o = ONTWERPEN[ontwerp];
   document.querySelectorAll('.ontwerp-keuze').forEach(k => { if (k.value !== ontwerp) k.value = ontwerp; });
+  document.querySelectorAll('.dv-keuze').forEach(k => { if (k.value !== dv) k.value = dv; });
   paneel.querySelector('[data-dl="opnieuw"]').disabled = false;
   document.querySelector('#overzicht-titel h2').textContent = o.klaar ? 'De hele flow' : 'De hele flow: ' + o.naam;
   document.querySelector('#overzicht-titel p').hidden = !o.klaar;
@@ -1170,6 +1219,15 @@ document.querySelectorAll('.ontwerp-keuze').forEach(k => k.addEventListener('cha
   if (!ONTWERPEN[v] || v === ontwerp) return;
   ontwerp = v;
   if (open && ONTWERPEN[v].klaar) getekend = [];
+  schrijfHash(); render();
+}));
+// Dienstverlening: naadloos in MOZa of doorverwijzen. Ook boven de flow tijdens het doorlopen.
+document.getElementById('dl-dv').innerHTML = document.getElementById('dv-keuze').innerHTML;
+document.querySelectorAll('.dv-keuze').forEach(k => k.addEventListener('change', ev => {
+  const v = ev.detail?.value ?? ev.target.value;
+  if (!DIENSTVERLENING[v] || v === dv) return;
+  dv = v; pasDienstverleningToe();
+  if (open) getekend = [];
   schrijfHash(); render();
 }));
 
