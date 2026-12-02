@@ -25,6 +25,9 @@
     .bel-ai { background: #f1f3f6; color: #1a1a2e; border-bottom-left-radius: 4px; }
     .bel-ai ul { margin: 8px 0; padding-left: 1.2em; }
     .bron-link { display: inline-flex; gap: 8px; align-items: center; margin-top: 8px; padding: 8px 12px; border: 1px solid #c4ccd6; border-radius: 10px; background: #fff; color: #1a4fa0; font-weight: 600; }
+    .inbox-rij { display: grid; grid-template-columns: 220px 1fr auto; gap: 16px; padding: 14px 20px; border-bottom: 1px solid #eef0f3; font-size: 15px; color: #39424d; }
+    .inbox-rij.nieuw { background: #eef4fb; border-left: 4px solid #154273; }
+    .inbox-rij small { color: #66707c; }
     .qr { display: block; width: 220px; height: 220px; padding: 12px; border: 1px solid #d5dae1; border-radius: 12px; background: #fff; }
   </style>
 </head>
@@ -246,6 +249,41 @@
     andergeen: () => titel('Kies een andere route', '', 'MijnOverheid Zakelijk') + `
       <nldd-banner variant="warning" icon="exclamation-triangle" text="We vinden geen machtiging van een andere onderneming" supporting-text="U logde in als gemachtigde voor een andere onderneming, maar geen andere onderneming heeft u gemachtigd."></nldd-banner>
       <nldd-spacer size="24"></nldd-spacer>` + tekst('<p>Regelt u iets voor uw eigen onderneming of uw werkgever? Log dan opnieuw in en kies bij "Voor wie logt u in?" voor <strong>Eenmanszaak</strong> of <strong>Bedrijf of organisatie</strong>.</p>') + knoppen(knop('Opnieuw inloggen', 'opnieuw'), knop('Uitloggen', 'uit', 'secondary')),
+    // Voor het inloggen: situatieschetsen (geen scherm van een organisatie) en de e-mail in de inbox
+    sitpersonas: () => titel('Wie gaat er aan de slag?', 'Drie persona\'s uit de klantreizen van MOZa. Kies er een om de flow vanuit die persoon te volgen.', 'Situatie') + `
+      <nldd-container layout="grid" column-count="3" gap="16">
+        ${[['karin', 'Karin Jansen', 'Eigenaar-directeur van Koffiezaak Noon, met personeel. Machtigt haar werknemers.'],
+           ['yassin', 'Yassin Amrani', 'Zzp\'er met een eenmanszaak zonder personeel. Regelt alles zelf.'],
+           ['bilal', 'Bilal Yılmaz', 'Werknemer van Karin. Gemachtigd voor ziekmelden en iemand aannemen.']].map(([id, naam, wat]) => `
+        <nldd-box background="tinted" data-keuze="${id}"><nldd-container padding="16" gap="12">
+          <img src="../../avatars/${id}.svg" alt="" width="72" height="72" style="border-radius:50%">
+          <nldd-title size="5"><h2>${naam}</h2><p slot="supporting-text">${wat}</p></nldd-title>
+        </nldd-container></nldd-box>`).join('')}
+      </nldd-container>`,
+    sitaanleiding: () => titel('Wat wil de ondernemer regelen met de overheid?', 'Drie aanleidingen', 'Situatie') + `
+      <nldd-list appearance="box-base" aria-label="Aanleidingen">
+        ${rij('envelope', '**Bericht van de Belastingdienst**', 'Er komt een e-mail binnen: er staat een bericht klaar.', 'bericht')}
+        ${rij('person', '**Werknemer ziek melden**', 'Een werknemer is bijna 6 weken ziek en moet ziek gemeld worden bij UWV.', 'ziek')}
+        ${rij('add-user', '**Iemand aannemen**', 'De onderneming wil iemand aannemen met een afstand tot de arbeidsmarkt.', 'aannemen')}
+      </nldd-list>`,
+    inbox: () => `
+      <div class="mail">
+        <div class="mail-kop"><b>Inbox</b></div>
+        <div class="mail-body" style="padding:0">
+          ${[['MijnOverheid Zakelijk', 'U hebt een nieuw bericht van de Belastingdienst', '09:12', true],
+             ['Groothandel Bonen & Co', 'Uw bestelling is onderweg', 'gisteren', false],
+             ['Kamer van Koophandel', 'Nieuwsbrief ondernemen: december', 'ma', false]].map(([van, ond, tijd, nieuw]) => `
+          <div class="inbox-rij${nieuw ? ' nieuw' : ''}"${nieuw ? ' data-keuze="open"' : ''}><span>${nieuw ? '<b>' + van + '</b>' : van}</span><span>${nieuw ? '<b>' + ond + '</b>' : ond}</span><small>${tijd}</small></div>`).join('')}
+        </div>
+      </div>`,
+    sitaannemen: () => titel('Iemand aannemen', 'De ondernemer oriënteert zich', 'Situatie') + tekst(`
+      <p>De onderneming groeit. De ondernemer wil iemand aannemen met een afstand tot de arbeidsmarkt, maar weet niet welke regelingen er zijn en wat het kost of oplevert.</p>
+      <p>Waar te beginnen? De ondernemer gaat eerst zoeken.</p>`) + knoppen(knop('Ga zoeken', 'zoeken')),
+    sitzoeken: () => titel('Hoe zoekt de ondernemer?', 'Iemand aannemen met een afstand tot de arbeidsmarkt', 'Situatie') + `
+      <nldd-list appearance="box-base" aria-label="Zoeken">
+        ${rij('magnifier', '**Zoekmachine**', 'De vraag intypen in een zoekmachine.', 'zoekmachine')}
+        ${rij('sparkles', '**AI-assistent**', 'De vraag stellen aan een AI-assistent.', 'aitool')}
+      </nldd-list>`,
     actie: () => doorgeven('Bakkerij De Korenschoof B.V.', 'Voorlopige aanslag aanpassen', 'Uit het bericht van de Belastingdienst van 26 november.', ['Verwacht u een duidelijk hogere of lagere winst over 2027? Dan kunt u de voorlopige aanslag laten aanpassen.', 'Zo voorkomt u dat u later veel moet bijbetalen of lang op een teruggave wacht.'], 'Aanslag aanpassen bij de Belastingdienst'),
     machtigen: () => titel('Iemand machtigen', 'Geef iemand toestemming om namens uw onderneming te handelen.', 'Bakkerij De Korenschoof B.V.') + `
       <nldd-container gap="16">
@@ -296,7 +334,7 @@
   const s = new URLSearchParams(location.search).get('s') || 'email';
   document.getElementById('inhoud').innerHTML = SCHERMEN[s]();
   // Schermen van de Belastingdienst zelf (doorverwijzen): niet de footer van MijnOverheid Zakelijk
-  const SITE = { bd: 'Mijn Belastingdienst Zakelijk', uwv: 'Werkgeversportaal UWV' };
+  const SITE = { bd: 'Mijn Belastingdienst Zakelijk', uwv: 'Werkgeversportaal UWV', sit: 'Situatieschets', inbox: 'E-mail', email: 'E-mail' };
   const site = Object.keys(SITE).find(k => s.startsWith(k));
   if (site) document.querySelector('nldd-page-footer-legal-bar-item[slot="start"]').setAttribute('text', SITE[site]);
   customElements.whenDefined('nldd-text-field').then(() => { const w = document.getElementById('wie'); if (w) w.value = 'Bilal Yılmaz'; const t = document.getElementById('toelichting'); if (t) t.value = 'Graag doe ik dit ook voor u.'; const zd = document.getElementById('ziekdag'); if (zd) zd.value = ZIEK.sinds; const wi = document.getElementById('winst'); if (wi) wi.value = '€ 180.000'; const re = document.getElementById('reden'); if (re) re.value = 'Lagere omzet door verbouwing in het voorjaar'; });
