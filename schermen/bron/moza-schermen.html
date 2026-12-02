@@ -236,6 +236,16 @@
     uwvziekverstuurd: () => titel('Ziekmelding verstuurd', ZIEK.naam, `Werkgeversportaal UWV · ${ORG}`) + `
       <nldd-banner variant="success" icon="check-mark" text="We hebben uw ziekmelding ontvangen" supporting-text="Ontvangen op 2 december 2026 om 10:14."></nldd-banner>
       <nldd-spacer size="24"></nldd-spacer>` + ziekOverzicht() + knoppen(knop('Terug naar MijnOverheid Zakelijk', 'terug'), knop('Ontvangstbewijs downloaden', 'download', 'secondary')),
+    // Verkeerde route gekozen bij "Voor wie logt u in?": MOZa legt uit en wijst de weg
+    fiscaalniet: () => titel('Kies een andere route', 'Ingelogd als fiscale eenheid', 'MijnOverheid Zakelijk') + `
+      <nldd-banner variant="warning" icon="exclamation-triangle" text="Dit regelt u niet als fiscale eenheid" supporting-text="Een fiscale eenheid gaat alleen over belastingen, zoals btw en vennootschapsbelasting. Ziekmelden en iemand aannemen horen bij de onderneming zelf."></nldd-banner>
+      <nldd-spacer size="24"></nldd-spacer>` + tekst('<p>Log opnieuw in. Kies bij "Voor wie logt u in?" voor uw onderneming zelf: <strong>Bedrijf of organisatie</strong>.</p>') + knoppen(knop('Opnieuw inloggen', 'opnieuw'), knop('Uitloggen', 'uit', 'secondary')),
+    fiscaalgeen: () => titel('Kies een andere route', '', 'MijnOverheid Zakelijk') + `
+      <nldd-banner variant="warning" icon="exclamation-triangle" text="We vinden geen fiscale eenheid" supporting-text="U bent met eHerkenning ingelogd, maar u mag niet handelen namens een fiscale eenheid."></nldd-banner>
+      <nldd-spacer size="24"></nldd-spacer>` + tekst('<p>Log opnieuw in. Kies bij "Voor wie logt u in?" voor uw eigen onderneming, bijvoorbeeld <strong>Eenmanszaak</strong>.</p>') + knoppen(knop('Opnieuw inloggen', 'opnieuw'), knop('Uitloggen', 'uit', 'secondary')),
+    andergeen: () => titel('Kies een andere route', '', 'MijnOverheid Zakelijk') + `
+      <nldd-banner variant="warning" icon="exclamation-triangle" text="We vinden geen machtiging van een andere onderneming" supporting-text="U logde in als gemachtigde voor een andere onderneming, maar geen andere onderneming heeft u gemachtigd."></nldd-banner>
+      <nldd-spacer size="24"></nldd-spacer>` + tekst('<p>Regelt u iets voor uw eigen onderneming of uw werkgever? Log dan opnieuw in en kies bij "Voor wie logt u in?" voor <strong>Eenmanszaak</strong> of <strong>Bedrijf of organisatie</strong>.</p>') + knoppen(knop('Opnieuw inloggen', 'opnieuw'), knop('Uitloggen', 'uit', 'secondary')),
     actie: () => doorgeven('Bakkerij De Korenschoof B.V.', 'Voorlopige aanslag aanpassen', 'Uit het bericht van de Belastingdienst van 26 november.', ['Verwacht u een duidelijk hogere of lagere winst over 2027? Dan kunt u de voorlopige aanslag laten aanpassen.', 'Zo voorkomt u dat u later veel moet bijbetalen of lang op een teruggave wacht.'], 'Aanslag aanpassen bij de Belastingdienst'),
     machtigen: () => titel('Iemand machtigen', 'Geef iemand toestemming om namens uw onderneming te handelen.', 'Bakkerij De Korenschoof B.V.') + `
       <nldd-container gap="16">
