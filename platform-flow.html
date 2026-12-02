@@ -370,7 +370,7 @@ const NODES = {
     bron: 'Conceptscherm van MOZa, het vervolg op "Voor wie logt u in?". Alleen de middelen die bij dit segment passen.' },
   middelB: { type: 'keuze', col: 7.3, row: 3.5, groep: 'MOZa', label: 'Bedrijf: waarmee inloggen?', wie: 'vennoot, bestuurder of medewerker', inlog: ['bezig', 'Bezig met inloggen'],
     context: 'De ondernemer logt in voor een bedrijf of organisatie, zoals een vof, maatschap, bv of nv.',
-    punten: ['Inloggen namens het bedrijf met eHerkenning, of met de persoonlijke wallet en een bevoegdheid uit de European Business Wallet (EBW).', 'Met DigiD of alleen de persoonlijke wallet wordt de ondernemer niet herkend voor MOZa: bij een machtigingenstructuur moet de bevoegdheid uit eHerkenning of de EBW komen.'],
+    punten: ['Inloggen namens het bedrijf met eHerkenning, of met de persoonlijke wallet en een bevoegdheid uit de European Business Wallet (EBW).', 'De gebruiker kan ook DigiD of alleen de persoonlijke wallet kiezen. Pas na het ophalen bij KVK blijkt dan dat MOZa de gebruiker niet herkent: bij een machtigingenstructuur moet de bevoegdheid uit eHerkenning of de EBW komen.'],
     scherm: 'schermen/platform-inlogmiddel-bedrijf.png',
     hotspots: [
       { x: 19.1, y: 37.9, b: 61.9, h: 11.2, naar: 'ehB', label: 'eHerkenning' },
@@ -711,12 +711,11 @@ const EDGES = [
   ['segment', 'middelA', 'Andere onderneming', null, null, null, { yassin: 'Yassin regelt alleen zaken voor zijn eigen eenmanszaak.', bilal: 'Bilal logt in voor zijn eigen werkgever, Koffiezaak Noon.' }],
   ['middelE', 'digid', 'DigiD'], ['middelE', 'ehE', 'eHerkenning'], ['middelE', 'wallet', 'Wallet'],
   ['middelB', 'ehB', 'eHerkenning'], ['middelB', 'ebwB', 'Wallet + EBW'],
-  // Bij een bedrijf met een machtigingenstructuur: zichtbaar, maar voor niemand te kiezen ('*'); niet in het overzicht getekend
-  ['middelB', 'digid', 'DigiD', null, null, null, { '*': 'Met DigiD wordt u niet herkend voor MOZa: de bevoegdheid binnen de machtigingenstructuur staat niet in DigiD.' }],
-  ['middelB', 'wallet', 'Alleen persoonlijke wallet', null, null, null, { '*': 'Alleen de persoonlijke wallet is niet genoeg: de bevoegdheid of machtiging komt uit de EBW. Kies Wallet + EBW.' }],
+  // Ook bij een bedrijf kan de gebruiker DigiD of alleen de wallet proberen: MOZa merkt pas na het ophalen bij KVK dat dat niet werkt
+  ['middelB', 'digid', 'DigiD'], ['middelB', 'wallet', 'Alleen persoonlijke wallet'],
   ['middelA', 'ehA', 'eHerkenning'], ['middelA', 'ebwA', 'Wallet + EBW'],
   ['digid', 'aantal'],
-  ['aantal', 'kies', 'Meerdere'], ['aantal', 'samen', 'Eén', [[9.7, -0.55], [13.2, -0.55]]], ['aantal', 'geen', 'Geen'], ['geen', 'anderMiddel'],
+  ['aantal', 'kies', 'Meerdere', null, null, null, { karin: 'MOZa haalt de gegevens op bij KVK, maar herkent Karin met alleen haar BSN niet voor Koffiezaak Noon: die werkt met een machtigingenstructuur.', bilal: 'MOZa haalt de gegevens op bij KVK, maar Bilal staat als werknemer niet in het Handelsregister. Zijn machtiging staat in eHerkenning of de EBW.' }], ['aantal', 'samen', 'Eén', [[9.7, -0.55], [13.2, -0.55]], null, null, { karin: 'MOZa haalt de gegevens op bij KVK, maar herkent Karin met alleen haar BSN niet voor Koffiezaak Noon: die werkt met een machtigingenstructuur.', bilal: 'MOZa haalt de gegevens op bij KVK, maar Bilal staat als werknemer niet in het Handelsregister. Zijn machtiging staat in eHerkenning of de EBW.' }], ['aantal', 'geen', 'Geen'], ['geen', 'anderMiddel'],
   ['kies', 'samen'], ['kies', 'anderMiddel', 'Gezamenlijk bevoegd'], ['anderMiddel', 'ehKies', 'eHerkenning'], ['anderMiddel', 'ebwKies', 'Wallet + EBW'], ['ehKies', 'samen'], ['ebwKies', 'samen'], ['wallet', 'aantal'],
   ['ehE', 'samen'], ['ehB', 'samen'], ['ebwB', 'samen'], ['ehF', 'samen'], ['ehA', 'samen'], ['ebwA', 'samen'],
   ['samen', 'doel', null, null, null, 'aannemen'],
