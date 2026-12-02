@@ -131,6 +131,78 @@
       <nldd-banner variant="accent" icon="info-circle" text="Deze dienst vraagt inlogniveau EH3" supporting-text="U bent ingelogd op een lager niveau. Log bij de Belastingdienst opnieuw in met eHerkenning op niveau EH3 of hoger."></nldd-banner>
       <nldd-spacer size="24"></nldd-spacer>` + tekst('<p>Na het inloggen gaat u direct verder met de btw-aangifte. U hoeft de onderneming niet opnieuw te kiezen.</p>') + knoppen(knop('Inloggen met eHerkenning', 'verder', 'primary', 'arrow-right-out-bucket'), knop('Annuleren', 'terug', 'secondary')),
     gebruik: () => doorgeven('Bakkerij De Korenschoof B.V.', 'Btw-aangifte 3e kwartaal doen', 'Dit regelt u bij de Belastingdienst.', ['Controleer de omzet die uw kassa heeft doorgegeven.', 'Vul de voorbelasting aan.', 'Verstuur de aangifte vóór 23 december.'], 'Verder bij de Belastingdienst'),
+    // Naadloze ervaring: de btw-aangifte van de Belastingdienst, maar helemaal in MijnOverheid Zakelijk.
+    // Opbouw en rubrieken afgeleid van de btw-aangifte in Mijn Belastingdienst Zakelijk.
+    btwaangifte: () => `<nldd-link size="sm" href="#" start-icon="chevron-left" text="Overzicht"></nldd-link><nldd-spacer size="16"></nldd-spacer>` +
+      titel('Btw-aangifte 3e kwartaal 2026', '1 juli tot en met 30 september 2026 · uiterlijk 23 december', ORG) + `
+      <nldd-banner variant="neutral" size="sm" icon="info-circle" text="Een dienst van de Belastingdienst" supporting-text="U doet de aangifte hier in MijnOverheid Zakelijk. Wij sturen hem namens u naar de Belastingdienst."></nldd-banner>
+      <nldd-spacer size="24"></nldd-spacer>
+      <nldd-title size="5"><h2>1. Prestaties binnenland</h2><p slot="supporting-text">Ingevuld met de omzet die uw kassa heeft doorgegeven.</p></nldd-title>
+      <nldd-spacer size="8"></nldd-spacer>
+      <nldd-list appearance="box-base" aria-label="Prestaties binnenland">
+        ${[['1a', 'Leveringen/diensten belast met hoog tarief', '€ 84.250', '€ 17.693'], ['1b', 'Leveringen/diensten belast met laag tarief', '€ 31.400', '€ 2.826'], ['1e', 'Leveringen/diensten belast met 0% of niet bij u belast', '€ 0', '']].map(([r, t, o, b]) => `
+        <nldd-list-item><nldd-spacer-cell size="12"></nldd-spacer-cell><nldd-text-cell width="40px" color="secondary" text="${r}"></nldd-text-cell><nldd-text-cell text="${t}"></nldd-text-cell><nldd-text-cell width="100px" text="${o}"></nldd-text-cell><nldd-text-cell width="90px" text="${b ? `**${b}**` : ''}"></nldd-text-cell></nldd-list-item>`).join('')}
+      </nldd-list>
+      <nldd-spacer size="24"></nldd-spacer>
+      <nldd-title size="5"><h2>5. Voorbelasting en totaal</h2></nldd-title>
+      <nldd-spacer size="8"></nldd-spacer>
+      <nldd-list appearance="box-base" aria-label="Voorbelasting en totaal">
+        ${[['5a', 'Verschuldigde omzetbelasting', '€ 20.519'], ['5b', 'Voorbelasting (aangevuld door u)', '€ 9.874'], ['5g', 'Totaal te betalen', '€ 10.645']].map(([r, t, b]) => `
+        <nldd-list-item><nldd-spacer-cell size="12"></nldd-spacer-cell><nldd-text-cell width="40px" color="secondary" text="${r}"></nldd-text-cell><nldd-text-cell text="${r === '5g' ? `**${t}**` : t}"></nldd-text-cell><nldd-text-cell width="90px" text="**${b}**"></nldd-text-cell></nldd-list-item>`).join('')}
+      </nldd-list>
+      <nldd-spacer size="24"></nldd-spacer>` + knoppen(knop('Aangifte versturen', 'verder'), knop('Opslaan en later verder', 'later', 'secondary')),
+    btwverstuurd: () => `<nldd-link size="sm" href="#" start-icon="chevron-left" text="Overzicht"></nldd-link><nldd-spacer size="16"></nldd-spacer>` +
+      titel('Aangifte verstuurd', 'Btw-aangifte 3e kwartaal 2026', ORG) + `
+      <nldd-banner variant="success" icon="check-mark" text="De Belastingdienst heeft uw aangifte ontvangen" supporting-text="Ontvangen op 2 december 2026 om 14:32. U vindt de aangifte en het ontvangstbewijs in uw dossier."></nldd-banner>
+      <nldd-spacer size="24"></nldd-spacer>
+      <nldd-list appearance="box-base" aria-label="Aangifte">
+        ${[['Aangifte', 'Omzetbelasting, 3e kwartaal 2026'], ['Btw-identificatienummer', 'NL001234567B01'], ['Te betalen', '€ 10.645'], ['Betalen vóór', '23 december 2026'], ['Betalingskenmerk', '1234 5678 9012 3456']].map(([k, v]) => `
+        <nldd-list-item><nldd-spacer-cell size="12"></nldd-spacer-cell><nldd-text-cell width="220px" color="secondary" text="${k}"></nldd-text-cell><nldd-text-cell text="**${v}**"></nldd-text-cell></nldd-list-item>`).join('')}
+      </nldd-list>
+      <nldd-spacer size="24"></nldd-spacer>` + knoppen(knop('Nu betalen', 'betalen'), knop('Naar het overzicht', 'klaar', 'secondary')),
+    // Doorverwijzen: de ondernemer is ingelogd bij de Belastingdienst en gaat daar verder (footer: Mijn Belastingdienst Zakelijk)
+    bdaangifte: () => titel('Btw-aangifte 3e kwartaal 2026', '1 juli tot en met 30 september 2026 · uiterlijk 23 december', `Mijn Belastingdienst Zakelijk · ${ORG}`) + `
+      <nldd-title size="5"><h2>1. Prestaties binnenland</h2></nldd-title>
+      <nldd-spacer size="8"></nldd-spacer>
+      <nldd-list appearance="box-base" aria-label="Prestaties binnenland">
+        ${[['1a', 'Leveringen/diensten belast met hoog tarief', '€ 84.250', '€ 17.693'], ['1b', 'Leveringen/diensten belast met laag tarief', '€ 31.400', '€ 2.826'], ['1e', 'Leveringen/diensten belast met 0% of niet bij u belast', '€ 0', '']].map(([r, t, o, b]) => `
+        <nldd-list-item><nldd-spacer-cell size="12"></nldd-spacer-cell><nldd-text-cell width="40px" color="secondary" text="${r}"></nldd-text-cell><nldd-text-cell text="${t}"></nldd-text-cell><nldd-text-cell width="100px" text="${o}"></nldd-text-cell><nldd-text-cell width="90px" text="${b ? `**${b}**` : ''}"></nldd-text-cell></nldd-list-item>`).join('')}
+      </nldd-list>
+      <nldd-spacer size="24"></nldd-spacer>
+      <nldd-title size="5"><h2>5. Voorbelasting en totaal</h2></nldd-title>
+      <nldd-spacer size="8"></nldd-spacer>
+      <nldd-list appearance="box-base" aria-label="Voorbelasting en totaal">
+        ${[['5a', 'Verschuldigde omzetbelasting', '€ 20.519'], ['5b', 'Voorbelasting', '€ 9.874'], ['5g', 'Totaal te betalen', '€ 10.645']].map(([r, t, b]) => `
+        <nldd-list-item><nldd-spacer-cell size="12"></nldd-spacer-cell><nldd-text-cell width="40px" color="secondary" text="${r}"></nldd-text-cell><nldd-text-cell text="${r === '5g' ? `**${t}**` : t}"></nldd-text-cell><nldd-text-cell width="90px" text="**${b}**"></nldd-text-cell></nldd-list-item>`).join('')}
+      </nldd-list>
+      <nldd-spacer size="24"></nldd-spacer>` + knoppen(knop('Aangifte versturen', 'verder'), knop('Opslaan en later verder', 'later', 'secondary')),
+    bdverstuurd: () => titel('Aangifte verstuurd', 'Btw-aangifte 3e kwartaal 2026', `Mijn Belastingdienst Zakelijk · ${ORG}`) + `
+      <nldd-banner variant="success" icon="check-mark" text="We hebben uw aangifte ontvangen" supporting-text="Ontvangen op 2 december 2026 om 14:32. U betaalt € 10.645 vóór 23 december 2026."></nldd-banner>
+      <nldd-spacer size="24"></nldd-spacer>
+      <nldd-list appearance="box-base" aria-label="Aangifte">
+        ${[['Aangifte', 'Omzetbelasting, 3e kwartaal 2026'], ['Te betalen', '€ 10.645'], ['Betalingskenmerk', '1234 5678 9012 3456']].map(([k, v]) => `
+        <nldd-list-item><nldd-spacer-cell size="12"></nldd-spacer-cell><nldd-text-cell width="220px" color="secondary" text="${k}"></nldd-text-cell><nldd-text-cell text="**${v}**"></nldd-text-cell></nldd-list-item>`).join('')}
+      </nldd-list>
+      <nldd-spacer size="24"></nldd-spacer>` + knoppen(knop('Terug naar MijnOverheid Zakelijk', 'terug'), knop('Ontvangstbewijs downloaden', 'download', 'secondary')),
+    bdaanslag: () => titel('Voorlopige aanslag 2027 wijzigen', 'Vennootschapsbelasting · aanslagnummer 0012.34.567.V.27.01', `Mijn Belastingdienst Zakelijk · ${ORG}`) + `
+      <nldd-list appearance="box-base" aria-label="Huidige aanslag">
+        ${[['Belastbaar bedrag nu', '€ 240.000'], ['Voorlopige aanslag nu', '€ 46.900']].map(([k, v]) => `
+        <nldd-list-item><nldd-spacer-cell size="12"></nldd-spacer-cell><nldd-text-cell width="260px" color="secondary" text="${k}"></nldd-text-cell><nldd-text-cell text="**${v}**"></nldd-text-cell></nldd-list-item>`).join('')}
+      </nldd-list>
+      <nldd-spacer size="24"></nldd-spacer>
+      <nldd-container gap="16">
+        <nldd-form-field label="Verwachte belastbare winst over 2027"><nldd-text-field id="winst"></nldd-text-field></nldd-form-field>
+        <nldd-form-field label="Reden van de wijziging" optional><nldd-text-field id="reden"></nldd-text-field></nldd-form-field>
+      </nldd-container>
+      <nldd-spacer size="24"></nldd-spacer>` + knoppen(knop('Wijziging versturen', 'verder'), knop('Annuleren', 'terug', 'secondary')),
+    bdaanslagverstuurd: () => titel('Wijziging verstuurd', 'Voorlopige aanslag vennootschapsbelasting 2027', `Mijn Belastingdienst Zakelijk · ${ORG}`) + `
+      <nldd-banner variant="success" icon="check-mark" text="We hebben uw wijziging ontvangen" supporting-text="U krijgt binnen 8 weken een nieuwe voorlopige aanslag. Die staat ook in uw berichten."></nldd-banner>
+      <nldd-spacer size="24"></nldd-spacer>
+      <nldd-list appearance="box-base" aria-label="Wijziging">
+        ${[['Verwachte belastbare winst', '€ 180.000'], ['Ontvangen op', '2 december 2026']].map(([k, v]) => `
+        <nldd-list-item><nldd-spacer-cell size="12"></nldd-spacer-cell><nldd-text-cell width="260px" color="secondary" text="${k}"></nldd-text-cell><nldd-text-cell text="**${v}**"></nldd-text-cell></nldd-list-item>`).join('')}
+      </nldd-list>
+      <nldd-spacer size="24"></nldd-spacer>` + knoppen(knop('Terug naar MijnOverheid Zakelijk', 'terug'), knop('Bevestiging downloaden', 'download', 'secondary')),
     actie: () => doorgeven('Bakkerij De Korenschoof B.V.', 'Voorlopige aanslag aanpassen', 'Uit het bericht van de Belastingdienst van 26 november.', ['Verwacht u een duidelijk hogere of lagere winst over 2027? Dan kunt u de voorlopige aanslag laten aanpassen.', 'Zo voorkomt u dat u later veel moet bijbetalen of lang op een teruggave wacht.'], 'Aanslag aanpassen bij de Belastingdienst'),
     machtigen: () => titel('Iemand machtigen', 'Geef iemand toestemming om namens uw onderneming te handelen.', 'Bakkerij De Korenschoof B.V.') + `
       <nldd-container gap="16">
@@ -180,7 +252,9 @@
   };
   const s = new URLSearchParams(location.search).get('s') || 'email';
   document.getElementById('inhoud').innerHTML = SCHERMEN[s]();
-  customElements.whenDefined('nldd-text-field').then(() => { const w = document.getElementById('wie'); if (w) w.value = 'Bilal Yılmaz'; const t = document.getElementById('toelichting'); if (t) t.value = 'Graag doe ik dit ook voor u.'; });
+  // Schermen van de Belastingdienst zelf (doorverwijzen): niet de footer van MijnOverheid Zakelijk
+  if (s.startsWith('bd')) document.querySelector('nldd-page-footer-legal-bar-item[slot="start"]').setAttribute('text', 'Mijn Belastingdienst Zakelijk');
+  customElements.whenDefined('nldd-text-field').then(() => { const w = document.getElementById('wie'); if (w) w.value = 'Bilal Yılmaz'; const t = document.getElementById('toelichting'); if (t) t.value = 'Graag doe ik dit ook voor u.'; const wi = document.getElementById('winst'); if (wi) wi.value = '€ 180.000'; const re = document.getElementById('reden'); if (re) re.value = 'Lagere omzet door verbouwing in het voorjaar'; });
 </script>
 </body>
 </html>
