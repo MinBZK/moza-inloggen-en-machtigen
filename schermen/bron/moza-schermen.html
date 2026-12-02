@@ -69,7 +69,7 @@
 
   // Gemachtigde met beperkte machtigingen: Bilal, werknemer
   const GEM = {
-    werknemer: { naam: 'Bilal Yılmaz', rol: 'Werknemer', taak: 'Loonaangifte november doen', dienst: 'Loonaangifte doen', datum: 'vóór 31 december', ander: 'Btw-aangifte doen', mist: 'Btw-aangifte, berichten van de Belastingdienst en machtigingen' },
+    werknemer: { naam: 'Bilal Yılmaz', rol: 'Werknemer', taak: 'Ziekmelding doorgeven', dienst: 'Ziekmelden en iemand aannemen', datum: 'uiterlijk in de 6e ziekteweek', bij: 'UWV', ander: 'Btw-aangifte doen', mist: 'Btw-aangifte, loonaangifte, berichten van de Belastingdienst en machtigingen' },
   };
   const g = GEM[new URLSearchParams(location.search).get('wie')] || GEM.werknemer;
   const ORG = 'Bakkerij De Korenschoof B.V.';
@@ -234,7 +234,7 @@
       <nldd-spacer size="24"></nldd-spacer>
       <nldd-title size="4"><h2>Uw taken</h2></nldd-title>
       <nldd-spacer size="12"></nldd-spacer>
-      <nldd-list appearance="box-base" aria-label="Uw taken">${rij('check-list', `**${g.taak}**`, `Belastingdienst · ${g.datum}`, 'taak')}</nldd-list>
+      <nldd-list appearance="box-base" aria-label="Uw taken">${rij('check-list', `**${g.taak}**`, `${g.bij || 'Belastingdienst'} · ${g.datum}`, 'taak')}</nldd-list>
       <nldd-spacer size="32"></nldd-spacer>
       <nldd-title size="4"><h2>Niet zichtbaar voor u</h2><p slot="supporting-text">${g.mist}.</p></nldd-title>
       <nldd-spacer size="12"></nldd-spacer>
