@@ -751,7 +751,13 @@ function knoop(id, x, y, stijl, extra = '', cls = '') {
     const h = HALF[n.type][1];
     const kleur = stijl === 'spook' ? '#8a8f96' : n.type === 'keuze' ? '#b46504' : '#7a4f8c';
     // Keuze: één pad dat zich splitst in twee richtingen. Samenkomst: twee paden die samen verder gaan.
-    const icoon = n.type === 'keuze'
+    // Achter de schermen (systeem): geen keuze van de ondernemer maar een technische beslissing, dus een tandwiel.
+    const tand = Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4, c = Math.cos(a), s = Math.sin(a);
+      return `M${(x + 6.5 * c).toFixed(1)} ${(y + 6.5 * s).toFixed(1)}L${(x + 10 * c).toFixed(1)} ${(y + 10 * s).toFixed(1)}`; }).join('');
+    const icoon = n.type === 'keuze' && n.systeem
+      ? `<circle cx="${x}" cy="${y}" r="6.5" fill="none" stroke="${kleur}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="2.2" fill="${kleur}"/>` +
+        `<path d="${tand}" fill="none" stroke="${kleur}" stroke-width="3"/>`
+      : n.type === 'keuze'
       ? `<path d="M${x - 12} ${y}H${x - 4}L${x + 4} ${y - 7}M${x - 4} ${y}L${x + 4} ${y + 7}" fill="none" stroke="${kleur}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` +
         `<path d="M${x + 9} ${y - 10}L${x + 2} ${y - 9.5}L${x + 7} ${y - 3.5}ZM${x + 9} ${y + 10}L${x + 2} ${y + 9.5}L${x + 7} ${y + 3.5}Z" fill="${kleur}"/>`
       : `<path d="M${x - 9} ${y - 7}L${x - 2} ${y}L${x - 9} ${y + 7}M${x - 2} ${y}H${x + 5}" fill="none" stroke="${kleur}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` +
