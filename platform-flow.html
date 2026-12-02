@@ -103,6 +103,10 @@
     /* Hotspots: klikbare keuzevlakken op de schermafbeelding. Bij bewegen over het scherm lichten ze op;
        bij het openen van de stap knipperen ze één keer, zodat je ziet waar je kunt kiezen. */
     .gs-scherm { position: relative; }
+    /* Kleurstrook boven het scherm: in welke omgeving je bent (MOZa, Belastingdienst, UWV, ...). Kleuren uit de rijkshuisstijl. */
+    .gs-omgeving { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 7px 14px;
+      background: var(--omg); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .02em; }
+    .gs-omgeving span { font-weight: 400; opacity: .85; }
     .gs-hotspot { position: absolute; box-sizing: border-box; padding: 0; margin: 0; border: 2px dashed transparent; border-radius: 8px;
       background: transparent; cursor: pointer; transition: background-color .2s ease, border-color .2s ease;
       animation: hotspot-hint 1.2s ease .7s 2; }
@@ -311,18 +315,18 @@ const NODES = {
     scherm: 'schermen/platform-sit-aanleiding.png',
     hotspots: [{ x: 19.1, y: 38.6, b: 61.9, h: 11.2, naar: 'bericht', label: 'Bericht van de Belastingdienst' }, { x: 19.1, y: 49.8, b: 61.9, h: 11.2, naar: 'ziek', label: 'Werknemer ziek melden' }, { x: 19.1, y: 61.1, b: 61.9, h: 11, naar: 'aannemen', label: 'Iemand aannemen' }],
     bron: 'Situatieschets, geen scherm van een organisatie.' },
-  bericht: { type: 'taak', col: 3, row: 2.5, groep: 'Ondernemer', label: 'E-mail: bericht van de Belastingdienst', wie: 'de ondernemer', inlog: OPENBAAR,
+  bericht: { omgeving: 'E-mail', type: 'taak', col: 3, row: 2.5, groep: 'Ondernemer', label: 'E-mail: bericht van de Belastingdienst', wie: 'de ondernemer', inlog: OPENBAAR,
     context: 'Karin krijgt een e-mailnotificatie: er staat een bericht van de Belastingdienst voor haar klaar.',
     punten: ['De e-mail bevat geen inhoud van het bericht, alleen dat er iets klaarstaat.', 'Om het bericht te lezen, gaat Karin naar MOZa of rechtstreeks naar de Belastingdienst.'],
     scherm: 'schermen/platform-m-inbox.png',
     hotspots: [{ x: 18.8, y: 25.6, b: 62.3, h: 12.6, naar: 'berichtWaar', label: 'E-mail openen' }],
     bron: 'Conceptscherm. De afbeelding van de e-mail uit het gebruikersonderzoek contactherstel volgt.' },
-  berichtWaar: { type: 'keuze', col: 4, row: 2.5, groep: 'Ondernemer', label: 'Waar gaat de gebruiker naartoe?', wie: 'de ondernemer', inlog: OPENBAAR,
+  berichtWaar: { omgeving: 'E-mail', type: 'keuze', col: 4, row: 2.5, groep: 'Ondernemer', label: 'Waar gaat de gebruiker naartoe?', wie: 'de ondernemer', inlog: OPENBAAR,
     context: 'Na de e-mail kan Karin op twee plekken het bericht lezen: in MOZa of rechtstreeks bij de Belastingdienst.',
     scherm: 'schermen/platform-m-email.png',
     hotspots: [{ x: 20.4, y: 58.4, b: 26.3, h: 5.7, naar: 'segment', label: 'Bekijk het bericht in MijnOverheid Zakelijk' }, { x: 47.7, y: 58.4, b: 23.2, h: 5.7, naar: 'segment_bd', label: 'Ga naar Mijn Belastingdienst Zakelijk' }],
     bron: 'Conceptscherm in de stijl van het MOZa-prototype. De afbeelding van de e-mail uit het gebruikersonderzoek contactherstel volgt.' },
-  ziek: { type: 'taak', col: 3, row: 3.5, groep: 'Ondernemer', label: 'Personeel ziek melden', wie: 'de ondernemer', inlog: OPENBAAR,
+  ziek: { omgeving: 'MOZa', type: 'taak', col: 3, row: 3.5, groep: 'Ondernemer', label: 'Personeel ziek melden', wie: 'de ondernemer', inlog: OPENBAAR,
     context: 'Daan Vermeer, werknemer van Koffiezaak Noon, is bijna 6 weken ziek. Karin moet hem ziek melden bij UWV.',
     varianten: { bilal: { context: 'Daan Vermeer, collega van Bilal bij Koffiezaak Noon, is bijna 6 weken ziek. Bilal meldt hem ziek bij UWV; daarvoor heeft Karin hem gemachtigd.' } },
     scherm: 'schermen/platform-m-ziek.png',
@@ -340,7 +344,7 @@ const NODES = {
     scherm: 'schermen/platform-sit-zoeken.png',
     hotspots: [{ x: 19.1, y: 37.5, b: 61.9, h: 14, naar: 'zoekmachine', label: 'Zoekmachine' }, { x: 19.1, y: 51.5, b: 61.9, h: 13.7, naar: 'aitool', label: 'AI-assistent' }],
     bron: 'Situatieschets, geen scherm van een organisatie.' },
-  zoekmachine: { type: 'taak', col: 4, row: 5.8, groep: 'Ondernemer', label: 'Zoeken met een zoekmachine', wie: 'de ondernemer', inlog: OPENBAAR,
+  zoekmachine: { omgeving: 'Internet', type: 'taak', col: 4, row: 5.8, groep: 'Ondernemer', label: 'Zoeken met een zoekmachine', wie: 'de ondernemer', inlog: OPENBAAR,
     context: 'Karin zoekt via Google of een andere zoekmachine, bijvoorbeeld op "personeel aannemen met arbeidsbeperking".',
     punten: ['De zoekmachine wijst naar het Ondernemersplein van KVK.'],
     scherm: 'schermen/platform-m-zoekmachine.png',
@@ -348,7 +352,7 @@ const NODES = {
       { x: 18.8, y: 20.1, b: 62.5, h: 18, naar: 'ondernemersplein', label: 'Personeel aannemen met een arbeidsbeperking | Ondernemersplein' },
     ],
     bron: 'Nagebouwd voorbeeld, geen bestaand product.' },
-  aitool: { type: 'taak', col: 4, row: 7.1, groep: 'Ondernemer', label: 'Vragen aan een AI-tool', wie: 'de ondernemer', inlog: OPENBAAR,
+  aitool: { omgeving: 'Internet', type: 'taak', col: 4, row: 7.1, groep: 'Ondernemer', label: 'Vragen aan een AI-tool', wie: 'de ondernemer', inlog: OPENBAAR,
     context: 'Karin stelt haar vraag aan een AI-tool, zoals een chatassistent.',
     punten: ['Het antwoord verwijst naar het Ondernemersplein van KVK.'],
     scherm: 'schermen/platform-m-aitool.png',
@@ -598,7 +602,7 @@ const NODES = {
     scherm: 'schermen/platform-m-gebruik.png',
     hotspots: [{ x: 18.8, y: 68.1, b: 20.5, h: 7.3, naar: 'inlogBd', label: 'Verder bij de Belastingdienst' }],
     bron: 'Conceptscherm in de stijl van het MOZa-prototype.' },
-  inlogBd: { type: 'taak', dv: 'doorverwijzen', col: 17.2, row: 2.5, groep: 'Belastingdienst', label: 'Inloggen bij de Belastingdienst', wie: 'de ondernemer, bij de Belastingdienst', inlog: ['bezig', 'Bezig met inloggen bij de Belastingdienst'],
+  inlogBd: { omgeving: 'eHerkenning', type: 'taak', dv: 'doorverwijzen', col: 17.2, row: 2.5, groep: 'Belastingdienst', label: 'Inloggen bij de Belastingdienst', wie: 'de ondernemer, bij de Belastingdienst', inlog: ['bezig', 'Bezig met inloggen bij de Belastingdienst'],
     context: 'De ondernemer logt in, in de context van de Belastingdienst, op het niveau dat de dienst vraagt: eHerkenning EH3.',
     punten: ['MOZa is dienstbemiddelaar: de ondernemer logt alleen bij een dienstverlener in als dat op dat moment nodig is.'],
     scherm: 'schermen/bd-makelaar.jpg',
@@ -717,7 +721,7 @@ const NODES = {
     bron: 'Conceptscherm in de stijl van het MOZa-prototype.' },
   uitgevoerd: { type: 'einde', dv: 'naadloos', col: 17.2, row: 1, groep: 'MOZa', label: 'Aanslag aangepast', wie: '', inlog: NAMENS,
     context: 'MOZa bevestigt dat de Belastingdienst de wijziging heeft ontvangen. Karin is in MOZa gebleven.' },
-  inlogBdA: { type: 'taak', dv: 'doorverwijzen', col: 17.2, row: 1, groep: 'Belastingdienst', label: 'Inloggen bij de Belastingdienst', wie: 'de ondernemer, bij de Belastingdienst', inlog: ['bezig', 'Bezig met inloggen bij de Belastingdienst'],
+  inlogBdA: { omgeving: 'eHerkenning', type: 'taak', dv: 'doorverwijzen', col: 17.2, row: 1, groep: 'Belastingdienst', label: 'Inloggen bij de Belastingdienst', wie: 'de ondernemer, bij de Belastingdienst', inlog: ['bezig', 'Bezig met inloggen bij de Belastingdienst'],
     context: 'Karin logt in, in de context van de Belastingdienst, op het niveau dat de dienst vraagt: eHerkenning EH3.',
     scherm: 'schermen/bd-makelaar.jpg',
     hotspots: [{ x: 46, y: 73.8, b: 7.8, h: 6, naar: 'aanslagBd', label: 'Verder' }],
@@ -759,7 +763,7 @@ const NODES = {
     scherm: 'schermen/platform-m-ziek-doorgeven.png',
     hotspots: [{ x: 18.8, y: 68.1, b: 12.7, h: 7.3, naar: 'ziekInlogUwv', label: 'Verder bij UWV' }],
     bron: 'Conceptscherm in de stijl van het MOZa-prototype.' },
-  ziekInlogUwv: { type: 'taak', dv: 'doorverwijzen', col: 17.2, row: 9.3, groep: 'UWV', label: 'Inloggen bij UWV', wie: 'de ondernemer, bij UWV', inlog: ['bezig', 'Bezig met inloggen bij UWV'],
+  ziekInlogUwv: { omgeving: 'eHerkenning', type: 'taak', dv: 'doorverwijzen', col: 17.2, row: 9.3, groep: 'UWV', label: 'Inloggen bij UWV', wie: 'de ondernemer, bij UWV', inlog: ['bezig', 'Bezig met inloggen bij UWV'],
     context: 'De ondernemer logt in bij het werkgeversportaal van UWV, met eHerkenning op niveau EH3.',
     punten: ['MOZa is dienstbemiddelaar: de ondernemer logt alleen bij een dienstverlener in als dat op dat moment nodig is.'],
     varianten: { bilal: { punten: ['In eHerkenning staat de machtiging van Bilal voor ziekmelden namens Koffiezaak Noon. Daarmee mag hij bij UWV verder.'] } },
@@ -1196,6 +1200,18 @@ function renderPaneel() {
 }
 
 /* ---------------- doorlopen: rechts ---------------- */
+// Omgeving per stap: standaard de groep, met 'omgeving' als uitzondering (bv. de e-mail, of een inlogpagina van eHerkenning)
+const OMGEVING = {
+  MOZa: ['MijnOverheid Zakelijk', '#154273'], Belastingdienst: ['Belastingdienst', '#007bc7'], UWV: ['UWV', '#39870c'],
+  KVK: ['KVK Ondernemersplein', '#275937'], eHerkenning: ['eHerkenning', '#a90061'], 'eHerkenning of EBW': ['eHerkenning of EBW', '#a90061'],
+  DigiD: ['DigiD', '#e17000'], Wallet: ['Persoonlijke wallet', '#42145f'], 'Wallet en EBW': ['Persoonlijke wallet en EBW', '#42145f'],
+  'E-mail': ['E-mail', '#535353'], Internet: ['Internet', '#535353'],
+  Ondernemer: ['Situatieschets', '#696969'], Persona: ['Situatieschets', '#696969'],
+};
+const omgevingStrook = n => {
+  const [naam, kleur] = OMGEVING[n.omgeving || n.groep] || [n.groep, '#535353'];
+  return `<div class="gs-omgeving" style="--omg:${kleur}"><span>U bent bij</span>${esc(naam)}</div>`;
+};
 function renderScherm() {
   const id = pad[pad.length - 1], n = knoopInPad(id);
   document.querySelector('#dl-rechts .gs-stap').innerHTML = `Stap ${stapNr()} <span>· ${esc(n.groep)} · ${esc(n.systeem ? 'Achter de schermen' : SOORT[n.type])}</span>`;
@@ -1215,7 +1231,7 @@ function renderScherm() {
       <p class="gs-achter-noot">De ondernemer ziet hier geen nieuw scherm: dit gebeurt terwijl het vorige scherm nog openstaat.</p></div>`;
     vlak.scrollTop = 0; herstart(vlak, 'wissel'); return;
   }
-  vlak.innerHTML = n.scherm
+  vlak.innerHTML = omgevingStrook(n) + (n.scherm
     ? `<div class="gs-scherm"><img src="${esc(n.scherm)}" alt="${esc('Scherm bij stap ' + stapNr() + ': ' + n.label)}">${hotspots.map(h =>
         `<button type="button" class="gs-hotspot" data-naar="${h.naar}" style="left:${h.x}%;top:${h.y}%;width:${h.b}%;height:${h.h}%" aria-label="${esc(h.label)}" title="${esc(h.label)}"></button>`).join('')}</div>`
     : `<div class="gs-leeg"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><strong>${esc(n.label)}</strong>${esc(n.schermNotitie || 'Schermafbeelding volgt')}</div>`);
