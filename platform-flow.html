@@ -110,13 +110,18 @@
     .gs-hotspot:hover, .gs-hotspot:focus-visible { outline: none; border-style: solid; border-color: #d48c00; background: rgb(255 182 18 / 0.18); }
     @keyframes hotspot-hint { 0%, 100% { box-shadow: 0 0 0 0 rgb(255 182 18 / 0); } 50% { box-shadow: 0 0 0 6px rgb(255 182 18 / 0.5); background: rgb(255 182 18 / 0.15); } }
     .dl-hint { margin: -8px 0 20px; font-size: 14px; color: rgb(255 255 255 / 0.8); }
-    .gs-achter { padding: 28px 32px; color: #1a1a2e; font-size: 15px; line-height: 1.55; background: repeating-linear-gradient(135deg, #fff 0 14px, #f6f8fb 14px 28px); min-height: 100%; box-sizing: border-box; }
+    /* Achter de schermen: geen scherm, dus bewust geen witte kaart met schaduw, maar een gestippeld vlak met puntraster */
+    .gs-vlak.achter { border: 2px dashed #b9a3c6; box-shadow: none; border-radius: 16px;
+      background: radial-gradient(circle, #d8c8e2 1.2px, transparent 1.4px) 0 0 / 18px 18px, #faf7fc; }
+    .gs-achter { padding: 40px 32px; color: #1a1a2e; font-size: 15px; line-height: 1.55; min-height: 100%; box-sizing: border-box;
+      display: flex; flex-direction: column; justify-content: center; max-width: 620px; margin: 0 auto; }
+    .gs-achter-icoon { color: #7a4f8c; margin-bottom: 12px; }
     .gs-achter h2 { margin: 0 0 12px; font-size: 24px; line-height: 1.2; }
     .gs-achter h3 { margin: 20px 0 6px; font-size: 16px; color: #39424d; }
     .gs-achter ul { margin: 0 0 12px; padding-left: 1.2em; }
     .gs-achter li { margin-bottom: 6px; }
     .gs-achter a { color: #1a4fa0; }
-    .gs-achter-label { display: inline-block; margin: 0 0 10px; padding: 3px 10px; border-radius: 999px; background: #e1d5e7; color: #4b2d5c; font-size: 13px; font-weight: 700; }
+    .gs-achter-label { align-self: flex-start; display: inline-block; margin: 0 0 10px; padding: 3px 10px; border-radius: 999px; background: #e1d5e7; color: #4b2d5c; font-size: 13px; font-weight: 700; }
     .gs-achter-noot { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid #d5dae1; color: #4a5562; font-size: 14px; }
     .gs-leeg { box-sizing: border-box; height: 100%; min-height: 160px; display: grid; place-content: center; justify-items: center;
       gap: 8px; padding: 24px; text-align: center; color: #66707c; font-size: 15px; }
@@ -516,31 +521,55 @@ const NODES = {
   dienst: { type: 'taak', col: 15.2, row: 2.5, groep: 'MOZa', label: 'Kies een dienst', wie: 'de ondernemer, bij MOZa', inlog: NAMENS,
     context: 'Bijvoorbeeld de btw-aangifte bij de Belastingdienst.',
     scherm: 'schermen/platform-taak-btw.png',
-    hotspots: [{ x: 19.6, y: 80.7, b: 11.5, h: 4.5, naar: 'niveau', label: 'Start de aangifte' }],
+    hotspots: [{ x: 19.6, y: 80.7, b: 11.5, h: 4.5, naar: 'niveau', label: 'Start de aangifte' }, { x: 19.6, y: 80.7, b: 11.5, h: 4.5, naar: 'naarBd', label: 'Start de aangifte' }],
     prototype: 'https://toon.rijks.app/moza-regelrecht/moza-vragen/#/taak/btw-q3',
     varianten: { bilal: { context: 'Bilal start de loonaangifte, de dienst waarvoor hij gemachtigd is.', punten: ['De Belastingdienst controleert zelf ook of de machtiging geldt.'],
       scherm: 'schermen/platform-m-gemtaak-werknemer.png', prototype: null, bron: 'Conceptscherm in de stijl van het MOZa-prototype.',
-      hotspots: [{ x: 18.8, y: 68.1, b: 20.5, h: 7.3, naar: 'niveau', label: 'Verder bij de Belastingdienst' }] } },
+      hotspots: [{ x: 18.8, y: 68.1, b: 20.5, h: 7.3, naar: 'naarBd', label: 'Verder bij de Belastingdienst' }] } },
     bron: 'Scherm uit het prototype van het MOZa platform (moza-vragen).' },
-  niveau: { type: 'keuze', systeem: true, col: 16.2, row: 2.5, groep: 'MOZa', label: 'Hoger inlogniveau nodig?', wie: 'MOZa', inlog: NAMENS,
+  // Naadloze ervaring (dv: 'naadloos'): de ondernemer blijft in MOZa, de dienst wordt daar aangeboden
+  niveau: { type: 'keuze', systeem: true, dv: 'naadloos', col: 16.2, row: 2.5, groep: 'MOZa', label: 'Hoger inlogniveau nodig?', wie: 'MOZa', inlog: NAMENS,
     context: 'Vraagt de dienst een hoger betrouwbaarheidsniveau dan waarmee de ondernemer is ingelogd?' },
-  extra: { type: 'taak', col: 17.2, row: 2.5, groep: 'Dienstverlener', label: 'Inloggen bij de dienstverlener', wie: 'de ondernemer, bij de dienstverlener', inlog: ['bezig', 'Bezig met inloggen bij de dienstverlener'],
-    context: 'MOZa is dienstbemiddelaar.',
-    punten: ['De ondernemer logt alleen extra in bij een dienstverlener als dat op dat moment nodig is, op het niveau dat de dienst vraagt.'],
-    scherm: 'schermen/platform-m-extra.png',
-    hotspots: [
-      { x: 18.8, y: 65, b: 19.3, h: 8, naar: 'gebruik', label: 'Inloggen met eHerkenning' },
-    ],
-    bron: 'Conceptscherm in de stijl van het MOZa-prototype.' },
-  gebruik: { type: 'taak', col: 18.2, row: 2.5, groep: 'Dienstverlener', label: 'Dienst gebruiken', wie: 'de ondernemer, bij de dienstverlener', inlog: NAMENS,
-    context: 'MOZa verwijst door: de ondernemer regelt de zaak op de site van de dienstverlener.',
+  extra: { type: 'taak', dv: 'naadloos', col: 17.2, row: 2.5, groep: 'MOZa', label: 'Hoger inlogniveau in MOZa', wie: 'de ondernemer, bij MOZa', inlog: ['bezig', 'Bezig met opnieuw inloggen'],
+    context: 'De dienst vraagt een hoger betrouwbaarheidsniveau dan waarmee de ondernemer is ingelogd. De ondernemer logt opnieuw in, maar blijft in MOZa.',
+    punten: ['MOZa vraagt het hogere niveau aan bij het inlogmiddel, bijvoorbeeld eHerkenning EH3.', 'Er is geen aparte inlog bij de Belastingdienst: die vertrouwt op wat MOZa doorgeeft over wie er inlogt en namens wie.'],
+    schermNotitie: 'Conceptscherm volgt' },
+  gebruik: { type: 'taak', dv: 'naadloos', col: 18.2, row: 2.5, groep: 'MOZa', label: 'Btw-aangifte doen in MOZa', wie: 'de ondernemer, in MOZa', inlog: NAMENS,
+    context: 'De ondernemer doet de btw-aangifte helemaal in MOZa. Het aanbod van de Belastingdienst wordt in MOZa aangeboden; de ondernemer gaat niet naar een andere site.',
+    punten: ['MOZa haalt de gegevens op bij de Belastingdienst en stuurt de aangifte via een koppeling terug.', 'De Belastingdienst blijft verantwoordelijk voor de aangifte; MOZa is het loket.'],
+    scherm: 'schermen/platform-m-btw-aangifte.png',
+    hotspots: [{ x: 18.8, y: 78.2, b: 12.6, h: 5, naar: 'klaar', label: 'Aangifte versturen' }],
+    bron: 'Conceptscherm in de stijl van het MOZa-prototype. Opbouw en rubrieken afgeleid van de btw-aangifte van de Belastingdienst.' },
+  klaar: { type: 'einde', dv: 'naadloos', col: 19.2, row: 2.5, groep: 'MOZa', label: 'Aangifte verstuurd', wie: '', inlog: NAMENS,
+    context: 'MOZa bevestigt dat de Belastingdienst de aangifte heeft ontvangen. De ondernemer is al die tijd in MOZa gebleven.',
+    punten: ['Het ontvangstbewijs staat in het dossier in MOZa.'],
+    scherm: 'schermen/platform-m-btw-verstuurd.png',
+    bron: 'Conceptscherm in de stijl van het MOZa-prototype. Afgeleid van de bevestiging van de Belastingdienst.' },
+  // Doorverwijzen (dv: 'doorverwijzen'): inloggen en verder in de context van de Belastingdienst, daarna terug naar MOZa
+  naarBd: { type: 'taak', dv: 'doorverwijzen', col: 16.2, row: 2.5, groep: 'MOZa', label: 'Doorverwijzen naar de Belastingdienst', wie: 'MOZa', inlog: NAMENS,
+    context: 'MOZa verwijst de ondernemer door naar Mijn Belastingdienst Zakelijk om de btw-aangifte te doen.',
+    punten: ['MOZa geeft door voor welke onderneming de ondernemer handelt.', 'De ondernemer logt bij de Belastingdienst in en gaat daar verder. Daarna kan die terug naar MOZa.'],
     scherm: 'schermen/platform-m-gebruik.png',
-    hotspots: [
-      { x: 18.8, y: 68.1, b: 20.5, h: 7.3, naar: 'klaar', label: 'Verder bij de Belastingdienst' },
-    ],
+    hotspots: [{ x: 18.8, y: 68.1, b: 20.5, h: 7.3, naar: 'inlogBd', label: 'Verder bij de Belastingdienst' }],
     bron: 'Conceptscherm in de stijl van het MOZa-prototype.' },
-  klaar: { type: 'einde', col: 19.2, row: 2.5, groep: 'Dienstverlener', label: 'Zaak geregeld', wie: '', inlog: NAMENS,
-    context: 'Einde van deze route.' },
+  inlogBd: { type: 'taak', dv: 'doorverwijzen', col: 17.2, row: 2.5, groep: 'Belastingdienst', label: 'Inloggen bij de Belastingdienst', wie: 'de ondernemer, bij de Belastingdienst', inlog: ['bezig', 'Bezig met inloggen bij de Belastingdienst'],
+    context: 'De ondernemer logt in, in de context van de Belastingdienst, op het niveau dat de dienst vraagt: eHerkenning EH3.',
+    punten: ['MOZa is dienstbemiddelaar: de ondernemer logt alleen bij een dienstverlener in als dat op dat moment nodig is.'],
+    scherm: 'schermen/bd-makelaar.jpg',
+    hotspots: [{ x: 46, y: 73.8, b: 7.8, h: 6, naar: 'aangifteBd', label: 'Verder' }],
+    bron: 'Inlogpagina van eHerkenning voor Mijn Belastingdienst Zakelijk.' },
+  aangifteBd: { type: 'taak', dv: 'doorverwijzen', col: 18.2, row: 2.5, groep: 'Belastingdienst', label: 'Btw-aangifte doen bij de Belastingdienst', wie: 'de ondernemer, bij de Belastingdienst', inlog: ['in', 'Ingelogd bij de Belastingdienst'],
+    context: 'De ondernemer doet de btw-aangifte in Mijn Belastingdienst Zakelijk.',
+    scherm: 'schermen/platform-bd-btw-aangifte.png',
+    hotspots: [{ x: 18.8, y: 74.2, b: 12.6, h: 5.9, naar: 'verstuurdBd', label: 'Aangifte versturen' }],
+    bron: 'Conceptscherm, afgeleid van de btw-aangifte van de Belastingdienst.' },
+  verstuurdBd: { type: 'taak', dv: 'doorverwijzen', col: 19.2, row: 2.5, groep: 'Belastingdienst', label: 'Aangifte verstuurd', wie: 'de ondernemer, bij de Belastingdienst', inlog: ['in', 'Ingelogd bij de Belastingdienst'],
+    context: 'De Belastingdienst bevestigt de aangifte. De ondernemer kan nu terug naar MOZa.',
+    scherm: 'schermen/platform-bd-btw-verstuurd.png',
+    hotspots: [{ x: 18.8, y: 68.7, b: 21, h: 7.2, naar: 'terugMoza', label: 'Terug naar MijnOverheid Zakelijk' }],
+    bron: 'Conceptscherm, afgeleid van de bevestiging van de Belastingdienst.' },
+  terugMoza: { type: 'einde', dv: 'doorverwijzen', col: 20.2, row: 2.5, groep: 'MOZa', label: 'Terug in MOZa', wie: '', inlog: NAMENS,
+    context: 'De ondernemer is terug in MOZa. De Belastingdienst geeft door dat de aangifte binnen is, zodat de taak in het overzicht als afgerond staat.' },
   machtig: { type: 'taak', col: 17.2, row: 4.5, groep: 'MOZa', label: 'Kies persoon en dienst', wie: 'de ondernemer, bij MOZa', inlog: NAMENS,
     context: 'Karin machtigt bijvoorbeeld Bilal Yılmaz voor de loonaangifte.',
     varianten: { yassin: { context: 'Yassin machtigt bijvoorbeeld zijn boekhouder voor de btw-aangifte.' } },
@@ -637,16 +666,31 @@ const NODES = {
     scherm: 'schermen/platform-bericht-vpb.png',
     prototype: 'https://toon.rijks.app/moza-regelrecht/moza-vragen/#/bericht/vpb-2027',
     bron: 'Scherm uit het prototype van het MOZa platform (moza-vragen).' },
-  actie: { type: 'taak', col: 16.2, row: 1, groep: 'Belastingdienst', label: 'Aanslag aanpassen bij de Belastingdienst', wie: 'de ondernemer, bij de Belastingdienst', inlog: NAMENS,
-    context: 'MOZa verwijst Karin door naar Mijn Belastingdienst Zakelijk. Daar past ze de voorlopige aanslag aan.',
-    punten: ['Karin verlaat MOZa en gaat verder op de site van de Belastingdienst.', 'Vraagt de wijziging een hoger inlogniveau, dan logt ze bij de Belastingdienst extra in.'],
+  actie: { type: 'taak', col: 16.2, row: 1, groep: 'MOZa', label: 'Doorverwijzen naar de Belastingdienst', wie: 'MOZa', inlog: NAMENS,
+    context: 'MOZa verwijst Karin door naar Mijn Belastingdienst Zakelijk om de voorlopige aanslag aan te passen.',
+    punten: ['MOZa geeft door voor welke onderneming Karin handelt.', 'Karin logt bij de Belastingdienst in en gaat daar verder. Daarna kan ze terug naar MOZa.'],
     scherm: 'schermen/platform-m-actie.png',
-    hotspots: [
-      { x: 18.8, y: 67.7, b: 27.7, h: 7.4, naar: 'uitgevoerd', label: 'Aanslag aanpassen bij de Belastingdienst' },
-    ],
+    hotspots: [{ x: 18.8, y: 67.7, b: 27.7, h: 7.4, naar: 'inlogBdA', label: 'Aanslag aanpassen bij de Belastingdienst' }],
     bron: 'Conceptscherm in de stijl van het MOZa-prototype.' },
-  uitgevoerd: { type: 'einde', col: 17.2, row: 1, groep: 'Belastingdienst', label: 'Aanslag aangepast', wie: '', inlog: NAMENS,
-    context: 'Einde van deze route.' },
+  uitgevoerd: { type: 'einde', dv: 'naadloos', col: 17.2, row: 1, groep: 'MOZa', label: 'Aanslag aangepast', wie: '', inlog: NAMENS,
+    context: 'MOZa bevestigt dat de Belastingdienst de wijziging heeft ontvangen. Karin is in MOZa gebleven.' },
+  inlogBdA: { type: 'taak', dv: 'doorverwijzen', col: 17.2, row: 1, groep: 'Belastingdienst', label: 'Inloggen bij de Belastingdienst', wie: 'de ondernemer, bij de Belastingdienst', inlog: ['bezig', 'Bezig met inloggen bij de Belastingdienst'],
+    context: 'Karin logt in, in de context van de Belastingdienst, op het niveau dat de dienst vraagt: eHerkenning EH3.',
+    scherm: 'schermen/bd-makelaar.jpg',
+    hotspots: [{ x: 46, y: 73.8, b: 7.8, h: 6, naar: 'aanslagBd', label: 'Verder' }],
+    bron: 'Inlogpagina van eHerkenning voor Mijn Belastingdienst Zakelijk.' },
+  aanslagBd: { type: 'taak', dv: 'doorverwijzen', col: 18.2, row: 1, groep: 'Belastingdienst', label: 'Aanslag aanpassen bij de Belastingdienst', wie: 'de ondernemer, bij de Belastingdienst', inlog: ['in', 'Ingelogd bij de Belastingdienst'],
+    context: 'Karin past in Mijn Belastingdienst Zakelijk de voorlopige aanslag aan: ze geeft de verwachte winst op.',
+    scherm: 'schermen/platform-bd-aanslag.png',
+    hotspots: [{ x: 18.8, y: 70.5, b: 13, h: 6.8, naar: 'aanslagVerstuurdBd', label: 'Wijziging versturen' }],
+    bron: 'Conceptscherm, afgeleid van het wijzigen van een voorlopige aanslag bij de Belastingdienst.' },
+  aanslagVerstuurdBd: { type: 'taak', dv: 'doorverwijzen', col: 19.2, row: 1, groep: 'Belastingdienst', label: 'Wijziging verstuurd', wie: 'de ondernemer, bij de Belastingdienst', inlog: ['in', 'Ingelogd bij de Belastingdienst'],
+    context: 'De Belastingdienst bevestigt de wijziging. Karin kan nu terug naar MOZa.',
+    scherm: 'schermen/platform-bd-aanslag-verstuurd.png',
+    hotspots: [{ x: 18.8, y: 66.2, b: 21, h: 7.7, naar: 'terugMozaA', label: 'Terug naar MijnOverheid Zakelijk' }],
+    bron: 'Conceptscherm, afgeleid van de bevestiging van de Belastingdienst.' },
+  terugMozaA: { type: 'einde', dv: 'doorverwijzen', col: 20.2, row: 1, groep: 'MOZa', label: 'Terug in MOZa', wie: '', inlog: NAMENS,
+    context: 'Karin is terug in MOZa. Het bericht staat als afgehandeld in het overzicht.' },
 };
 
 // Verbindingen. label = de keuze (alleen bij een keuze). via = knikpunten in rasterposities.
@@ -678,11 +722,19 @@ const EDGES = [
   ['machtigDigid', 'ehMachtigen', 'eHerkenning'], ['machtigDigid', 'ebwMachtigen', 'Wallet + EBW'], ['machtigDigid', 'ehAanschaffen', 'Nog geen van beide'],
   ['ebwMachtigen', 'machtig'],
   ['ehAanschaffen', 'ehMachtigen'], ['ehMachtigen', 'machtig'],
-  ['berichtLezen', 'actie'], ['actie', 'uitgevoerd'],
-  ['dienst', 'niveau'], ['niveau', 'extra', 'Ja'], ['niveau', 'gebruik', 'Nee', [[16.2, 1.9], [18.2, 1.9]]],
-  ['extra', 'gebruik'], ['gebruik', 'klaar'],
+  ['berichtLezen', 'actie'],
+  // dienstverlening: lijnen met dv gelden alleen bij die keuze (8e veld)
+  ['actie', 'uitgevoerd', null, null, null, null, null, 'naadloos'],
+  ['actie', 'inlogBdA', null, null, null, null, null, 'doorverwijzen'], ['inlogBdA', 'aanslagBd', null, null, null, null, null, 'doorverwijzen'],
+  ['aanslagBd', 'aanslagVerstuurdBd', null, null, null, null, null, 'doorverwijzen'], ['aanslagVerstuurdBd', 'terugMozaA', null, null, null, null, null, 'doorverwijzen'],
+  ['dienst', 'niveau', null, null, null, null, null, 'naadloos'], ['niveau', 'extra', 'Ja', null, null, null, null, 'naadloos'],
+  ['niveau', 'gebruik', 'Nee', [[16.2, 1.9], [18.2, 1.9]], null, null, null, 'naadloos'],
+  ['extra', 'gebruik', null, null, null, null, null, 'naadloos'], ['gebruik', 'klaar', null, null, null, null, null, 'naadloos'],
+  ['dienst', 'naarBd', null, null, null, null, null, 'doorverwijzen'], ['naarBd', 'inlogBd', null, null, null, null, null, 'doorverwijzen'],
+  ['inlogBd', 'aangifteBd', null, null, null, null, null, 'doorverwijzen'], ['aangifteBd', 'verstuurdBd', null, null, null, null, null, 'doorverwijzen'],
+  ['verstuurdBd', 'terugMoza', null, null, null, null, null, 'doorverwijzen'],
   ['machtig', 'vastleggen'], ['vastleggen', 'actief'],
-].map(([from, to, label, via, als, alsNiet, niet]) => ({ from, to, label, via, als, alsNiet, niet }));
+].map(([from, to, label, via, als, alsNiet, niet, dv]) => ({ from, to, label, via, als, alsNiet, niet, dv }));
 
 // Via de Belastingdienst: dezelfde inlogstappen als bij MOZa, als kopie (id + '_bd') boven de MOZa-tak.
 // In de teksten wordt MOZa de Belastingdienst; schermen uit het MOZa-prototype gaan niet mee.
@@ -716,7 +768,9 @@ const INLOGSTAPPEN = ['segment', 'middelE', 'middelB', 'middelA', 'digid', 'aant
 })();
 
 const START = 'start';
-const uit = id => EDGES.filter(e => e.from === id);
+// Alleen lijnen en stappen van de gekozen dienstverlening (naadloos of doorverwijzen)
+const inDv = x => !x.dv || x.dv === dv;
+const uit = id => EDGES.filter(e => e.from === id && inDv(e));
 // De opties in het gekozen pad: een lijn met 'als' telt alleen als het pad via die stap liep (bv. via de e-mail)
 const lijstje = v => (v == null ? [] : [].concat(v));
 const alleOpties = (id, p = pad) => uit(id).filter(e =>
@@ -870,9 +924,9 @@ const ONTWERP_STD = 'ontwerp-1';
 let ontwerp = ONTWERP_STD;
 
 /* ---------------- dienstverlening ----------------
-   Doorverwijzen (de basis in NODES): MOZa brengt de ondernemer naar de site van de dienstverlener.
-   Naadloze ervaring: het aanbod van de dienstverlener zit volledig in MOZa. De velden hieronder vervangen dan die
-   van de stap; de lijnen blijven gelijk, dus een gekozen pad blijft geldig bij het wisselen. */
+   Doorverwijzen: de ondernemer logt in bij de dienstverlener, gaat daar verder en keert daarna terug naar MOZa.
+   Naadloze ervaring: de ondernemer blijft in MOZa; het aanbod van de dienstverlener wordt daar aangeboden.
+   Stappen en lijnen met dv gelden alleen bij die keuze. NAADLOOS hieronder vervangt velden van een gedeelde stap. */
 const DIENSTVERLENING = { naadloos: 'Naadloze ervaring', doorverwijzen: 'Doorverwijzen' };
 const DV_STD = 'doorverwijzen';
 let dv = DV_STD;
@@ -881,20 +935,10 @@ const NAADLOOS = {
   dienst: { context: 'Bijvoorbeeld de btw-aangifte. De Belastingdienst biedt die volledig aan in MOZa.',
     varianten: { bilal: { context: 'Bilal start de loonaangifte in MOZa, de dienst waarvoor hij gemachtigd is.',
       punten: ['MOZa toont alleen de diensten waarvoor Bilal gemachtigd is.'], ...ZONDER_SCHERM, prototype: null } } },
-  extra: { label: 'Hoger inlogniveau in MOZa', groep: 'MOZa', wie: 'de ondernemer, bij MOZa', inlog: ['bezig', 'Bezig met opnieuw inloggen'],
-    context: 'De dienst vraagt een hoger betrouwbaarheidsniveau dan waarmee de ondernemer is ingelogd. De ondernemer logt opnieuw in, maar blijft in MOZa.',
-    punten: ['MOZa vraagt het hogere niveau aan bij het inlogmiddel, bijvoorbeeld eHerkenning EH3.', 'Er is geen aparte inlog bij de Belastingdienst: die vertrouwt op wat MOZa doorgeeft over wie er inlogt en namens wie.'],
-    ...ZONDER_SCHERM },
-  gebruik: { label: 'Btw-aangifte doen in MOZa', groep: 'MOZa', wie: 'de ondernemer, in MOZa',
-    context: 'De ondernemer doet de btw-aangifte helemaal in MOZa. Het aanbod van de Belastingdienst zit in het platform; de ondernemer gaat niet naar een andere site.',
-    punten: ['MOZa haalt de gegevens op bij de Belastingdienst en stuurt de aangifte via een koppeling terug.', 'De Belastingdienst blijft verantwoordelijk voor de aangifte; MOZa is het loket.'],
-    ...ZONDER_SCHERM },
-  klaar: { groep: 'MOZa' },
   actie: { label: 'Aanslag aanpassen in MOZa', groep: 'MOZa', wie: 'de ondernemer, in MOZa',
     context: 'Karin past de voorlopige aanslag direct in MOZa aan, vanuit het bericht. Ze verlaat MOZa niet.',
     punten: ['MOZa toont de aanslag en stuurt de wijziging via een koppeling naar de Belastingdienst.', 'Vraagt de wijziging een hoger inlogniveau, dan logt Karin opnieuw in, binnen MOZa.', 'De Belastingdienst blijft verantwoordelijk voor de aanslag; MOZa is het loket.'],
     ...ZONDER_SCHERM },
-  uitgevoerd: { groep: 'MOZa' },
 };
 const DV_BASIS = Object.fromEntries(Object.keys(NAADLOOS).map(id => [id, { ...NODES[id] }]));
 function pasDienstverleningToe() {
@@ -909,6 +953,13 @@ function pasDienstverleningToe() {
 let pad = [START];
 let open = false;
 let getekend = [];   // het pad dat nu in de flow onderin staat (om te weten wat nieuw is)
+// Het langste geldige begin van een pad (bv. na het wisselen van dienstverlening)
+function geldigBegin(ids) {
+  if (ids[0] !== START) return [START];
+  let i = 1;
+  while (i < ids.length && opties(ids[i - 1], ids.slice(0, i)).some(e => e.to === ids[i])) i++;
+  return ids.slice(0, i);
+}
 function leesHash() {
   const h = decodeURIComponent(location.hash.slice(1));
   const o = h.match(/ontwerp=([^&]+)/);
@@ -919,9 +970,7 @@ function leesHash() {
   const m = h.match(/pad=([^&]+)/);
   if (m && !ONTWERPEN[ontwerp].klaar) { pad = [START]; open = true; }
   else if (m) {
-    const ids = m[1].split(',').filter(id => NODES[id]);
-    const geldig = ids.length && ids[0] === START && ids.every((id, i) => i === 0 || opties(ids[i - 1], ids.slice(0, i)).some(e => e.to === id));
-    pad = overSamenkomst(geldig ? ids : [START]);
+    pad = overSamenkomst(geldigBegin(m[1].split(',').filter(id => NODES[id])));
     open = true;
   } else open = new URLSearchParams(location.search).has('presentatie');
 }
@@ -1046,11 +1095,13 @@ function renderScherm() {
   inlog.dataset.inlog = n.inlog[0];
   inlog.innerHTML = inlogIcoon(n.inlog[0]) + `<span>${esc(n.inlog[1])}</span>`;
   const vlak = document.querySelector('#dl-rechts .gs-vlak');
+  vlak.classList.remove('achter');
   // Alleen hotspots die naar een echte volgende stap wijzen
   const hotspots = (n.hotspots || []).filter(h => opties(id).some(e => e.to === h.naar));
   const lijst = a => (a || []).map(p => `<li>${md(p)}</li>`).join('');
   if (n.systeem && !n.scherm) {
-    vlak.innerHTML = `<div class="gs-achter"><p class="gs-achter-label">Achter de schermen</p><h2>${esc(n.label)}</h2>
+    vlak.classList.add('achter');
+    vlak.innerHTML = `<div class="gs-achter"><svg class="gs-achter-icoon" viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.5"/></svg><p class="gs-achter-label">Achter de schermen</p><h2>${esc(n.label)}</h2>
       <p>${md(n.context)}</p>${(n.punten || []).length ? `<ul>${lijst(n.punten)}</ul>` : ''}
       ${(n.achtergrond || []).length ? `<h3>Achtergrond</h3><ul>${lijst(n.achtergrond)}</ul>` : ''}
       <p class="gs-achter-noot">De ondernemer ziet hier geen nieuw scherm: dit gebeurt terwijl het vorige scherm nog openstaat.</p></div>`;
@@ -1139,12 +1190,12 @@ const MINROW = Math.min(0, ...Object.values(NODES).map(n => n.row), ...EDGES.fla
 const OY = 110 - MINROW * RH;
 const pos = id => [OX + NODES[id].col * CW, OY + NODES[id].row * RH];
 function renderOverzicht() {
-  const ids = Object.keys(NODES);
+  const ids = Object.keys(NODES).filter(id => inDv(NODES[id]));
   const maxCol = Math.max(...ids.map(id => NODES[id].col)), maxRow = Math.max(...ids.map(id => NODES[id].row));
   const breedte = OX + maxCol * CW + 68 + 40, hoogte = OY + maxRow * RH + 90;
   const opPad = new Set(pad), padRand = new Set(pad.slice(1).map((id, i) => pad[i] + '>' + id));
   let s = `<svg width="${breedte}" height="${hoogte}" viewBox="0 0 ${breedte} ${hoogte}" xmlns="http://www.w3.org/2000/svg"><defs>${pijl('#555', 'og')}${pijl('#1f5fa8', 'ob')}</defs>`;
-  for (const e of EDGES) {
+  for (const e of EDGES.filter(inDv)) {
     const [ax, ay] = pos(e.from), [bx, by] = pos(e.to);
     const via = e.via && e.via.map(([c, r]) => [OX + c * CW, OY + r * RH]);
     const pts = route(e.from, e.to, ax, ay, bx, by, via);
@@ -1203,6 +1254,7 @@ function renderNietUitgewerkt() {
   const inlog = document.querySelector('#dl-rechts .gs-inlog');
   inlog.dataset.inlog = 'uit'; inlog.innerHTML = '';
   const vlak = document.querySelector('#dl-rechts .gs-vlak');
+  vlak.classList.remove('achter');
   vlak.innerHTML = `<div class="gs-leeg"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><strong>${esc(o.naam)}</strong>Dit ontwerp is nog niet uitgewerkt</div>`;
   herstart(vlak, 'wissel');
   document.getElementById('dl-flow').innerHTML = '';
@@ -1238,6 +1290,7 @@ document.querySelectorAll('.dv-keuze').forEach(k => k.addEventListener('change',
   const v = ev.detail?.value ?? ev.target.value;
   if (!DIENSTVERLENING[v] || v === dv) return;
   dv = v; pasDienstverleningToe();
+  pad = overSamenkomst(geldigBegin(pad));
   if (open) getekend = [];
   schrijfHash(); render();
 }));
