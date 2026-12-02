@@ -560,9 +560,9 @@ const NODES = {
     ],
     prototype: 'https://toon.rijks.app/moza-regelrecht/moza-vragen/#/',
     varianten: { bilal: { context: 'Bilal ziet hetzelfde overzicht, maar alleen met de taken waarvoor Karin hem gemachtigd heeft: ziekmelden en iemand aannemen. De rest van de onderneming ziet hij niet.',
-      punten: ['MOZa haalt de machtigingen op bij het inloggen en filtert het overzicht daarop.', 'Mist Bilal iets, dan vraagt hij Koffiezaak Noon om een extra machtiging.'],
+      punten: ['MOZa haalt de machtigingen op bij het inloggen en filtert het overzicht daarop.', 'Onder "Wat wilt u doen?" ziet Bilal per case wat hij kan: "Wilt u de btw-aangifte doen? Dan kunt u een machtiging aanvragen bij Karin Jansen."'],
       scherm: 'schermen/platform-m-beperkt-werknemer.png', prototype: null, bron: 'Conceptscherm in de stijl van het MOZa-prototype.',
-      hotspots: [{ x: 19.1, y: 44.4, b: 61.9, h: 8.9, naar: 'ziekTaak', label: 'Ziekmelding doorgeven' }, { x: 19.1, y: 68.6, b: 61.9, h: 8.9, naar: 'vraagMachtiging', label: 'Machtiging aanvragen' }] } },
+      hotspots: [{ x: 19.1, y: 35.9, b: 61.9, h: 7.2, naar: 'ziekTaak', label: 'Ziekmelding doorgeven' }, { x: 19.1, y: 60, b: 61.9, h: 7.3, naar: 'vraagMachtiging', label: 'Ik wil de btw-aangifte doen' }, { x: 19.1, y: 67.3, b: 61.9, h: 7.3, naar: 'vraagMachtiging', label: 'Ik wil de loonaangifte doen' }, { x: 19.1, y: 74.6, b: 61.9, h: 7.2, naar: 'vraagMachtiging', label: 'Ik wil berichten van de Belastingdienst lezen' }] } },
     bron: 'Scherm uit het prototype van het MOZa platform (moza-vragen).' },
   dienst: { type: 'taak', col: 15.2, row: 2.5, groep: 'MOZa', label: 'Kies een dienst', wie: 'de ondernemer, bij MOZa', inlog: NAMENS,
     context: 'Bijvoorbeeld de btw-aangifte bij de Belastingdienst.',
@@ -661,10 +661,10 @@ const NODES = {
     bron: 'Conceptscherm in de stijl van het MOZa-prototype.' },
   // Alleen voor een gemachtigde met beperkte machtigingen (Bilal): een extra machtiging aanvragen
   vraagMachtiging: { type: 'taak', col: 15.2, row: -0.3, groep: 'MOZa', label: 'Machtiging aanvragen', wie: 'de gemachtigde, in MOZa', inlog: ['in', 'Ingelogd als gemachtigde'],
-    context: 'Bilal wil ook de btw-aangifte doen, maar is daarvoor niet gemachtigd. Hij vraagt de onderneming om een extra machtiging.',
+    context: 'Bilal wil ook de btw-aangifte doen, maar is daarvoor niet gemachtigd. MOZa zegt het hem actiegericht: wilt u de btw-aangifte doen? Dan kunt u een machtiging aanvragen bij Karin Jansen.',
     punten: ['Een gemachtigde kan zichzelf geen machtiging geven: de ondernemer beslist.'],
     scherm: 'schermen/platform-m-machtiging-vragen-werknemer.png',
-    hotspots: [{ x: 18.8, y: 68.4, b: 12.3, h: 7.2, naar: 'verzoek', label: 'Verzoek versturen' }],
+    hotspots: [{ x: 18.8, y: 66.9, b: 12.3, h: 7.6, naar: 'verzoek', label: 'Verzoek versturen' }],
     bron: 'Conceptscherm in de stijl van het MOZa-prototype.' },
   verzoek: { type: 'einde', col: 16.2, row: -0.3, groep: 'MOZa', label: 'Verzoek bij Karin', wie: 'MOZa', inlog: ['in', 'Ingelogd als gemachtigde'],
     context: 'Het verzoek gaat naar Karin, eigenaar-directeur van Koffiezaak Noon. Zij krijgt een melding in MOZa en beslist erover.',
@@ -1218,7 +1218,7 @@ function renderScherm() {
   vlak.innerHTML = n.scherm
     ? `<div class="gs-scherm"><img src="${esc(n.scherm)}" alt="${esc('Scherm bij stap ' + stapNr() + ': ' + n.label)}">${hotspots.map(h =>
         `<button type="button" class="gs-hotspot" data-naar="${h.naar}" style="left:${h.x}%;top:${h.y}%;width:${h.b}%;height:${h.h}%" aria-label="${esc(h.label)}" title="${esc(h.label)}"></button>`).join('')}</div>`
-    : `<div class="gs-leeg"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><strong>${esc(n.label)}</strong>${esc(n.schermNotitie || 'Schermafbeelding volgt')}</div>`;
+    : `<div class="gs-leeg"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><strong>${esc(n.label)}</strong>${esc(n.schermNotitie || 'Schermafbeelding volgt')}</div>`);
   vlak.querySelectorAll('.gs-hotspot').forEach(b => b.addEventListener('click', () => ga([...pad, b.dataset.naar])));
   vlak.scrollTop = 0;
   herstart(vlak, 'wissel');
