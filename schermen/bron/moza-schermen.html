@@ -63,8 +63,8 @@
       ${qr('QR-code om in te loggen')}
       <nldd-rich-text><ol>${stappen.map((s) => `<li>${s}</li>`).join('')}</ol><p>Lukt het niet? <a href="#">Bekijk de hulp bij inloggen</a></p></nldd-rich-text>
     </nldd-container>`;
-  const doorgeven = (overline, h, uitleg, punten, knoptekst) => titel(h, uitleg, overline) + `
-    <nldd-banner variant="neutral" icon="info-circle" text="U gaat naar de Belastingdienst" supporting-text="MijnOverheid Zakelijk geeft door voor welke onderneming u inlogt. U hoeft dat daar niet opnieuw te kiezen."></nldd-banner>
+  const doorgeven = (overline, h, uitleg, punten, knoptekst, naar = 'de Belastingdienst') => titel(h, uitleg, overline) + `
+    <nldd-banner variant="neutral" icon="info-circle" text="U gaat naar ${naar}" supporting-text="MijnOverheid Zakelijk geeft door voor welke onderneming u inlogt. U hoeft dat daar niet opnieuw te kiezen."></nldd-banner>
     <nldd-spacer size="24"></nldd-spacer>` + tekst(`<ul>${punten.map((p) => `<li>${p}</li>`).join('')}</ul>`) + knoppen(knop(knoptekst, 'verder', 'primary', 'arrow-right-out-bucket'), knop('Terug naar het overzicht', 'terug', 'secondary'));
 
   // Gemachtigde met beperkte machtigingen: Bilal, werknemer
@@ -83,6 +83,18 @@
           <nldd-icon-cell icon="chevron-right" color="secondary" size="20"></nldd-icon-cell>
         </nldd-list-item>`;
 
+  // Fictieve werknemer die ziek is (geen persona-naam)
+  const ZIEK = { naam: 'Daan Vermeer', sinds: '23 oktober 2026', uiterlijk: '3 december 2026' };
+  const gegevens = (rijen, breed = '220px') => `<nldd-list appearance="box-base" aria-label="Gegevens">${rijen.map(([k, v]) => `
+        <nldd-list-item><nldd-spacer-cell size="12"></nldd-spacer-cell><nldd-text-cell width="${breed}" color="secondary" text="${k}"></nldd-text-cell><nldd-text-cell text="**${v}**"></nldd-text-cell></nldd-list-item>`).join('')}</nldd-list><nldd-spacer size="24"></nldd-spacer>`;
+  const ziekFormulier = (bron) => `<nldd-title size="5"><h2>Werknemer</h2><p slot="supporting-text">${bron}</p></nldd-title><nldd-spacer size="8"></nldd-spacer>` +
+    gegevens([['Werknemer', ZIEK.naam], ['Loonheffingennummer', '123456789L01'], ['Dienstverband', 'Onbepaalde tijd, 32 uur per week']]) + `
+      <nldd-container gap="16">
+        <nldd-form-field label="Eerste ziektedag"><nldd-text-field id="ziekdag"></nldd-text-field></nldd-form-field>
+        <nldd-form-field label="Heeft de ziekte te maken met zwangerschap, orgaandonatie of een ongeval door een ander?"><nldd-dropdown><select><option>Nee</option><option>Ja</option></select></nldd-dropdown></nldd-form-field>
+      </nldd-container>
+      <nldd-spacer size="24"></nldd-spacer>`;
+  const ziekOverzicht = () => gegevens([['Werknemer', ZIEK.naam], ['Eerste ziektedag', ZIEK.sinds], ['Ontvangen door', 'UWV']]);
   const SCHERMEN = {
     email: () => `
       <div class="mail">
@@ -203,6 +215,27 @@
         <nldd-list-item><nldd-spacer-cell size="12"></nldd-spacer-cell><nldd-text-cell width="260px" color="secondary" text="${k}"></nldd-text-cell><nldd-text-cell text="**${v}**"></nldd-text-cell></nldd-list-item>`).join('')}
       </nldd-list>
       <nldd-spacer size="24"></nldd-spacer>` + knoppen(knop('Terug naar MijnOverheid Zakelijk', 'terug'), knop('Bevestiging downloaden', 'download', 'secondary')),
+    // Ziekmelding bij UWV (42e ziektedag): taak in MOZa, naadloos in MOZa of doorverwijzen naar het werkgeversportaal van UWV
+    ziektaak: () => `<nldd-link size="sm" href="#" start-icon="chevron-left" text="Overzicht"></nldd-link><nldd-spacer size="16"></nldd-spacer>` +
+      titel('Ziekmelding doorgeven', `${ZIEK.naam} · ziek sinds ${ZIEK.sinds}`, ORG) + `
+      <nldd-title size="4"><h2>Waarom</h2></nldd-title><nldd-spacer size="12"></nldd-spacer>
+      <nldd-tag size="sm" color="neutral" text="Uiterlijk ${ZIEK.uiterlijk}"></nldd-tag><nldd-spacer size="12"></nldd-spacer>` +
+      tekst(`<p>${ZIEK.naam} is bijna 6 weken ziek. Dan meldt u dat bij UWV, uiterlijk op de 42e ziektedag.</p>`) + `
+      <nldd-title size="4"><h2>Zo regelt u het</h2></nldd-title><nldd-spacer size="12"></nldd-spacer>` +
+      tekst('<ol><li>Controleer de gegevens van uw werknemer</li><li>Vul de eerste ziektedag in</li><li>Verstuur de ziekmelding</li></ol><p>Dit regelt u bij: UWV.</p>') + knoppen(knop('Start de ziekmelding', 'start')),
+    ziekmoza: () => `<nldd-link size="sm" href="#" start-icon="chevron-left" text="Overzicht"></nldd-link><nldd-spacer size="16"></nldd-spacer>` +
+      titel(`Ziekmelding ${ZIEK.naam}`, `Uiterlijk ${ZIEK.uiterlijk}`, ORG) + `
+      <nldd-banner variant="neutral" size="sm" icon="info-circle" text="Een dienst van UWV" supporting-text="U doet de ziekmelding hier in MijnOverheid Zakelijk. Wij sturen hem namens u naar UWV."></nldd-banner>
+      <nldd-spacer size="24"></nldd-spacer>` + ziekFormulier('Ingevuld uit de loonaangifte.') + knoppen(knop('Ziekmelding versturen', 'verder'), knop('Annuleren', 'terug', 'secondary')),
+    ziekmozaverstuurd: () => `<nldd-link size="sm" href="#" start-icon="chevron-left" text="Overzicht"></nldd-link><nldd-spacer size="16"></nldd-spacer>` +
+      titel('Ziekmelding verstuurd', ZIEK.naam, ORG) + `
+      <nldd-banner variant="success" icon="check-mark" text="UWV heeft uw ziekmelding ontvangen" supporting-text="Ontvangen op 2 december 2026 om 10:14. U vindt de melding en het ontvangstbewijs in uw dossier."></nldd-banner>
+      <nldd-spacer size="24"></nldd-spacer>` + ziekOverzicht() + knoppen(knop('Naar het overzicht', 'klaar')),
+    ziekdoorgeven: () => doorgeven(ORG, `Ziekmelding ${ZIEK.naam}`, 'Dit regelt u in het werkgeversportaal van UWV.', ['Log in bij UWV met eHerkenning.', 'Controleer de gegevens en vul de eerste ziektedag in.', `Verstuur de ziekmelding uiterlijk ${ZIEK.uiterlijk}.`], 'Verder bij UWV', 'UWV'),
+    uwvziek: () => titel('Ziekmelding doorgeven', `${ZIEK.naam} · uiterlijk ${ZIEK.uiterlijk}`, `Werkgeversportaal UWV · ${ORG}`) + ziekFormulier('Gegevens uit de polisadministratie.') + knoppen(knop('Ziekmelding versturen', 'verder'), knop('Annuleren', 'terug', 'secondary')),
+    uwvziekverstuurd: () => titel('Ziekmelding verstuurd', ZIEK.naam, `Werkgeversportaal UWV · ${ORG}`) + `
+      <nldd-banner variant="success" icon="check-mark" text="We hebben uw ziekmelding ontvangen" supporting-text="Ontvangen op 2 december 2026 om 10:14."></nldd-banner>
+      <nldd-spacer size="24"></nldd-spacer>` + ziekOverzicht() + knoppen(knop('Terug naar MijnOverheid Zakelijk', 'terug'), knop('Ontvangstbewijs downloaden', 'download', 'secondary')),
     actie: () => doorgeven('Bakkerij De Korenschoof B.V.', 'Voorlopige aanslag aanpassen', 'Uit het bericht van de Belastingdienst van 26 november.', ['Verwacht u een duidelijk hogere of lagere winst over 2027? Dan kunt u de voorlopige aanslag laten aanpassen.', 'Zo voorkomt u dat u later veel moet bijbetalen of lang op een teruggave wacht.'], 'Aanslag aanpassen bij de Belastingdienst'),
     machtigen: () => titel('Iemand machtigen', 'Geef iemand toestemming om namens uw onderneming te handelen.', 'Bakkerij De Korenschoof B.V.') + `
       <nldd-container gap="16">
@@ -253,8 +286,10 @@
   const s = new URLSearchParams(location.search).get('s') || 'email';
   document.getElementById('inhoud').innerHTML = SCHERMEN[s]();
   // Schermen van de Belastingdienst zelf (doorverwijzen): niet de footer van MijnOverheid Zakelijk
-  if (s.startsWith('bd')) document.querySelector('nldd-page-footer-legal-bar-item[slot="start"]').setAttribute('text', 'Mijn Belastingdienst Zakelijk');
-  customElements.whenDefined('nldd-text-field').then(() => { const w = document.getElementById('wie'); if (w) w.value = 'Bilal Yılmaz'; const t = document.getElementById('toelichting'); if (t) t.value = 'Graag doe ik dit ook voor u.'; const wi = document.getElementById('winst'); if (wi) wi.value = '€ 180.000'; const re = document.getElementById('reden'); if (re) re.value = 'Lagere omzet door verbouwing in het voorjaar'; });
+  const SITE = { bd: 'Mijn Belastingdienst Zakelijk', uwv: 'Werkgeversportaal UWV' };
+  const site = Object.keys(SITE).find(k => s.startsWith(k));
+  if (site) document.querySelector('nldd-page-footer-legal-bar-item[slot="start"]').setAttribute('text', SITE[site]);
+  customElements.whenDefined('nldd-text-field').then(() => { const w = document.getElementById('wie'); if (w) w.value = 'Bilal Yılmaz'; const t = document.getElementById('toelichting'); if (t) t.value = 'Graag doe ik dit ook voor u.'; const zd = document.getElementById('ziekdag'); if (zd) zd.value = ZIEK.sinds; const wi = document.getElementById('winst'); if (wi) wi.value = '€ 180.000'; const re = document.getElementById('reden'); if (re) re.value = 'Lagere omzet door verbouwing in het voorjaar'; });
 </script>
 </body>
 </html>
