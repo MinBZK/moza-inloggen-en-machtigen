@@ -661,7 +661,7 @@ const EDGES = [
   ['zoekmachine', 'ondernemersplein'], ['aitool', 'ondernemersplein'], ['ondernemersplein', 'segment'],
   ['segment', 'middelE', 'Eenmanszaak', null, null, null, { bilal: 'Koffiezaak Noon is geen eenmanszaak. Bilal ziet DigiD wel, maar logt in met eHerkenning, of met zijn persoonlijke wallet en een machtiging uit de EBW van het bedrijf.' }],
   ['segment', 'middelB', 'Bedrijf of organisatie', null, null, null, { yassin: 'Yassin heeft een eenmanszaak.' }],
-  ['segment', 'ehF', 'Fiscale eenheid', null, null, null, { yassin: 'Yassin heeft een eenmanszaak.' }],
+  ['segment', 'ehF', 'Fiscale eenheid', null, null, null, { yassin: 'Yassin heeft een eenmanszaak.', ziek: 'Ziekmelden en iemand aannemen gaan niet via een fiscale eenheid: in MOZa zie je die zaken dan niet terug.', aannemen: 'Ziekmelden en iemand aannemen gaan niet via een fiscale eenheid: in MOZa zie je die zaken dan niet terug.' }],
   ['segment', 'middelA', 'Andere onderneming', null, null, null, { yassin: 'Yassin regelt alleen zaken voor zijn eigen eenmanszaak.', bilal: 'Bilal logt in voor zijn eigen werkgever, Koffiezaak Noon.' }],
   ['middelE', 'digid', 'DigiD'], ['middelE', 'ehE', 'eHerkenning'], ['middelE', 'wallet', 'Wallet'],
   ['middelB', 'ehB', 'eHerkenning'], ['middelB', 'ebwB', 'Wallet + EBW'],
@@ -723,7 +723,9 @@ const alleOpties = (id, p = pad) => uit(id).filter(e =>
   (!e.als || lijstje(e.als).some(a => p.includes(a))) && !lijstje(e.alsNiet).some(a => p.includes(a)));
 // Iedere persona ziet dezelfde keuzes, maar kiest sommige niet (niet: { persona: reden })
 const personaIn = p => p.find(id => NODES[id]?.type === 'persona');
-const nietVoor = (e, p = pad) => (e.niet || {})[personaIn(p)];
+// niet mag ook een stap noemen: die keuze valt af als het pad via die stap liep (bv. ziekmelding: geen fiscale eenheid)
+const nietVoor = (e, p = pad) => (e.niet || {})[personaIn(p)] ?? Object.entries(e.niet || {}).find(([k]) => p.includes(k))?.[1];
+const nietPersona = (e, p = pad) => (e.niet || {})[personaIn(p)] != null;
 const opties = (id, p = pad) => alleOpties(id, p).filter(e => !nietVoor(e, p));
 const SOORT = { start: 'Start', taak: 'Stap', keuze: 'Keuze', samen: 'Samenkomst', einde: 'Einde', persona: 'Persona' };
 // Geen eigen stap voor de gebruiker: een samenkomst en een persona (die kies je bij de start)
@@ -1006,7 +1008,9 @@ function renderPaneel() {
   const keuzes = n.type === 'keuze'
     ? `<h3 class="att-kop">${n.systeem ? `Achter de schermen: ${esc(n.wie)} bepaalt` : 'Maak een keuze'}</h3><div class="dl-keuzes">${volgende.map((e, i) =>
         `<button type="button" data-kies="${e.to}"><b>${i + 1}</b><span>${esc(e.label)}${NODES[e.to].label !== e.label ? `<small>${esc(NODES[e.to].label)}</small>` : ''}</span></button>`).join('')}${nietKiezen.map(e =>
-        `<button type="button" disabled aria-disabled="true"><b>-</b><span>${esc(e.label)}<small>${esc(nietVoor(e))}</small></span></button>`).join('')}</div>${nietKiezen.length ? `<p class="dl-hint">Gestippeld: ${nietKiezen.length === 1 ? 'deze keuze maakt' : 'deze keuzes maakt'} ${esc(wie.wie.split(' ')[0])} niet.</p>` : ''}`
+        `<button type="button" disabled aria-disabled="true"><b>-</b><span>${esc(e.label)}<small>${esc(nietVoor(e))}</small></span></button>`).join('')}</div>${nietKiezen.length ? `<p class="dl-hint">Gestippeld: ${nietKiezen.every(e => nietPersona(e))
+          ? `${nietKiezen.length === 1 ? 'deze keuze maakt' : 'deze keuzes maakt'} ${esc(wie.wie.split(' ')[0])} niet.`
+          : `${nietKiezen.length === 1 ? 'deze keuze is' : 'deze keuzes zijn'} niet te kiezen in deze route.`}</p>` : ''}`
     : '';
   const punten = (n.punten || []).length ? `<ul class="att-punten">${n.punten.map(p => `<li>${md(p)}</li>`).join('')}</ul>` : '';
   const inhoud = paneel.querySelector('.att-inhoud');
