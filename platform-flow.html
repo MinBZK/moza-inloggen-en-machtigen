@@ -295,11 +295,13 @@ const NODES = {
     punten: ['De persona\'s komen uit de [klantreizen van MOZa](https://cx-moza.rijksapp.dev/personas/index.html).'] },
   // Persona's: geen eigen stap, de keuze valt bij de start. In het overzicht het beginpunt per persona.
   karin: { type: 'persona', col: 1, row: 3.5, avatar: 'avatars/karin.svg', groep: 'Persona', label: 'Karin Jansen, eigenaar-directeur', wie: 'Karin Jansen', inlog: OPENBAAR,
-    context: 'Karin Jansen is eigenaar-directeur van Koffiezaak Noon, met personeel. Ze handelt namens het bedrijf en machtigt haar werknemers.' },
+    context: 'Karin Jansen is eigenaar-directeur van Koffiezaak Noon, met personeel. Ze handelt namens het bedrijf en machtigt haar werknemers.',
+    punten: ['Koffiezaak Noon werkt met een machtigingenstructuur. Karin logt daarom in met eHerkenning, of met de persoonlijke wallet en een bevoegdheid uit de EBW. Met DigiD wordt ze niet herkend voor MOZa.'] },
   yassin: { type: 'persona', col: 1, row: 1.5, avatar: 'avatars/yassin.svg', groep: 'Persona', label: 'Yassin Amrani, zzp\'er', wie: 'Yassin Amrani', inlog: OPENBAAR,
     context: 'Yassin Amrani heeft een eenmanszaak zonder personeel. Hij regelt zijn zaken zelf, meestal met DigiD.' },
   bilal: { type: 'persona', col: 1, row: 5.5, avatar: 'avatars/bilal.svg', groep: 'Persona', label: 'Bilal Yılmaz, werknemer', wie: 'Bilal Yılmaz', inlog: OPENBAAR,
-    context: 'Bilal Yılmaz is administratief medewerker bij Koffiezaak Noon. Hij doet taken namens het bedrijf, binnen de machtiging die Karin hem gaf.' },
+    context: 'Bilal Yılmaz is werknemer van Karin bij Koffiezaak Noon. Karin heeft hem alleen gemachtigd voor ziekmelden en iemand aannemen.',
+    punten: ['Net als Karin werkt Bilal binnen de machtigingenstructuur van Koffiezaak Noon: hij logt in met eHerkenning, of met de persoonlijke wallet en een machtiging uit de EBW. Met DigiD wordt hij niet herkend voor MOZa.'] },
   aanleiding: { type: 'keuze', col: 2, row: 3.5, groep: 'Ondernemer', label: 'Wat wil de gebruiker regelen met de overheid?', wie: 'de ondernemer', inlog: OPENBAAR,
     context: 'Karin heeft iets te regelen met de overheid. Wat dat is, bepaalt hoe ze bij MijnOverheid Zakelijk terechtkomt.',
     punten: ['Kies de aanleiding om de flow te volgen.'] },
@@ -368,7 +370,7 @@ const NODES = {
     bron: 'Conceptscherm van MOZa, het vervolg op "Voor wie logt u in?". Alleen de middelen die bij dit segment passen.' },
   middelB: { type: 'keuze', col: 7.3, row: 3.5, groep: 'MOZa', label: 'Bedrijf: waarmee inloggen?', wie: 'vennoot, bestuurder of medewerker', inlog: ['bezig', 'Bezig met inloggen'],
     context: 'De ondernemer logt in voor een bedrijf of organisatie, zoals een vof, maatschap, bv of nv.',
-    punten: ['Inloggen namens het bedrijf met eHerkenning, of met de persoonlijke wallet en een bevoegdheid uit de European Business Wallet (EBW).', 'Met DigiD alleen de KvK-gegevens inzien, daarom staat DigiD hier niet bij.'],
+    punten: ['Inloggen namens het bedrijf met eHerkenning, of met de persoonlijke wallet en een bevoegdheid uit de European Business Wallet (EBW).', 'Met DigiD of alleen de persoonlijke wallet wordt de ondernemer niet herkend voor MOZa: bij een machtigingenstructuur moet de bevoegdheid uit eHerkenning of de EBW komen.'],
     scherm: 'schermen/platform-inlogmiddel-bedrijf.png',
     hotspots: [
       { x: 19.1, y: 37.9, b: 61.9, h: 11.2, naar: 'ehB', label: 'eHerkenning' },
@@ -513,10 +515,10 @@ const NODES = {
       { x: 19.8, y: 82.1, b: 60.5, h: 5.0, naar: 'dienst', label: 'Btw-aangifte 3e kwartaal doen' },
     ],
     prototype: 'https://toon.rijks.app/moza-regelrecht/moza-vragen/#/',
-    varianten: { bilal: { context: 'Bilal ziet hetzelfde overzicht, maar alleen met de taken en berichten waarvoor Karin hem gemachtigd heeft: de loonaangifte. De rest van de onderneming ziet hij niet.',
+    varianten: { bilal: { context: 'Bilal ziet hetzelfde overzicht, maar alleen met de taken waarvoor Karin hem gemachtigd heeft: ziekmelden en iemand aannemen. De rest van de onderneming ziet hij niet.',
       punten: ['MOZa haalt de machtigingen op bij het inloggen en filtert het overzicht daarop.', 'Mist Bilal iets, dan vraagt hij Koffiezaak Noon om een extra machtiging.'],
       scherm: 'schermen/platform-m-beperkt-werknemer.png', prototype: null, bron: 'Conceptscherm in de stijl van het MOZa-prototype.',
-      hotspots: [{ x: 19.1, y: 44.4, b: 61.9, h: 8.9, naar: 'dienst', label: 'Loonaangifte november doen' }, { x: 19.1, y: 68.6, b: 61.9, h: 8.9, naar: 'vraagMachtiging', label: 'Machtiging aanvragen' }] } },
+      hotspots: [{ x: 19.1, y: 68.6, b: 61.9, h: 8.9, naar: 'vraagMachtiging', label: 'Machtiging aanvragen' }] } },
     bron: 'Scherm uit het prototype van het MOZa platform (moza-vragen).' },
   dienst: { type: 'taak', col: 15.2, row: 2.5, groep: 'MOZa', label: 'Kies een dienst', wie: 'de ondernemer, bij MOZa', inlog: NAMENS,
     context: 'Bijvoorbeeld de btw-aangifte bij de Belastingdienst.',
@@ -703,12 +705,15 @@ const EDGES = [
   ['bericht', 'berichtWaar'], ['berichtWaar', 'segment', 'MOZa', [[5.5, 2.5], [5.5, 3.5]]], ['berichtWaar', 'segment_bd', 'Belastingdienst'], ['ziek', 'segment'],
   ['aannemen', 'zoeken'], ['zoeken', 'zoekmachine', 'Zoekmachine'], ['zoeken', 'aitool', 'AI-tool'],
   ['zoekmachine', 'ondernemersplein'], ['aitool', 'ondernemersplein'], ['ondernemersplein', 'segment'],
-  ['segment', 'middelE', 'Eenmanszaak', null, null, null, { bilal: 'Koffiezaak Noon is geen eenmanszaak. Bilal ziet DigiD wel, maar logt in met eHerkenning, of met zijn persoonlijke wallet en een machtiging uit de EBW van het bedrijf.' }],
+  ['segment', 'middelE', 'Eenmanszaak', null, null, null, { karin: 'Koffiezaak Noon is geen eenmanszaak maar een bedrijf met een machtigingenstructuur. DigiD werkt daarvoor niet; Karin logt in met eHerkenning, of met haar persoonlijke wallet en een bevoegdheid uit de EBW.', bilal: 'Koffiezaak Noon is geen eenmanszaak. Bilal ziet DigiD wel, maar logt in met eHerkenning, of met zijn persoonlijke wallet en een machtiging uit de EBW van het bedrijf.' }],
   ['segment', 'middelB', 'Bedrijf of organisatie', null, null, null, { yassin: 'Yassin heeft een eenmanszaak.' }],
   ['segment', 'ehF', 'Fiscale eenheid', null, null, null, { yassin: 'Yassin heeft een eenmanszaak.', ziek: 'Ziekmelden en iemand aannemen gaan niet via een fiscale eenheid: in MOZa zie je die zaken dan niet terug.', aannemen: 'Ziekmelden en iemand aannemen gaan niet via een fiscale eenheid: in MOZa zie je die zaken dan niet terug.' }],
   ['segment', 'middelA', 'Andere onderneming', null, null, null, { yassin: 'Yassin regelt alleen zaken voor zijn eigen eenmanszaak.', bilal: 'Bilal logt in voor zijn eigen werkgever, Koffiezaak Noon.' }],
   ['middelE', 'digid', 'DigiD'], ['middelE', 'ehE', 'eHerkenning'], ['middelE', 'wallet', 'Wallet'],
   ['middelB', 'ehB', 'eHerkenning'], ['middelB', 'ebwB', 'Wallet + EBW'],
+  // Bij een bedrijf met een machtigingenstructuur: zichtbaar, maar voor niemand te kiezen ('*'); niet in het overzicht getekend
+  ['middelB', 'digid', 'DigiD', null, null, null, { '*': 'Met DigiD wordt u niet herkend voor MOZa: de bevoegdheid binnen de machtigingenstructuur staat niet in DigiD.' }],
+  ['middelB', 'wallet', 'Alleen persoonlijke wallet', null, null, null, { '*': 'Alleen de persoonlijke wallet is niet genoeg: de bevoegdheid of machtiging komt uit de EBW. Kies Wallet + EBW.' }],
   ['middelA', 'ehA', 'eHerkenning'], ['middelA', 'ebwA', 'Wallet + EBW'],
   ['digid', 'aantal'],
   ['aantal', 'kies', 'Meerdere'], ['aantal', 'samen', 'Eén', [[9.7, -0.55], [13.2, -0.55]]], ['aantal', 'geen', 'Geen'], ['geen', 'anderMiddel'],
@@ -717,7 +722,7 @@ const EDGES = [
   ['samen', 'doel', null, null, null, 'aannemen'],
   ['samen', 'aanvraagInfo', 'Iemand aannemen', [[13.75, 3.5], [13.75, 8]], 'aannemen'],
   ['aanvraagInfo', 'berekening'], ['berekening', 'toestemming'], ['toestemming', 'aanvraag'], ['aanvraag', 'aanvraagKlaar'],
-  ['doel', 'berichtLezen', 'Bericht lezen', null, 'bericht'], ['doel', 'dienst', 'Dienst gebruiken'], ['doel', 'machtig', 'Iemand machtigen', null, null, ['digid', 'wallet'], { bilal: 'Bilal mag zelf niemand machtigen. Dat doet Karin.' }], ['doel', 'machtigDigid', 'Iemand machtigen', null, ['digid', 'wallet'], null, { bilal: 'Bilal mag zelf niemand machtigen. Dat doet Karin.' }],
+  ['doel', 'berichtLezen', 'Bericht lezen', null, 'bericht'], ['doel', 'dienst', 'Dienst gebruiken', null, null, null, { bilal: 'Bilal is alleen gemachtigd voor ziekmelden en iemand aannemen. Andere diensten, zoals de btw-aangifte, ziet hij niet.' }], ['doel', 'machtig', 'Iemand machtigen', null, null, ['digid', 'wallet'], { bilal: 'Bilal mag zelf niemand machtigen. Dat doet Karin.' }], ['doel', 'machtigDigid', 'Iemand machtigen', null, ['digid', 'wallet'], null, { bilal: 'Bilal mag zelf niemand machtigen. Dat doet Karin.' }],
   ['doel', 'vraagMachtiging', 'Aanvragen', null, null, null, { karin: 'Karin is eigenaar-directeur en mag al alles.', yassin: 'Yassin is de enige bevoegde van zijn eenmanszaak.' }], ['vraagMachtiging', 'verzoek'],
   ['machtigDigid', 'ehMachtigen', 'eHerkenning'], ['machtigDigid', 'ebwMachtigen', 'Wallet + EBW'], ['machtigDigid', 'ehAanschaffen', 'Nog geen van beide'],
   ['ebwMachtigen', 'machtig'],
@@ -778,7 +783,7 @@ const alleOpties = (id, p = pad) => uit(id).filter(e =>
 // Iedere persona ziet dezelfde keuzes, maar kiest sommige niet (niet: { persona: reden })
 const personaIn = p => p.find(id => NODES[id]?.type === 'persona');
 // niet mag ook een stap noemen: die keuze valt af als het pad via die stap liep (bv. ziekmelding: geen fiscale eenheid)
-const nietVoor = (e, p = pad) => (e.niet || {})[personaIn(p)] ?? Object.entries(e.niet || {}).find(([k]) => p.includes(k))?.[1];
+const nietVoor = (e, p = pad) => (e.niet || {})[personaIn(p)] ?? Object.entries(e.niet || {}).find(([k]) => p.includes(k))?.[1] ?? (e.niet || {})['*'];
 const nietPersona = (e, p = pad) => (e.niet || {})[personaIn(p)] != null;
 const opties = (id, p = pad) => alleOpties(id, p).filter(e => !nietVoor(e, p));
 const SOORT = { start: 'Start', taak: 'Stap', keuze: 'Keuze', samen: 'Samenkomst', einde: 'Einde', persona: 'Persona' };
@@ -1195,7 +1200,7 @@ function renderOverzicht() {
   const breedte = OX + maxCol * CW + 68 + 40, hoogte = OY + maxRow * RH + 90;
   const opPad = new Set(pad), padRand = new Set(pad.slice(1).map((id, i) => pad[i] + '>' + id));
   let s = `<svg width="${breedte}" height="${hoogte}" viewBox="0 0 ${breedte} ${hoogte}" xmlns="http://www.w3.org/2000/svg"><defs>${pijl('#555', 'og')}${pijl('#1f5fa8', 'ob')}</defs>`;
-  for (const e of EDGES.filter(inDv)) {
+  for (const e of EDGES.filter(e => inDv(e) && !(e.niet || {})['*'])) {
     const [ax, ay] = pos(e.from), [bx, by] = pos(e.to);
     const via = e.via && e.via.map(([c, r]) => [OX + c * CW, OY + r * RH]);
     const pts = route(e.from, e.to, ax, ay, bx, by, via);
