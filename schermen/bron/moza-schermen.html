@@ -69,7 +69,7 @@
 
   // Gemachtigde met beperkte machtigingen: Bilal, werknemer
   const GEM = {
-    werknemer: { naam: 'Bilal Yılmaz', rol: 'Werknemer', taak: 'Ziekmelding doorgeven', dienst: 'Ziekmelden en iemand aannemen', datum: 'uiterlijk in de 6e ziekteweek', bij: 'UWV', ander: 'Btw-aangifte doen', mist: 'Btw-aangifte, loonaangifte, berichten van de Belastingdienst en machtigingen' },
+    werknemer: { naam: 'Bilal Yılmaz', rol: 'Werknemer', org: 'Koffiezaak Noon', eigenaar: 'Karin Jansen', taak: 'Ziekmelding doorgeven', dienst: 'Ziekmelden en iemand aannemen', datum: 'uiterlijk in de 6e ziekteweek', bij: 'UWV', ander: 'Btw-aangifte doen', mist: 'Btw-aangifte, loonaangifte, berichten van de Belastingdienst en machtigingen' },
   };
   const g = GEM[new URLSearchParams(location.search).get('wie')] || GEM.werknemer;
   const ORG = 'Bakkerij De Korenschoof B.V.';
@@ -272,25 +272,30 @@
       <li><strong>Machtig anderen.</strong> In het machtigingenregister van uw leverancier, of hier in MijnOverheid Zakelijk.</li></ol>
       <p>Een eHerkenningsmiddel kost geld. De prijs verschilt per leverancier.</p>`) +
       knoppen(knop('Kies een leverancier', 'leverancier', 'primary', 'arrow-right-out-bucket'), knop('Ik heb eHerkenning, log in', 'inloggen', 'secondary')),
-    beperkt: () => titel(ORG, `Ingelogd als ${g.naam} · ${g.rol}`, 'MijnOverheid Zakelijk') + `
-      <nldd-banner variant="neutral" icon="key" text="U bent gemachtigd voor: ${g.dienst}" supporting-text="U ziet alleen de taken en berichten waarvoor ${ORG} u heeft gemachtigd."></nldd-banner>
+    // Actiegericht: per case wat u kunt doen, en bij wie u anders een machtiging aanvraagt
+    beperkt: () => titel(g.org, `Ingelogd als ${g.naam} · ${g.rol}`, 'MijnOverheid Zakelijk') + `
+      <nldd-banner variant="neutral" icon="key" text="U bent gemachtigd voor: ${g.dienst}" supporting-text="U ziet alleen de taken en berichten waarvoor ${g.eigenaar} u heeft gemachtigd."></nldd-banner>
       <nldd-spacer size="24"></nldd-spacer>
       <nldd-title size="4"><h2>Uw taken</h2></nldd-title>
       <nldd-spacer size="12"></nldd-spacer>
       <nldd-list appearance="box-base" aria-label="Uw taken">${rij('check-list', `**${g.taak}**`, `${g.bij || 'Belastingdienst'} · ${g.datum}`, 'taak')}</nldd-list>
       <nldd-spacer size="32"></nldd-spacer>
-      <nldd-title size="4"><h2>Niet zichtbaar voor u</h2><p slot="supporting-text">${g.mist}.</p></nldd-title>
+      <nldd-title size="4"><h2>Wat wilt u doen?</h2></nldd-title>
       <nldd-spacer size="12"></nldd-spacer>
-      <nldd-list appearance="box-base" aria-label="Meer machtigingen">${rij('lock-closed', '**Machtiging aanvragen**', `Vraag ${ORG} om een machtiging voor meer taken.`, 'aanvragen', 'Geen machtiging')}</nldd-list>`,
+      <nldd-list appearance="box-base" aria-label="Wat wilt u doen?">
+        ${rij('add-user', '**Ik wil iemand aannemen**', 'U bent hiervoor gemachtigd. U kunt meteen beginnen.', '', 'Gemachtigd')}
+        ${[['Ik wil de btw-aangifte doen'], ['Ik wil de loonaangifte doen'], ['Ik wil berichten van de Belastingdienst lezen']].map(([t]) =>
+          rij('lock-closed', `**${t}**`, `Dan kunt u een machtiging aanvragen bij ${g.eigenaar}.`, 'aanvragen', 'Geen machtiging')).join('')}
+      </nldd-list>`,
     gemtaak: () => doorgeven(ORG, g.taak, `U doet dit namens ${ORG}, met uw machtiging.`, ['De Belastingdienst ziet wie u bent en namens welke onderneming u handelt.', `Uw machtiging geldt alleen voor: ${g.dienst.toLowerCase()}.`, `Verstuur de aangifte ${g.datum}.`], 'Verder bij de Belastingdienst'),
-    machtigingvragen: () => titel('Machtiging aanvragen', `Vraag ${ORG} om een machtiging.`, `Ingelogd als ${g.naam}`) + `
+    machtigingvragen: () => titel('Machtiging aanvragen', `Vraag ${g.eigenaar} om een machtiging voor ${g.org}.`, `Ingelogd als ${g.naam}`) + `
       <nldd-container gap="16">
         <nldd-form-field label="Voor welke dienst?"><nldd-dropdown><select><option>${g.ander} (Belastingdienst)</option><option>Berichten lezen</option></select></nldd-dropdown></nldd-form-field>
         <nldd-form-field label="Toelichting voor de onderneming" optional><nldd-text-field id="toelichting"></nldd-text-field></nldd-form-field>
       </nldd-container>
-      <nldd-spacer size="24"></nldd-spacer>` + tekst(`<p>De eigenaar of bestuurder van ${ORG} krijgt uw verzoek in MijnOverheid Zakelijk en beslist erover.</p>`) + knoppen(knop('Verzoek versturen', 'versturen'), knop('Annuleren', 'terug', 'secondary')),
+      <nldd-spacer size="24"></nldd-spacer>` + tekst(`<p>${g.eigenaar} krijgt uw verzoek in MijnOverheid Zakelijk en beslist erover.</p>`) + knoppen(knop('Verzoek versturen', 'versturen'), knop('Annuleren', 'terug', 'secondary')),
     verzoek: () => titel('Verzoek verstuurd', '', `Ingelogd als ${g.naam}`) + `
-      <nldd-banner variant="success" icon="check-mark" text="Uw verzoek is verstuurd naar ${ORG}" supporting-text="U krijgt bericht zodra de onderneming heeft beslist. Daarna ziet u de nieuwe taken in uw overzicht."></nldd-banner>
+      <nldd-banner variant="success" icon="check-mark" text="Uw verzoek is verstuurd naar ${g.eigenaar}" supporting-text="U krijgt bericht zodra de onderneming heeft beslist. Daarna ziet u de nieuwe taken in uw overzicht."></nldd-banner>
       <nldd-spacer size="24"></nldd-spacer>` + knoppen(knop('Naar het overzicht', 'klaar')),
   };
   const s = new URLSearchParams(location.search).get('s') || 'email';
