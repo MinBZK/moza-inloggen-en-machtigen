@@ -194,12 +194,6 @@
         </nldd-list-item>
         <nldd-list-item>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell vertical-alignment="top" width="48px" text="**V27**"></nldd-text-cell>
-          <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell text="**Krijgt UWV hetzelfde pseudoniem van Bilal als wanneer hij rechtstreeks bij UWV inlogt (deel 4)?**" supporting-text="Stap 13: Verklaring met twee delen"></nldd-text-cell>
-        </nldd-list-item>
-        <nldd-list-item>
-          <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-text-cell vertical-alignment="top" width="48px" text="**V28**"></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-text-cell text="**Welk koppelvlak gebruiken MOZa en UWV voor de transactie, en staat dat in het afsprakenstelsel of spreken ze dat per dienst af?**" supporting-text="Stap 16: Transactie naar UWV"></nldd-text-cell>
@@ -593,7 +587,7 @@
    "lead": "De leverancier stuurt één verklaring (assertion) naar de makelaar, met twee versleutelde delen: ID@UWV en ID@MOZa.",
    "punten": [
     "**ID@UWV**",
-    "De identiteit van Bilal voor UWV: zijn pseudoniem voor UWV, het KVK-nummer van Noon en de dienst. Versleuteld, zodat alleen UWV dit deel kan openen.",
+    "De identiteit van Bilal voor UWV: zijn pseudoniem voor UWV, het KVK-nummer van Noon en de dienst. Versleuteld, zodat alleen UWV dit deel kan openen. Het is hetzelfde ID als wanneer Bilal rechtstreeks bij UWV inlogt (deel 4), dus UWV herkent Bilal ook als hij via MOZa komt.",
     "**ID@MOZa**",
     "De identiteit van Bilal voor MOZa: een eigen pseudoniem voor MOZa. Versleuteld, zodat alleen MOZa dit deel kan openen.",
     "**Ondertekend**",
@@ -603,13 +597,7 @@
     "Een ID bestaat bij eHerkenning uit een pseudoniem plus het KVK-nummer, zoals in deel 4.",
     "Ook ID@MOZa bevat het KVK-nummer, zodat MOZa weet namens welk bedrijf Bilal werkt."
    ],
-   "vragen": [
-    [
-     "27",
-     "Krijgt UWV hetzelfde pseudoniem van Bilal als wanneer hij rechtstreeks bij UWV inlogt (deel 4)?",
-     "Dan kan UWV Bilal herkennen, ongeacht of hij via MOZa of rechtstreeks komt."
-    ]
-   ],
+   "vragen": [],
    "kaarten": [
     {
      "soort": "verklaring",
@@ -783,8 +771,8 @@
     "href": "eherkenning-dienstencatalogus.html",
     "soort": "Overzicht",
     "naam": "Dienstencatalogus eHerkenning",
-    "uitleg": "Dienstaanbieders, diensten, portaaldiensten en dienstbemiddelaars, en waar MOZa zou kunnen passen.",
-    "stappen": 7
+    "uitleg": "Dienstaanbieders, diensten, portaaldiensten en dienstbemiddelaars, en hoe MOZa via een portaaldienst bemiddelt.",
+    "stappen": 6
    },
    {
     "href": "eherkenning-inloggen.html",

@@ -43,7 +43,7 @@
       <nldd-spacer size="12"></nldd-spacer>
       <nldd-rich-text><ul>
 <li><strong>Twee fasen.</strong> Eerst logt Bilal in op MOZa zelf (fase A). Als hij de Berichtenbox opent, vraagt MOZa met SSO in één keer een inlog aan voor de berichtendiensten van alle dienstaanbieders (fase B). Bilal vult maar één keer zijn accountgegevens in.</li>
-<li><strong>Altijd als portaal.</strong> Bemiddeling voor meerdere dienstaanbieders gaat altijd met de bemiddelaar als portaal. Een variant "zonder portaal" bestaat daarom niet.</li>
+<li><strong>Altijd via een portaaldienst.</strong> MOZa registreert de portaaldienst MOZa-portaal en bemiddelt daarmee voor diensten van meerdere dienstaanbieders. Een variant zonder portaaldienst bestaat niet.</li>
 <li><strong>Eén verklaring, een ID per partij.</strong> MOZa krijgt ID@MOZa met een eigen pseudoniem. Elke dienstaanbieder waarvoor Bilal gemachtigd is, krijgt een eigen versleuteld ID (zoals ID@UWV), dat alleen hij kan openen.</li>
 <li><strong>MOZa geeft door.</strong> MOZa stuurt elke dienstaanbieder zijn eigen ID server-to-server, en haalt zo de berichten op voor de Berichtenbox.</li>
 <li><strong>Toestemming via de catalogus.</strong> Per dienst staat in de dienstencatalogus dat MOZa mag bemiddelen, en het OIN van MOZa moet op de lijst met toegestane dienstbemiddelaars staan. Nu staat daar alleen de eIDAS BerichtenService van RVO op.</li>
@@ -210,7 +210,7 @@
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-text-cell vertical-alignment="top" width="48px" text="**V29**"></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell text="**Hoe staat MOZa zelf in de dienstencatalogus: als gewone dienst of als portaaldienst (IsPortal)? En heeft Bilal een machtiging nodig voor die dienst van MOZa?**" supporting-text="Stap 2: Inlogverzoek voor MOZa"></nldd-text-cell>
+          <nldd-text-cell text="**Heeft Bilal een machtiging nodig voor de portaaldienst MOZa-portaal zelf?**" supporting-text="Stap 2: Inlogverzoek voor MOZa"></nldd-text-cell>
         </nldd-list-item>
         <nldd-list-item>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
@@ -261,7 +261,7 @@
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-text-cell vertical-alignment="top" width="72px" text="**V9**"></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell text="**Kan een dienstbemiddelaar meerdere diensten van verschillende dienstaanbieders bemiddelen?**" supporting-text="Ja, als portaal: dat is de dynamische dienstbemiddeling op deze pagina."></nldd-text-cell>
+          <nldd-text-cell text="**Kan een dienstbemiddelaar meerdere diensten van verschillende dienstaanbieders bemiddelen?**" supporting-text="Ja, via een portaaldienst: dat is de dynamische dienstbemiddeling op deze pagina."></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-cell width="112px" vertical-alignment="top"><nldd-tag color="success" size="sm" text="Beantwoord"></nldd-tag></nldd-cell>
         </nldd-list-item>
@@ -269,7 +269,7 @@
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-text-cell vertical-alignment="top" width="72px" text="**V10a-b**"></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell text="**Kan dat zonder portaaldienst, en is dan per dienst een apart inlogverzoek nodig?**" supporting-text="Bemiddeling voor meerdere dienstaanbieders gaat altijd met de bemiddelaar als portaal. Er is één verzoek voor alle diensten (stap 15), geen apart verzoek per dienst. Of het portaal een portaaldienst in de zin van de catalogus is: zie V29."></nldd-text-cell>
+          <nldd-text-cell text="**Kan dat zonder portaaldienst, en is dan per dienst een apart inlogverzoek nodig?**" supporting-text="Bemiddeling voor meerdere dienstaanbieders gaat altijd met de bemiddelaar als portaal. Er is één verzoek voor alle diensten (stap 15), geen apart verzoek per dienst. MOZa registreert daarvoor de portaaldienst MOZa-portaal (deel 3, toelichting 3 en 6)."></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-cell width="112px" vertical-alignment="top"><nldd-tag color="success" size="sm" text="Beantwoord"></nldd-tag></nldd-cell>
         </nldd-list-item>
@@ -293,9 +293,9 @@
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-text-cell vertical-alignment="top" width="72px" text="**V15**"></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell text="**Heeft een portaaldienst een eigen dienstcode?**" supporting-text="MOZa logt eerst in voor zichzelf, dus MOZa heeft een eigen dienst in de catalogus. Of dat een portaaldienst (IsPortal) is: zie V29."></nldd-text-cell>
+          <nldd-text-cell text="**Heeft een portaaldienst een eigen dienstcode?**" supporting-text="Ja: MOZa registreert de portaaldienst MOZa-portaal, met een eigen dienstcode, en logt daar eerst op in (stap 2)."></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-cell width="112px" vertical-alignment="top"><nldd-tag color="warning" size="sm" text="Deels"></nldd-tag></nldd-cell>
+          <nldd-cell width="112px" vertical-alignment="top"><nldd-tag color="success" size="sm" text="Beantwoord"></nldd-tag></nldd-cell>
         </nldd-list-item>
         <nldd-list-item>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
@@ -309,7 +309,7 @@
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-text-cell vertical-alignment="top" width="72px" text="**V17a-b, V18a-b, V23**"></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell text="**Welk pseudoniem komt er in de verklaring?**" supporting-text="MOZa krijgt ID@MOZa met een eigen pseudoniem, en elke dienstaanbieder een eigen ID (bijvoorbeeld ID@UWV) dat alleen hij kan openen. Of dat hetzelfde pseudoniem is als bij rechtstreeks inloggen: zie V27."></nldd-text-cell>
+          <nldd-text-cell text="**Welk pseudoniem komt er in de verklaring?**" supporting-text="MOZa krijgt ID@MOZa met een eigen pseudoniem, en elke dienstaanbieder een eigen ID (bijvoorbeeld ID@UWV) dat alleen hij kan openen. Dat is hetzelfde ID als wanneer Bilal rechtstreeks bij die dienstaanbieder inlogt."></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-cell width="112px" vertical-alignment="top"><nldd-tag color="success" size="sm" text="Beantwoord"></nldd-tag></nldd-cell>
         </nldd-list-item>
@@ -412,14 +412,14 @@
    "lead": "MOZa stuurt een inlogverzoek naar zijn herkenningsmakelaar, voor MOZa zelf.",
    "punten": [
     "Het verzoek is voor MOZa als bemiddelaar, nog niet voor de dienstaanbieders.",
-    "Daarvoor heeft MOZa een eigen dienst in de dienstencatalogus nodig."
+    "Daarvoor registreert MOZa de portaaldienst MOZa-portaal in de dienstencatalogus (zie deel 3)."
    ],
    "aannames": [],
    "vragen": [
     [
      "29",
-     "Hoe staat MOZa zelf in de dienstencatalogus: als gewone dienst of als portaaldienst (IsPortal)? En heeft Bilal een machtiging nodig voor die dienst van MOZa?",
-     "MOZa treedt op als portaal, maar het is niet duidelijk of dat een portaaldienst in de zin van de catalogus is. Zie ook vraag 26 in deel 5."
+     "Heeft Bilal een machtiging nodig voor de portaaldienst MOZa-portaal zelf?",
+     "Zie ook vraag 26 in deel 5."
     ]
    ],
    "kaarten": [
@@ -438,7 +438,7 @@
       [
        "ServiceName",
        "MOZa-portaal",
-       "Dienstnaam"
+       "Portaaldienst (IsPortal = true)"
       ],
       [
        "ServiceID",
@@ -897,17 +897,13 @@
    "punten": [
     "De verklaring bevat ID@MOZa, ID@UWV en ID@Belastingdienst, ondertekend door Z login.",
     "MOZa kan alleen ID@MOZa openen. UWV kan alleen ID@UWV openen, de Belastingdienst alleen ID@Belastingdienst.",
-    "Een ID@RVO zit er niet in, omdat Bilal daarvoor niet gemachtigd is."
+    "Een ID@RVO zit er niet in, omdat Bilal daarvoor niet gemachtigd is.",
+    "Elke dienstaanbieder krijgt hetzelfde ID als wanneer Bilal rechtstreeks bij hem inlogt."
    ],
    "aannames": [
     "Een ID bestaat bij eHerkenning uit een pseudoniem per partij plus het KVK-nummer, zoals in deel 4."
    ],
    "vragen": [
-    [
-     "27 (eerder)",
-     "Krijgt elke dienstaanbieder hetzelfde pseudoniem van Bilal als wanneer hij rechtstreeks bij die dienstaanbieder inlogt?",
-     ""
-    ],
     [
      "32",
      "MOZa kan ID@UWV en ID@Belastingdienst niet lezen, maar ziet wel voor welke dienstaanbieders er een ID meekomt. MOZa weet dus voor welke diensten Bilal gemachtigd is. Is dat wenselijk en toegestaan?",
@@ -1058,8 +1054,8 @@
     "href": "eherkenning-dienstencatalogus.html",
     "soort": "Overzicht",
     "naam": "Dienstencatalogus eHerkenning",
-    "uitleg": "Dienstaanbieders, diensten, portaaldiensten en dienstbemiddelaars, en waar MOZa zou kunnen passen.",
-    "stappen": 7
+    "uitleg": "Dienstaanbieders, diensten, portaaldiensten en dienstbemiddelaars, en hoe MOZa via een portaaldienst bemiddelt.",
+    "stappen": 6
    },
    {
     "href": "eherkenning-inloggen.html",

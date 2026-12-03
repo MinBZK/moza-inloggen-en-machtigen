@@ -140,15 +140,9 @@
       <nldd-list appearance="box-tinted" aria-label="Open vragen">
         <nldd-list-item>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell vertical-alignment="top" width="48px" text="**V11**"></nldd-text-cell>
-          <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell text="**Klopt het dat PseudoID&#x27;s bestaan zodat de dienst niet ziet &quot;wie&quot; Bilal is (persoonsgegevens)?**" supporting-text="Stap 11: Assertion en PseudoID"></nldd-text-cell>
-        </nldd-list-item>
-        <nldd-list-item>
-          <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-text-cell vertical-alignment="top" width="48px" text="**V12**"></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell text="**Klopt het dat er per dienst(aanbieder) een apart PseudoID wordt aangemaakt? Wat zijn hierbij de privacyoverwegingen en hoe zwaar wegen die? (Bijv.: zo kan nooit worden achterhaald voor welke diensten persoon Bilal allemaal gemachtigd is → waarom is dat belangrijk?)**" supporting-text="Stap 11: Assertion en PseudoID"></nldd-text-cell>
+          <nldd-text-cell text="**Wat zijn de privacyoverwegingen achter een apart PseudoID per dienstaanbieder, en hoe zwaar wegen die? (Bijv.: zo kan niet worden achterhaald voor welke diensten Bilal allemaal gemachtigd is. Waarom is dat belangrijk?)**" supporting-text="Stap 11: Assertion en PseudoID"></nldd-text-cell>
         </nldd-list-item>
       </nldd-list>
     </nldd-simple-section>
@@ -423,19 +417,15 @@
     "en dat de identiteit van deze gebruiker is gecontroleerd op het vereiste betrouwbaarheidsniveau (EH3).",
     "De assertion gaat naar de makelaar. Die kan het bericht niet ontsleutelen en geeft het ongeopend door aan UWV.",
     "UWV kan het bericht wel ontsleutelen en weet nu dat Bilal inderdaad mag inloggen.",
-    "**PseudoID per dienst**",
-    "Het PseudoID is uniek per dienst: logt Bilal in bij een andere dienst, dan krijgt hij een ander PseudoID. Bij elke inlog op dezelfde dienst is het PseudoID wel steeds hetzelfde."
+    "**PseudoID per dienstaanbieder**",
+    "Het PseudoID is een pseudoniem: UWV kan Bilal bij een volgende inlog herkennen, maar krijgt geen nummer waarmee andere partijen hem ook kennen.",
+    "Het PseudoID is uniek per dienstaanbieder: logt Bilal in bij een andere dienstaanbieder, dan krijgt hij een ander PseudoID. Bij elke inlog bij dezelfde dienstaanbieder is het PseudoID wel steeds hetzelfde."
    ],
    "aannames": [],
    "vragen": [
     [
-     "11",
-     "Klopt het dat PseudoID's bestaan zodat de dienst niet ziet \"wie\" Bilal is (persoonsgegevens)?",
-     ""
-    ],
-    [
      "12",
-     "Klopt het dat er per dienst(aanbieder) een apart PseudoID wordt aangemaakt? Wat zijn hierbij de privacyoverwegingen en hoe zwaar wegen die? (Bijv.: zo kan nooit worden achterhaald voor welke diensten persoon Bilal allemaal gemachtigd is → waarom is dat belangrijk?)",
+     "Wat zijn de privacyoverwegingen achter een apart PseudoID per dienstaanbieder, en hoe zwaar wegen die? (Bijv.: zo kan niet worden achterhaald voor welke diensten Bilal allemaal gemachtigd is. Waarom is dat belangrijk?)",
      ""
     ]
    ],
@@ -526,8 +516,8 @@
     "href": "eherkenning-dienstencatalogus.html",
     "soort": "Overzicht",
     "naam": "Dienstencatalogus eHerkenning",
-    "uitleg": "Dienstaanbieders, diensten, portaaldiensten en dienstbemiddelaars, en waar MOZa zou kunnen passen.",
-    "stappen": 7
+    "uitleg": "Dienstaanbieders, diensten, portaaldiensten en dienstbemiddelaars, en hoe MOZa via een portaaldienst bemiddelt.",
+    "stappen": 6
    },
    {
     "href": "eherkenning-inloggen.html",
