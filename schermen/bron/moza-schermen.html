@@ -67,7 +67,7 @@
       <nldd-rich-text><ol>${stappen.map((s) => `<li>${s}</li>`).join('')}</ol><p>Lukt het niet? <a href="#">Bekijk de hulp bij inloggen</a></p></nldd-rich-text>
     </nldd-container>`;
   const doorgeven = (overline, h, uitleg, punten, knoptekst, naar = 'de Belastingdienst') => titel(h, uitleg, overline) + `
-    <nldd-banner variant="neutral" icon="info-circle" text="U gaat naar ${naar}" supporting-text="MijnOverheid Zakelijk geeft door voor welke onderneming u inlogt. U hoeft dat daar niet opnieuw te kiezen."></nldd-banner>
+    <nldd-banner variant="neutral" icon="info-circle" text="U gaat naar ${naar}" supporting-text="U hoeft niet opnieuw in te loggen. MijnOverheid Zakelijk geeft door wie u bent, voor welke onderneming u handelt en met welke machtiging."></nldd-banner>
     <nldd-spacer size="24"></nldd-spacer>` + tekst(`<ul>${punten.map((p) => `<li>${p}</li>`).join('')}</ul>`) + knoppen(knop(knoptekst, 'verder', 'primary', 'arrow-right-out-bucket'), knop('Terug naar het overzicht', 'terug', 'secondary'));
 
   // Gemachtigde met beperkte machtigingen: Bilal, werknemer
@@ -234,7 +234,7 @@
       titel('Ziekmelding verstuurd', ZIEK.naam, ORG) + `
       <nldd-banner variant="success" icon="check-mark" text="UWV heeft uw ziekmelding ontvangen" supporting-text="Ontvangen op 2 december 2026 om 10:14. U vindt de melding en het ontvangstbewijs in uw dossier."></nldd-banner>
       <nldd-spacer size="24"></nldd-spacer>` + ziekOverzicht() + knoppen(knop('Naar het overzicht', 'klaar')),
-    ziekdoorgeven: () => doorgeven(ORG, `Ziekmelding ${ZIEK.naam}`, 'Dit regelt u in het werkgeversportaal van UWV.', ['Log in bij UWV met eHerkenning.', 'Controleer de gegevens en vul de eerste ziektedag in.', `Verstuur de ziekmelding uiterlijk ${ZIEK.uiterlijk}.`], 'Verder bij UWV', 'UWV'),
+    ziekdoorgeven: () => doorgeven(ORG, `Ziekmelding ${ZIEK.naam}`, 'Dit regelt u in het werkgeversportaal van UWV.', ['Controleer de gegevens en vul de eerste ziektedag in.', `Verstuur de ziekmelding uiterlijk ${ZIEK.uiterlijk}.`], 'Verder bij UWV', 'UWV'),
     uwvziek: () => titel('Ziekmelding doorgeven', `${ZIEK.naam} · uiterlijk ${ZIEK.uiterlijk}`, `Werkgeversportaal UWV · ${ORG}`) + ziekFormulier('Gegevens uit de polisadministratie.') + knoppen(knop('Ziekmelding versturen', 'verder'), knop('Annuleren', 'terug', 'secondary')),
     uwvziekverstuurd: () => titel('Ziekmelding verstuurd', ZIEK.naam, `Werkgeversportaal UWV · ${ORG}`) + `
       <nldd-banner variant="success" icon="check-mark" text="We hebben uw ziekmelding ontvangen" supporting-text="Ontvangen op 2 december 2026 om 10:14."></nldd-banner>
