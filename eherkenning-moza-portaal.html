@@ -31,10 +31,10 @@
       <nldd-spacer size="16"></nldd-spacer>
       <nldd-banner data-ai-disclaimer variant="warning" size="sm" icon="sparkles" text="Bij het maken van deze content is gebruikgemaakt van AI."></nldd-banner>
       <nldd-spacer size="16"></nldd-spacer>
-      <nldd-banner variant="accent" icon="lightbulb" text="Conceptflow" supporting-text="Dit is een denkrichting, geen bestaande flow. We nemen de presentatie ETD-stelsel en dienstbemiddeling (eIDAS) v0.3 als uitgangspunt; of het voor MOZa zo kan, moeten de open vragen uitwijzen."></nldd-banner>
+      <nldd-banner variant="accent" icon="lightbulb" text="Conceptflow" supporting-text="Dit is een denkrichting, geen bestaande flow. Of het voor MOZa zo kan, moeten de open vragen uitwijzen."></nldd-banner>
       <nldd-spacer size="16"></nldd-spacer>
-      <nldd-rich-text><p>Bilal logt in op het MOZa-portaal en ziet daarna de informatie van alle aangesloten diensten waarvoor hij gemachtigd is. MOZa regelt het inloggen namens de dienstaanbieders (UWV, RVO en de Belastingdienst). In de presentatie heet dit <strong>dynamische dienstbemiddeling</strong>: portaalondersteuning met een SSO-beleving.</p>
-<p>De flow volgt de presentatie <em>ETD-stelsel en dienstbemiddeling (eIDAS) v0.3</em>, die we hier als uitgangspunt nemen. Lees eerst <a href="eherkenning-dienstbemiddeling.html">Dienstbemiddeling voor één dienst (statisch)</a>: daar staat de basis. Deze pagina vervangt de eerdere conceptflows "mét portaaldienst" en "zónder portaaldienst"; wat er met de vragen van toen is gebeurd, staat onderaan.</p></nldd-rich-text>
+      <nldd-rich-text><p>Bilal logt in op het MOZa-portaal en ziet daarna de informatie van alle aangesloten diensten waarvoor hij gemachtigd is. MOZa regelt het inloggen namens de dienstaanbieders (UWV, RVO en de Belastingdienst). Dit heet <strong>dynamische dienstbemiddeling</strong>: MOZa is het portaal, en met SSO hoeft Bilal maar één keer in te loggen.</p>
+<p>Lees eerst <a href="eherkenning-dienstbemiddeling.html">Dienstbemiddeling voor één dienst (statisch)</a>: daar staat de basis. Deze pagina vervangt de eerdere conceptflows "mét portaaldienst" en "zónder portaaldienst"; wat er met de vragen van toen is gebeurd, staat onderaan.</p></nldd-rich-text>
       <div id="opm-hint"></div>
     </nldd-simple-section>
 
@@ -43,8 +43,8 @@
       <nldd-spacer size="12"></nldd-spacer>
       <nldd-rich-text><ul>
 <li><strong>Twee fasen.</strong> Eerst logt Bilal in op MOZa zelf (fase A). Daarna vraagt MOZa met SSO in één keer een inlog aan namens alle dienstaanbieders (fase B). Bilal vult maar één keer zijn accountgegevens in.</li>
-<li><strong>Altijd als portaal.</strong> De presentatie laat bemiddeling voor meerdere dienstaanbieders alleen zien met de bemiddelaar als portaal. Een variant "zonder portaal" is daarom vervallen.</li>
-<li><strong>Eén verklaring, een deel per partij.</strong> MOZa krijgt een eigen pseudoniem. Elke dienstaanbieder waarvoor Bilal gemachtigd is, krijgt een eigen versleuteld deel, dat alleen hij kan openen.</li>
+<li><strong>Altijd als portaal.</strong> Bemiddeling voor meerdere dienstaanbieders gaat altijd met de bemiddelaar als portaal. Een variant "zonder portaal" bestaat daarom niet.</li>
+<li><strong>Eén verklaring, een ID per partij.</strong> MOZa krijgt ID@MOZa met een eigen pseudoniem. Elke dienstaanbieder waarvoor Bilal gemachtigd is, krijgt een eigen versleuteld ID (zoals ID@UWV), dat alleen hij kan openen.</li>
 <li><strong>MOZa geeft door.</strong> MOZa stuurt de verklaring server-to-server naar de dienstaanbieders en haalt zo de informatie op voor het overzicht.</li>
 <li><strong>Toestemming via de catalogus.</strong> Per dienst staat in de dienstencatalogus dat MOZa mag bemiddelen, en het OIN van MOZa moet op de lijst met toegestane dienstbemiddelaars staan. Nu staat daar alleen de eIDAS BerichtenService van RVO op.</li>
 </ul></nldd-rich-text>
@@ -57,9 +57,9 @@
         accessible-label="Presenteer de stappen uit het schema hieronder (Shift+P)"></nldd-button>
       <nldd-spacer size="12"></nldd-spacer>
       <div class="canvas" id="portaal-schema" role="img" aria-labelledby="portaal-titel portaal-uitleg">
-<svg viewBox="0 0 1280 1684" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 1280 1670" xmlns="http://www.w3.org/2000/svg">
   <title id="portaal-titel">Volgordediagram: MOZa-portaal via dienstbemiddeling voor meerdere diensten (dynamisch)</title>
-  <desc id="portaal-uitleg">Stap 1: Bilal Yılmaz naar MOZa, klikt op &quot;Inloggen MOZa-portaal met eHerkenning&quot;. Stap 2: MOZa naar Herkenningsmakelaar, Inlogverzoek voor MOZa zelf. Stap 3: Herkenningsmakelaar naar Bilal Yılmaz, Verzoek aan Bilal: selecteer je leverancier. Stap 4: Bilal Yılmaz naar Herkenningsmakelaar, Bilal selecteert zijn leverancier. Stap 5: Herkenningsmakelaar naar Leverancier Z login, Anoniem inlogverzoek voor MOZa. Stap 6: Leverancier Z login naar Bilal Yılmaz, Verzoek aan Bilal: vul gebruikersnaam en wachtwoord in. Stap 7: Bilal Yılmaz naar Leverancier Z login, Bilal logt in met zijn accountgegevens van Z login. Stap 8: Leverancier Z login, Controle niveau. Stap 9: Leverancier Z login naar Bilal Yılmaz, Verzoek aan Bilal: namens welk bedrijf wil je inloggen?. Stap 10: Bilal Yılmaz naar Leverancier Z login, Bilal selecteert Koffiezaak Noon. Stap 11: Leverancier Z login naar Herkenningsmakelaar, Verklaring alleen voor MOZa. Stap 12: Herkenningsmakelaar naar MOZa, Doorgeven aan MOZa. Stap 13: MOZa naar Bilal Yılmaz, Ingelogd op het MOZa-portaal (nog zonder diensten). Stap 14: MOZa naar Herkenningsmakelaar, Eén SSO-inlogverzoek namens UWV, RVO en Belastingdienst. Stap 15: Herkenningsmakelaar, Controle dienstencatalogus. Stap 16: Herkenningsmakelaar naar Leverancier Z login, Inlogverzoek voor de drie diensten, via MOZa. Stap 17: Leverancier Z login, Controle SSO-sessie en niveau. Stap 18: Leverancier Z login, Controle machtigingen per dienst. Stap 19: Leverancier Z login naar Herkenningsmakelaar, Eén ondertekende verklaring: deel voor MOZa plus een deel per gemachtigde dienstaanbieder. Stap 20: Herkenningsmakelaar naar MOZa, Doorgeven aan MOZa. Stap 21: MOZa naar Dienstaanbieders, Per dienstaanbieder: verklaring doorgeven en informatie opvragen (server-to-server). Stap 22: Dienstaanbieders naar MOZa, Informatie van UWV en de Belastingdienst. Stap 23: MOZa naar Bilal Yılmaz, Overzicht met informatie van alle diensten waarvoor Bilal gemachtigd is.</desc>
+  <desc id="portaal-uitleg">Stap 1: Bilal Yılmaz naar MOZa, klikt op &quot;Inloggen MOZa-portaal met eHerkenning&quot;. Stap 2: MOZa naar Herkenningsmakelaar, Inlogverzoek voor MOZa zelf. Stap 3: Herkenningsmakelaar naar Bilal Yılmaz, Verzoek aan Bilal: selecteer je leverancier. Stap 4: Bilal Yılmaz naar Herkenningsmakelaar, Bilal selecteert zijn leverancier. Stap 5: Herkenningsmakelaar naar Leverancier Z login, Anoniem inlogverzoek voor MOZa. Stap 6: Leverancier Z login naar Bilal Yılmaz, Verzoek aan Bilal: vul gebruikersnaam en wachtwoord in. Stap 7: Bilal Yılmaz naar Leverancier Z login, Bilal logt in met zijn accountgegevens van Z login. Stap 8: Leverancier Z login, Controle niveau. Stap 9: Leverancier Z login naar Bilal Yılmaz, Verzoek aan Bilal: namens welk bedrijf wil je inloggen?. Stap 10: Bilal Yılmaz naar Leverancier Z login, Bilal selecteert Koffiezaak Noon. Stap 11: Leverancier Z login naar Herkenningsmakelaar, Verklaring met alleen ID@MOZa. Stap 12: Herkenningsmakelaar naar MOZa, Doorgeven aan MOZa. Stap 13: MOZa naar Bilal Yılmaz, Ingelogd op het MOZa-portaal (nog zonder diensten). Stap 14: MOZa naar Herkenningsmakelaar, Eén SSO-inlogverzoek namens UWV, RVO en Belastingdienst. Stap 15: Herkenningsmakelaar, Controle dienstencatalogus. Stap 16: Herkenningsmakelaar naar Leverancier Z login, Inlogverzoek voor de drie diensten, via MOZa. Stap 17: Leverancier Z login, Controle SSO-sessie en niveau. Stap 18: Leverancier Z login, Controle machtigingen per dienst. Stap 19: Leverancier Z login naar Herkenningsmakelaar, Eén ondertekende verklaring met ID@MOZa, ID@UWV en ID@Belastingdienst. Stap 20: Herkenningsmakelaar naar MOZa, Doorgeven aan MOZa. Stap 21: MOZa naar Dienstaanbieders, Per dienstaanbieder: verklaring doorgeven en informatie opvragen (server-to-server). Stap 22: Dienstaanbieders naar MOZa, Informatie van UWV en de Belastingdienst. Stap 23: MOZa naar Bilal Yılmaz, Overzicht met informatie van alle diensten waarvoor Bilal gemachtigd is.</desc>
   <defs>
     <pattern id="portaal-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#eef0f3" stroke-width="1"/></pattern>
     <marker id="portaal-0e7c86" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0e7c86"/></marker>
@@ -69,27 +69,27 @@
     <marker id="portaal-7a4f8c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a4f8c"/></marker>
     <marker id="portaal-b46504" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b46504"/></marker>
   </defs>
-  <rect width="1280" height="1684" fill="#fff"/>
-  <rect width="1280" height="1684" fill="url(#portaal-grid)"/>
-  <path d="M156 78V1672" stroke="#bbb" stroke-dasharray="4 4"/>
+  <rect width="1280" height="1670" fill="#fff"/>
+  <rect width="1280" height="1670" fill="url(#portaal-grid)"/>
+  <path d="M156 78V1658" stroke="#bbb" stroke-dasharray="4 4"/>
   <rect x="50" y="18" width="212" height="60" rx="10" fill="#fff" stroke="#666"/>
   <circle cx="78" cy="48" r="16" fill="oklch(0.859 0.091 308.6)"/>
   <svg x="62" y="32" width="32" height="32" viewBox="0 0 264 264"><clipPath id="portaal-bilal"><circle cx="132" cy="132" r="132"/></clipPath><image href="avatars/bilal.svg" width="264" height="280" clip-path="url(#portaal-bilal)"/></svg>
   <text x="174" y="45" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Bilal Yılmaz</text>
   <text x="174" y="63" font-size="11.5" fill="#555" text-anchor="middle">werknemer, op het MOZa-portaal</text>
-  <path d="M398 78V1672" stroke="#bbb" stroke-dasharray="4 4"/>
+  <path d="M398 78V1658" stroke="#bbb" stroke-dasharray="4 4"/>
   <rect x="292" y="18" width="212" height="60" rx="10" fill="#e1d5e7" stroke="#9673a6"/>
   <text x="398" y="45" font-size="13" font-weight="700" fill="#333" text-anchor="middle">MOZa</text>
   <text x="398" y="63" font-size="11.5" fill="#555" text-anchor="middle">dienstbemiddelaar, als portaal</text>
-  <path d="M640 78V1672" stroke="#bbb" stroke-dasharray="4 4"/>
+  <path d="M640 78V1658" stroke="#bbb" stroke-dasharray="4 4"/>
   <rect x="534" y="18" width="212" height="60" rx="10" fill="#ffe6cc" stroke="#d79b00"/>
   <text x="640" y="45" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Herkenningsmakelaar</text>
   <text x="640" y="63" font-size="11.5" fill="#555" text-anchor="middle">gekozen door MOZa</text>
-  <path d="M882 78V1672" stroke="#bbb" stroke-dasharray="4 4"/>
+  <path d="M882 78V1658" stroke="#bbb" stroke-dasharray="4 4"/>
   <rect x="776" y="18" width="212" height="60" rx="10" fill="#fff2cc" stroke="#d6b656"/>
   <text x="882" y="45" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Leverancier Z login</text>
   <text x="882" y="63" font-size="11.5" fill="#555" text-anchor="middle">authenticatiedienst en machtigingen</text>
-  <path d="M1124 78V1672" stroke="#bbb" stroke-dasharray="4 4"/>
+  <path d="M1124 78V1658" stroke="#bbb" stroke-dasharray="4 4"/>
   <rect x="1018" y="18" width="212" height="60" rx="10" fill="#dae8fc" stroke="#6c8ebf"/>
   <text x="1124" y="45" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Dienstaanbieders</text>
   <text x="1124" y="63" font-size="11.5" fill="#555" text-anchor="middle">UWV, RVO, Belastingdienst</text>
@@ -139,7 +139,7 @@
   <rect data-stap="11" x="626" y="750" width="270" height="38" fill="transparent"/>
   <path data-stap="11" d="M864 774H644" stroke="#1f5fa8" stroke-width="1.8" fill="none" marker-end="url(#portaal-1f5fa8)"/>
   <circle data-stap="11" cx="882" cy="774" r="12" fill="#1f5fa8"/><text data-stap="11" x="882" y="778" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">11</text>
-  <text data-stap="11" x="761" y="766" font-size="11.5" fill="#1f5fa8" text-anchor="middle">Verklaring alleen voor MOZa</text>
+  <text data-stap="11" x="761" y="766" font-size="11.5" fill="#1f5fa8" text-anchor="middle">Verklaring met alleen ID@MOZa</text>
   <rect data-stap="12" x="384" y="810" width="270" height="38" fill="transparent"/>
   <path data-stap="12" d="M622 834H402" stroke="#1f5fa8" stroke-width="1.8" fill="none" marker-end="url(#portaal-1f5fa8)"/>
   <circle data-stap="12" cx="640" cy="834" r="12" fill="#1f5fa8"/><text data-stap="12" x="640" y="838" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">12</text>
@@ -171,29 +171,28 @@
   <rect data-stap="18" x="752" y="1272" width="260" height="32" rx="8" fill="#f3eef6" stroke="#7a4f8c"/>
   <circle data-stap="18" cx="752" cy="1288" r="12" fill="#7a4f8c"/><text data-stap="18" x="752" y="1292" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">18</text>
   <text data-stap="18" x="888" y="1292" font-size="11.5" fill="#7a4f8c" text-anchor="middle">Controle machtigingen per dienst</text>
-  <rect data-stap="19" x="626" y="1330" width="270" height="66" fill="transparent"/>
-  <path data-stap="19" d="M864 1382H644" stroke="#1f5fa8" stroke-width="1.8" fill="none" marker-end="url(#portaal-1f5fa8)"/>
-  <circle data-stap="19" cx="882" cy="1382" r="12" fill="#1f5fa8"/><text data-stap="19" x="882" y="1386" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">19</text>
-  <text data-stap="19" x="761" y="1346" font-size="11.5" fill="#1f5fa8" text-anchor="middle">Eén ondertekende verklaring: deel voor</text>
-  <text data-stap="19" x="761" y="1360" font-size="11.5" fill="#1f5fa8" text-anchor="middle">MOZa plus een deel per gemachtigde</text>
-  <text data-stap="19" x="761" y="1374" font-size="11.5" fill="#1f5fa8" text-anchor="middle">dienstaanbieder</text>
-  <rect data-stap="20" x="384" y="1418" width="270" height="38" fill="transparent"/>
-  <path data-stap="20" d="M622 1442H402" stroke="#1f5fa8" stroke-width="1.8" fill="none" marker-end="url(#portaal-1f5fa8)"/>
-  <circle data-stap="20" cx="640" cy="1442" r="12" fill="#1f5fa8"/><text data-stap="20" x="640" y="1446" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">20</text>
-  <text data-stap="20" x="519" y="1434" font-size="11.5" fill="#1f5fa8" text-anchor="middle">Doorgeven aan MOZa</text>
-  <rect data-stap="21" x="384" y="1478" width="754" height="38" fill="transparent"/>
-  <path data-stap="21" d="M416 1502H1120" stroke="#7a4f8c" stroke-width="1.8" fill="none" marker-end="url(#portaal-7a4f8c)"/>
-  <circle data-stap="21" cx="398" cy="1502" r="12" fill="#7a4f8c"/><text data-stap="21" x="398" y="1506" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">21</text>
-  <text data-stap="21" x="761" y="1494" font-size="11.5" fill="#7a4f8c" text-anchor="middle">Per dienstaanbieder: verklaring doorgeven en informatie opvragen (server-to-server)</text>
-  <rect data-stap="22" x="384" y="1538" width="754" height="38" fill="transparent"/>
-  <path data-stap="22" d="M1106 1562H402" stroke="#0e7c86" stroke-width="1.8" fill="none" marker-end="url(#portaal-0e7c86)"/>
-  <circle data-stap="22" cx="1124" cy="1562" r="12" fill="#0e7c86"/><text data-stap="22" x="1124" y="1566" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">22</text>
-  <text data-stap="22" x="761" y="1554" font-size="11.5" fill="#0e7c86" text-anchor="middle">Informatie van UWV en de Belastingdienst</text>
-  <rect data-stap="23" x="142" y="1598" width="270" height="52" fill="transparent"/>
-  <path data-stap="23" d="M380 1636H160" stroke="#0e7c86" stroke-width="1.8" fill="none" marker-end="url(#portaal-0e7c86)"/>
-  <circle data-stap="23" cx="398" cy="1636" r="12" fill="#0e7c86"/><text data-stap="23" x="398" y="1640" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">23</text>
-  <text data-stap="23" x="277" y="1614" font-size="11.5" fill="#0e7c86" text-anchor="middle">Overzicht met informatie van alle diensten</text>
-  <text data-stap="23" x="277" y="1628" font-size="11.5" fill="#0e7c86" text-anchor="middle">waarvoor Bilal gemachtigd is</text>
+  <rect data-stap="19" x="626" y="1330" width="270" height="52" fill="transparent"/>
+  <path data-stap="19" d="M864 1368H644" stroke="#1f5fa8" stroke-width="1.8" fill="none" marker-end="url(#portaal-1f5fa8)"/>
+  <circle data-stap="19" cx="882" cy="1368" r="12" fill="#1f5fa8"/><text data-stap="19" x="882" y="1372" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">19</text>
+  <text data-stap="19" x="761" y="1346" font-size="11.5" fill="#1f5fa8" text-anchor="middle">Eén ondertekende verklaring met ID@MOZa,</text>
+  <text data-stap="19" x="761" y="1360" font-size="11.5" fill="#1f5fa8" text-anchor="middle">ID@UWV en ID@Belastingdienst</text>
+  <rect data-stap="20" x="384" y="1404" width="270" height="38" fill="transparent"/>
+  <path data-stap="20" d="M622 1428H402" stroke="#1f5fa8" stroke-width="1.8" fill="none" marker-end="url(#portaal-1f5fa8)"/>
+  <circle data-stap="20" cx="640" cy="1428" r="12" fill="#1f5fa8"/><text data-stap="20" x="640" y="1432" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">20</text>
+  <text data-stap="20" x="519" y="1420" font-size="11.5" fill="#1f5fa8" text-anchor="middle">Doorgeven aan MOZa</text>
+  <rect data-stap="21" x="384" y="1464" width="754" height="38" fill="transparent"/>
+  <path data-stap="21" d="M416 1488H1120" stroke="#7a4f8c" stroke-width="1.8" fill="none" marker-end="url(#portaal-7a4f8c)"/>
+  <circle data-stap="21" cx="398" cy="1488" r="12" fill="#7a4f8c"/><text data-stap="21" x="398" y="1492" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">21</text>
+  <text data-stap="21" x="761" y="1480" font-size="11.5" fill="#7a4f8c" text-anchor="middle">Per dienstaanbieder: verklaring doorgeven en informatie opvragen (server-to-server)</text>
+  <rect data-stap="22" x="384" y="1524" width="754" height="38" fill="transparent"/>
+  <path data-stap="22" d="M1106 1548H402" stroke="#0e7c86" stroke-width="1.8" fill="none" marker-end="url(#portaal-0e7c86)"/>
+  <circle data-stap="22" cx="1124" cy="1548" r="12" fill="#0e7c86"/><text data-stap="22" x="1124" y="1552" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">22</text>
+  <text data-stap="22" x="761" y="1540" font-size="11.5" fill="#0e7c86" text-anchor="middle">Informatie van UWV en de Belastingdienst</text>
+  <rect data-stap="23" x="142" y="1584" width="270" height="52" fill="transparent"/>
+  <path data-stap="23" d="M380 1622H160" stroke="#0e7c86" stroke-width="1.8" fill="none" marker-end="url(#portaal-0e7c86)"/>
+  <circle data-stap="23" cx="398" cy="1622" r="12" fill="#0e7c86"/><text data-stap="23" x="398" y="1626" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">23</text>
+  <text data-stap="23" x="277" y="1600" font-size="11.5" fill="#0e7c86" text-anchor="middle">Overzicht met informatie van alle diensten</text>
+  <text data-stap="23" x="277" y="1614" font-size="11.5" fill="#0e7c86" text-anchor="middle">waarvoor Bilal gemachtigd is</text>
 </svg>
       </div>
     </nldd-simple-section>
@@ -242,13 +241,13 @@
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-text-cell vertical-alignment="top" width="48px" text="**V35**"></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell text="**Stuurt MOZa elke dienstaanbieder de hele verklaring, of alleen het eigen deel?**" supporting-text="Stap 21: Informatie opvragen"></nldd-text-cell>
+          <nldd-text-cell text="**Stuurt MOZa elke dienstaanbieder de hele verklaring, of alleen het eigen ID?**" supporting-text="Stap 21: Informatie opvragen"></nldd-text-cell>
         </nldd-list-item>
       </nldd-list>
     </nldd-simple-section>
 
     <nldd-simple-section id="eerdere-vragen">
-      <nldd-title size="2"><h2>Eerdere vragen</h2><p slot="supporting-text">De vragen uit de vervallen delen "mét portaaldienst" (V13-V18b) en "zónder portaaldienst" (V19-V23), en enkele uit deel 3, met wat de presentatie erover zegt.</p></nldd-title>
+      <nldd-title size="2"><h2>Eerdere vragen</h2><p slot="supporting-text">De vragen uit de vervallen delen "mét portaaldienst" (V13-V18b) en "zónder portaaldienst" (V19-V23), en enkele uit deel 3, en hoe ze er nu voor staan.</p></nldd-title>
       <nldd-spacer size="16"></nldd-spacer>
       <nldd-list appearance="box-tinted" aria-label="Eerdere vragen">
         <nldd-list-item>
@@ -263,7 +262,7 @@
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-text-cell vertical-alignment="top" width="72px" text="**V9**"></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell text="**Kan een dienstbemiddelaar meerdere diensten van verschillende dienstaanbieders bemiddelen?**" supporting-text="Ja, als portaal: dat is de dynamische dienstbemiddeling op deze pagina (presentatie dia 14-22)."></nldd-text-cell>
+          <nldd-text-cell text="**Kan een dienstbemiddelaar meerdere diensten van verschillende dienstaanbieders bemiddelen?**" supporting-text="Ja, als portaal: dat is de dynamische dienstbemiddeling op deze pagina."></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-cell width="112px" vertical-alignment="top"><nldd-tag color="success" size="sm" text="Beantwoord"></nldd-tag></nldd-cell>
         </nldd-list-item>
@@ -271,7 +270,7 @@
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-text-cell vertical-alignment="top" width="72px" text="**V10a-b**"></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell text="**Kan dat zonder portaaldienst, en is dan per dienst een apart inlogverzoek nodig?**" supporting-text="De presentatie laat bemiddeling voor meerdere dienstaanbieders alleen zien met de bemiddelaar als portaal. Er is één verzoek voor alle diensten (stap 14), geen apart verzoek per dienst. Of het portaal een portaaldienst in de zin van de catalogus is: zie V29."></nldd-text-cell>
+          <nldd-text-cell text="**Kan dat zonder portaaldienst, en is dan per dienst een apart inlogverzoek nodig?**" supporting-text="Bemiddeling voor meerdere dienstaanbieders gaat altijd met de bemiddelaar als portaal. Er is één verzoek voor alle diensten (stap 14), geen apart verzoek per dienst. Of het portaal een portaaldienst in de zin van de catalogus is: zie V29."></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-cell width="112px" vertical-alignment="top"><nldd-tag color="success" size="sm" text="Beantwoord"></nldd-tag></nldd-cell>
         </nldd-list-item>
@@ -295,7 +294,7 @@
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-text-cell vertical-alignment="top" width="72px" text="**V15**"></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell text="**Heeft een portaaldienst een eigen dienstcode?**" supporting-text="MOZa logt eerst in voor zichzelf, dus MOZa heeft een eigen dienst in de catalogus. Of dat een portaaldienst (IsPortal) is, zegt de presentatie niet: zie V29."></nldd-text-cell>
+          <nldd-text-cell text="**Heeft een portaaldienst een eigen dienstcode?**" supporting-text="MOZa logt eerst in voor zichzelf, dus MOZa heeft een eigen dienst in de catalogus. Of dat een portaaldienst (IsPortal) is: zie V29."></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-cell width="112px" vertical-alignment="top"><nldd-tag color="warning" size="sm" text="Deels"></nldd-tag></nldd-cell>
         </nldd-list-item>
@@ -303,7 +302,7 @@
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-text-cell vertical-alignment="top" width="72px" text="**V16, V16a-b**"></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell text="**Hoe werkt het vereiste niveau bij een portaal?**" supporting-text="De presentatie zegt hier niets over. Omdat er per dienstaanbieder een eigen deel is, ligt een niveau per dienst voor de hand: zie V31."></nldd-text-cell>
+          <nldd-text-cell text="**Hoe werkt het vereiste niveau bij een portaal?**" supporting-text="Nog niet duidelijk. Omdat er per dienstaanbieder een eigen ID is, ligt een niveau per dienst voor de hand: zie V31."></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-cell width="112px" vertical-alignment="top"><nldd-tag color="neutral" size="sm" text="Open"></nldd-tag></nldd-cell>
         </nldd-list-item>
@@ -311,7 +310,7 @@
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-text-cell vertical-alignment="top" width="72px" text="**V17a-b, V18a-b, V23**"></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell text="**Welk pseudoniem komt er in de verklaring?**" supporting-text="MOZa krijgt een eigen pseudoniem, en elke dienstaanbieder een eigen deel dat alleen hij kan openen. Of dat hetzelfde pseudoniem is als bij rechtstreeks inloggen: zie V27."></nldd-text-cell>
+          <nldd-text-cell text="**Welk pseudoniem komt er in de verklaring?**" supporting-text="MOZa krijgt ID@MOZa met een eigen pseudoniem, en elke dienstaanbieder een eigen ID (bijvoorbeeld ID@UWV) dat alleen hij kan openen. Of dat hetzelfde pseudoniem is als bij rechtstreeks inloggen: zie V27."></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-cell width="112px" vertical-alignment="top"><nldd-tag color="success" size="sm" text="Beantwoord"></nldd-tag></nldd-cell>
         </nldd-list-item>
@@ -335,7 +334,7 @@
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-text-cell vertical-alignment="top" width="72px" text="**V21**"></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell text="**Ziet MOZa alle pseudoniemen van de dienstaanbieders?**" supporting-text="Nee: elk deel is versleuteld voor één partij. Wel ziet MOZa voor welke diensten Bilal gemachtigd is: zie V32."></nldd-text-cell>
+          <nldd-text-cell text="**Ziet MOZa alle pseudoniemen van de dienstaanbieders?**" supporting-text="Nee: elk ID is versleuteld voor één partij. Wel ziet MOZa voor welke diensten Bilal gemachtigd is: zie V32."></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-cell width="112px" vertical-alignment="top"><nldd-tag color="warning" size="sm" text="Deels"></nldd-tag></nldd-cell>
         </nldd-list-item>
@@ -343,31 +342,19 @@
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-text-cell vertical-alignment="top" width="72px" text="**V22**"></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell text="**Mag MOZa het machtigingenregister voor meerdere diensten tegelijk bevragen?**" supporting-text="In de presentatie handelt het stelsel één verzoek voor meerdere dienstaanbieders af. Voorwaarde is dat MOZa als dienstbemiddelaar is toegestaan: zie V24."></nldd-text-cell>
+          <nldd-text-cell text="**Mag MOZa het machtigingenregister voor meerdere diensten tegelijk bevragen?**" supporting-text="Ja: het stelsel handelt één verzoek voor meerdere dienstaanbieders af. Voorwaarde is dat MOZa als dienstbemiddelaar is toegestaan: zie V24."></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-cell width="112px" vertical-alignment="top"><nldd-tag color="warning" size="sm" text="Deels"></nldd-tag></nldd-cell>
         </nldd-list-item>
       </nldd-list>
     </nldd-simple-section>
 
-    <nldd-simple-section background="base" id="presentatie">
-      <nldd-title size="2"><h2>Verschillen met de presentatie</h2><p slot="supporting-text">We nemen de presentatie als uitgangspunt. Op een paar plekken wijken we bewust af, omdat er waarschijnlijk een vergissing in staat of omdat we het vertalen naar eHerkenning.</p></nldd-title>
-      <nldd-spacer size="12"></nldd-spacer>
-      <nldd-rich-text>
-        <ul>
-          <li><strong>Dia 19-20:</strong> de verklaring bevat delen voor DA3 en DA2, terwijl de aanvraag voor DA1 en DA2 was en er daarna een transactie naar DA1 gaat. We gaan uit van delen voor DA1 en DA2.</li>
-          <li><strong>Dia 21-22:</strong> de transactie toont het algemene blok uit de statische variant (ID@DA en ID@DB). We lezen dit als de verklaring uit stap 19, met het eigen deel voor elke dienstaanbieder.</li>
-          <li><strong>BSN en pseudoniem:</strong> de presentatie gaat over personen (BSN per dienstaanbieder, pseudoniem voor het portaal). Voor eHerkenning gaan we uit van een pseudoniem per partij plus het KVK-nummer.</li>
-          <li><strong>AD en MR:</strong> bij eHerkenning doet de leverancier (Z login) zowel de authenticatie als de machtigingen.</li>
-        </ul>
-      </nldd-rich-text>
-    </nldd-simple-section>
 
-    <nldd-simple-section id="bronnen">
+    <nldd-simple-section background="base" id="bronnen">
       <nldd-title size="3"><h3>Bronnen</h3></nldd-title>
       <nldd-spacer size="8"></nldd-spacer>
       <nldd-rich-text><ul>
-          <li>Presentatie <em>ETD-stelsel en dienstbemiddeling (eIDAS) v0.3</em>, dia 14-22 (dynamische dienstbemiddeling)</li>
+          <li>Presentatie <em>ETD-stelsel en dienstbemiddeling (eIDAS) v0.3</em></li>
           <li><a href="https://afsprakenstelsel.etoegang.nl/Startpagina/as/aansluiten-als-dienstbemiddelaar">Aansluiten als dienstbemiddelaar | Afsprakenstelsel Elektronische Toegangsdiensten</a></li>
           <li>Afsprakenstelsel Elektronische Toegangsdiensten, AUC11 Beheer instellingsparameters voor Dienstbemiddeling</li>
           <li>Verkenning eHerkenning en MOZa (delen 1-6) van het MOZa-team, november-december 2026</li>
@@ -425,7 +412,7 @@
    ],
    "lead": "MOZa stuurt een inlogverzoek naar zijn herkenningsmakelaar, voor MOZa zelf.",
    "punten": [
-    "In de presentatie: \"AuthN Request tbv DB\" (dia 16). Het verzoek is voor de bemiddelaar, nog niet voor de dienstaanbieders.",
+    "Het verzoek is voor MOZa als bemiddelaar, nog niet voor de dienstaanbieders.",
     "Daarvoor heeft MOZa een eigen dienst in de dienstencatalogus nodig."
    ],
    "aannames": [],
@@ -433,7 +420,7 @@
     [
      "29",
      "Hoe staat MOZa zelf in de dienstencatalogus: als gewone dienst of als portaaldienst (IsPortal)? En heeft Bilal een machtiging nodig voor die dienst van MOZa?",
-     "De presentatie spreekt van \"portaal\", maar zegt niet of dat een portaaldienst in de zin van de catalogus is. Zie ook vraag 26 in deel 5."
+     "MOZa treedt op als portaal, maar het is niet duidelijk of dat een portaaldienst in de zin van de catalogus is. Zie ook vraag 26 in deel 5."
     ]
    ],
    "kaarten": [
@@ -467,7 +454,7 @@
      ]
     }
    ],
-   "bron": "Voorbeeldwaarden zijn fictief. Presentatie ETD-stelsel en dienstbemiddeling (eIDAS) v0.3, dia 16."
+   "bron": "Voorbeeldwaarden zijn fictief."
   },
   {
    "n": "3",
@@ -641,12 +628,12 @@
     "van Leverancier Z login naar Herkenningsmakelaar",
     "#1f5fa8"
    ],
-   "lead": "De leverancier stuurt een verklaring (assertion) met alleen een deel voor MOZa.",
+   "lead": "De leverancier stuurt een verklaring (assertion) met alleen ID@MOZa.",
    "punten": [
-    "In de presentatie: alleen ID@DB (dia 16). MOZa weet daarmee wie er is ingelogd, maar de dienstaanbieders weten nog niets."
+    "De verklaring bevat alleen ID@MOZa. MOZa weet daarmee wie er is ingelogd, maar de dienstaanbieders weten nog niets."
    ],
    "aannames": [
-    "Het deel voor MOZa bevat een pseudoniem van Bilal voor MOZa en het KVK-nummer van Noon."
+    "ID@MOZa bevat een pseudoniem van Bilal voor MOZa en het KVK-nummer van Noon."
    ],
    "vragen": [],
    "kaarten": [
@@ -658,14 +645,14 @@
      "bij": "Van Leverancier Z login · aan Herkenningsmakelaar",
      "rijen": [
       [
-       "Deel voor MOZa",
+       "ID@MOZa",
        "PseudoID8888 · KVK-nummer1234 · Service_MOZa",
        "Versleuteld voor MOZa"
       ]
      ]
     }
    ],
-   "bron": "Voorbeeldwaarden zijn fictief. Presentatie ETD-stelsel en dienstbemiddeling (eIDAS) v0.3, dia 16."
+   "bron": "Voorbeeldwaarden zijn fictief."
   },
   {
    "n": "12",
@@ -721,8 +708,7 @@
    ],
    "lead": "MOZa stuurt meteen één nieuw inlogverzoek, nu namens de dienstaanbieders: voor alle diensten die op MOZa zijn aangesloten.",
    "punten": [
-    "In de presentatie: \"AuthN Request tbv DA1+DA2\" met een aanvraag die het portaal ondertekent (dia 17-18).",
-    "Het is één verzoek met een lijst van diensten, niet een los verzoek per dienst.",
+    "Het is één verzoek met een lijst van diensten, niet een los verzoek per dienst. MOZa ondertekent de aanvraag.",
     "\"SSO her-authenticatie\": Bilal is al ingelogd, dus hij hoeft niet opnieuw zijn accountgegevens in te vullen."
    ],
    "aannames": [
@@ -732,7 +718,7 @@
     [
      "30",
      "Vraagt MOZa alle aangesloten diensten aan, of alleen een selectie? En wat gebeurt er met een dienst waarvoor Bilal niet gemachtigd is: valt die alleen weg, of mislukt het hele verzoek?",
-     "In de presentatie vraagt het portaal voor DA1 en DA2 een inlog aan, en niet voor DA3."
+     ""
     ]
    ],
    "kaarten": [
@@ -766,7 +752,7 @@
      ]
     }
    ],
-   "bron": "Voorbeeldwaarden zijn fictief. Presentatie ETD-stelsel en dienstbemiddeling (eIDAS) v0.3, dia 17-18."
+   "bron": "Voorbeeldwaarden zijn fictief."
   },
   {
    "n": "15",
@@ -783,6 +769,7 @@
    "lead": "De makelaar controleert per dienst of MOZa ervoor mag bemiddelen.",
    "punten": [
     "Net als bij statische dienstbemiddeling (deel 5, stap 3): in de catalogus staat per dienst dat de dienst van MOZa die dienst mag bemiddelen, en het OIN van MOZa moet op de lijst met toegestane dienstbemiddelaars staan.",
+    "Per dienst: Dienst@MOZa bemiddelt Dienst@UWV, Dienst@MOZa bemiddelt Dienst@RVO en Dienst@MOZa bemiddelt Dienst@Belastingdienst.",
     "Een dienstaanbieder bepaalt zelf of zijn dienst bemiddeld mag worden (ServiceIntermediationAllowed)."
    ],
    "aannames": [],
@@ -888,14 +875,14 @@
     "van Leverancier Z login naar Herkenningsmakelaar",
     "#1f5fa8"
    ],
-   "lead": "De leverancier stuurt één verklaring met daarin een eigen, versleuteld deel voor MOZa en voor elke dienstaanbieder waarvoor Bilal gemachtigd is.",
+   "lead": "De leverancier stuurt één verklaring met een versleuteld ID voor MOZa en voor elke dienstaanbieder waarvoor Bilal gemachtigd is.",
    "punten": [
-    "In de presentatie: PseudoID@Portaal plus een eigen deel per dienstaanbieder, allemaal onder één zegel van de authenticatiedienst (dia 19).",
-    "MOZa kan alleen het eigen deel openen. UWV kan alleen het deel voor UWV openen, enzovoort.",
-    "Voor RVO zit er geen deel in, omdat Bilal daarvoor niet gemachtigd is."
+    "De verklaring bevat ID@MOZa, ID@UWV en ID@Belastingdienst, samen ondertekend door Z login.",
+    "MOZa kan alleen ID@MOZa openen. UWV kan alleen ID@UWV openen, de Belastingdienst alleen ID@Belastingdienst.",
+    "Een ID@RVO zit er niet in, omdat Bilal daarvoor niet gemachtigd is."
    ],
    "aannames": [
-    "In de presentatie staat bij een persoon een BSN per dienstaanbieder. Voor eHerkenning gaan we uit van een pseudoniem per dienstaanbieder plus het KVK-nummer."
+    "Een ID bestaat bij eHerkenning uit een pseudoniem per partij plus het KVK-nummer, zoals in deel 4."
    ],
    "vragen": [
     [
@@ -905,7 +892,7 @@
     ],
     [
      "32",
-     "MOZa kan de delen voor de dienstaanbieders niet lezen, maar ziet wel voor welke dienstaanbieders er een deel meekomt. MOZa weet dus voor welke diensten Bilal gemachtigd is. Is dat wenselijk en toegestaan?",
+     "MOZa kan ID@UWV en ID@Belastingdienst niet lezen, maar ziet wel voor welke dienstaanbieders er een ID meekomt. MOZa weet dus voor welke diensten Bilal gemachtigd is. Is dat wenselijk en toegestaan?",
      "Dit vervangt vraag 21."
     ]
    ],
@@ -918,17 +905,17 @@
      "bij": "Van Leverancier Z login · aan Herkenningsmakelaar",
      "rijen": [
       [
-       "Deel voor MOZa",
+       "ID@MOZa",
        "PseudoID8888 · KVK-nummer1234",
        "Versleuteld voor MOZa"
       ],
       [
-       "Deel voor UWV",
+       "ID@UWV",
        "PseudoID1234 · KVK-nummer1234 · Service_123",
        "Versleuteld voor UWV"
       ],
       [
-       "Deel voor Belastingdienst",
+       "ID@Belastingdienst",
        "PseudoID9012 · KVK-nummer1234 · Service_789",
        "Versleuteld voor de Belastingdienst"
       ],
@@ -940,7 +927,7 @@
      ]
     }
    ],
-   "bron": "Voorbeeldwaarden zijn fictief. Presentatie ETD-stelsel en dienstbemiddeling (eIDAS) v0.3, dia 19-20 (gecorrigeerd: daar staat DA3 waar DA1 bedoeld is)."
+   "bron": "Voorbeeldwaarden zijn fictief."
   },
   {
    "n": "20",
@@ -954,7 +941,7 @@
     "van Herkenningsmakelaar naar MOZa",
     "#1f5fa8"
    ],
-   "lead": "De makelaar geeft de verklaring ongeopend door aan MOZa. MOZa controleert de handtekening en opent zijn eigen deel.",
+   "lead": "De makelaar geeft de verklaring ongeopend door aan MOZa. MOZa controleert de handtekening en opent ID@MOZa.",
    "punten": [],
    "aannames": [],
    "vragen": [],
@@ -975,9 +962,8 @@
    ],
    "lead": "MOZa stuurt de verklaring door naar UWV en naar de Belastingdienst, en vraagt de informatie van Bilal en Noon op.",
    "punten": [
-    "In de presentatie: \"Doorgeven\" en \"Transactie (S2S)\" naar DA1 en DA2 (dia 21).",
-    "Elke dienstaanbieder opent alleen zijn eigen deel en ziet zo wie er namens Noon informatie opvraagt.",
-    "Volgens de presentatie kan dit server-to-server, via een REST-API of met een doorverwijzing in de browser."
+    "UWV opent ID@UWV en de Belastingdienst opent ID@Belastingdienst. Zo ziet elke dienstaanbieder wie er namens Noon informatie opvraagt.",
+    "Het doorgeven kan server-to-server, via een REST-API of met een doorverwijzing in de browser."
    ],
    "aannames": [
     "MOZa stuurt de hele verklaring door, net als bij statische dienstbemiddeling. Zo blijft de handtekening geldig. De dienstaanbieders kunnen de delen voor anderen niet lezen."
@@ -985,8 +971,8 @@
    "vragen": [
     [
      "35",
-     "Stuurt MOZa elke dienstaanbieder de hele verklaring, of alleen het eigen deel?",
-     "De presentatie laat dat niet zien. De hele verklaring houdt de handtekening geldig; alleen het eigen deel geeft minder informatie weg."
+     "Stuurt MOZa elke dienstaanbieder de hele verklaring, of alleen het eigen ID?",
+     "De hele verklaring houdt de handtekening geldig; alleen het eigen ID geeft minder informatie weg."
     ],
     [
      "28 (eerder)",
@@ -1031,7 +1017,7 @@
    "lead": "Bilal ziet op het MOZa-portaal de informatie van UWV en de Belastingdienst.",
    "punten": [
     "Van RVO ziet hij niets, omdat hij daarvoor niet gemachtigd is.",
-    "Voor Bilal voelt dit als één keer inloggen: de \"SSO-beleving\" uit de presentatie."
+    "Voor Bilal voelt dit als één keer inloggen."
    ],
    "aannames": [],
    "vragen": [],
