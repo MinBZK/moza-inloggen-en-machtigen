@@ -31,7 +31,7 @@
       <nldd-spacer size="16"></nldd-spacer>
       <nldd-banner data-ai-disclaimer variant="warning" size="sm" icon="sparkles" text="Bij het maken van deze content is gebruikgemaakt van AI."></nldd-banner>
       <nldd-spacer size="16"></nldd-spacer>
-      <nldd-rich-text><p>Hoe dienstaanbieders, diensten, portaaldiensten en dienstbemiddelaars in de dienstencatalogus van eHerkenning samenhangen, en waar MOZa daarin zou kunnen passen: als bemiddelaar voor één portaaldienst met diensten van meerdere dienstaanbieders (<a href="eherkenning-moza-optie1.html">optie 1</a>), of als bemiddelaar voor losse diensten zonder portaaldienst (<a href="eherkenning-moza-optie2.html">optie 2</a>).</p></nldd-rich-text>
+      <nldd-rich-text><p>Hoe dienstaanbieders, diensten, portaaldiensten en dienstbemiddelaars in de dienstencatalogus van eHerkenning samenhangen, en waar MOZa daarin zou kunnen passen. De twee hypotheses voor MOZa (optie 1 en 2 in het schema) zijn inmiddels uitgewerkt op basis van de presentatie over dienstbemiddeling: zie <a href="eherkenning-dienstbemiddeling.html">Dienstbemiddeling voor één dienst</a> en <a href="eherkenning-moza-portaal.html">MOZa-portaal via dienstbemiddeling voor meerdere diensten</a>.</p></nldd-rich-text>
       <div id="opm-hint"></div>
     </nldd-simple-section>
 
@@ -109,7 +109,7 @@
 
 
     <nldd-simple-section id="open-vragen">
-      <nldd-title size="2"><h2>Open vragen</h2><p slot="supporting-text">De vragen zijn over alle delen heen doorgenummerd. In de twee MOZa-opties (mét en zónder portaaldienst) komen een aantal ervan terug.</p></nldd-title>
+      <nldd-title size="2"><h2>Open vragen</h2><p slot="supporting-text">De vragen zijn over alle delen heen doorgenummerd. Een aantal ervan is beantwoord op <a href="eherkenning-moza-portaal.html#eerdere-vragen">MOZa-portaal via dienstbemiddeling</a> (deel 6).</p></nldd-title>
       <nldd-spacer size="16"></nldd-spacer>
       <nldd-list appearance="box-tinted" aria-label="Open vragen">
         <nldd-list-item>
@@ -479,18 +479,18 @@
     "stappen": 13
    },
    {
-    "href": "eherkenning-moza-optie1.html",
+    "href": "eherkenning-dienstbemiddeling.html",
     "soort": "Conceptflow",
-    "naam": "MOZa-portaal via dienstbemiddeling mét portaaldienst",
-    "uitleg": "Eén inlogverzoek voor het hele portaal en machtigingen in bulk.",
-    "stappen": 13
+    "naam": "Dienstbemiddeling voor één dienst (statisch)",
+    "uitleg": "MOZa bemiddelt voor één dienst van UWV: één verklaring met een deel voor UWV en een deel voor MOZa.",
+    "stappen": 19
    },
    {
-    "href": "eherkenning-moza-optie2.html",
+    "href": "eherkenning-moza-portaal.html",
     "soort": "Conceptflow",
-    "naam": "MOZa-portaal via dienstbemiddeling zónder portaaldienst",
-    "uitleg": "MOZa bemiddelt per dienst, met drie varianten (A, B, C) voor inlogverzoek en assertion.",
-    "stappen": 18
+    "naam": "MOZa-portaal via dienstbemiddeling voor meerdere diensten (dynamisch)",
+    "uitleg": "Eerst inloggen op MOZa zelf, daarna met SSO één verzoek voor alle diensten waarvoor Bilal gemachtigd is.",
+    "stappen": 23
    }
   ]
  }
