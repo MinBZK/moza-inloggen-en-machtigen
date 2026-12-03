@@ -103,7 +103,7 @@
     /* Hotspots: klikbare keuzevlakken op de schermafbeelding. Bij bewegen over het scherm lichten ze op;
        bij het openen van de stap knipperen ze één keer, zodat je ziet waar je kunt kiezen. */
     .gs-scherm { position: relative; }
-    /* Kleurstrook boven het scherm: in welke omgeving je bent (MOZa, Belastingdienst, UWV, ...). Kleuren uit de rijkshuisstijl. */
+    /* Kleurstrook boven het scherm: in welke omgeving je bent (MOZa, Belastingdienst, UWV, ...). MOZa in lintblauw; de andere omgevingen in de meest prominente kleur van hun eigen site. */
     .gs-omgeving { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 7px 14px;
       background: var(--omg); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .02em; }
     .gs-omgeving span { font-weight: 400; opacity: .85; }
@@ -1198,8 +1198,8 @@ function renderPaneel() {
 /* ---------------- doorlopen: rechts ---------------- */
 // Omgeving per stap: standaard de groep, met 'omgeving' als uitzondering (bv. de e-mail, of een inlogpagina van eHerkenning)
 const OMGEVING = {
-  MOZa: ['MijnOverheid Zakelijk', '#154273'], Belastingdienst: ['Belastingdienst', '#007bc7'], UWV: ['UWV', '#39870c'],
-  KVK: ['KVK Ondernemersplein', '#275937'], eHerkenning: ['eHerkenning', '#a90061'], 'eHerkenning of EBW': ['eHerkenning of EBW', '#a90061'],
+  MOZa: ['MijnOverheid Zakelijk', '#154273'], Belastingdienst: ['Belastingdienst', '#01689b'], UWV: ['UWV', '#0078d2'],
+  KVK: ['KVK Ondernemersplein', '#01699d'], eHerkenning: ['eHerkenning', '#de0367'], 'eHerkenning of EBW': ['eHerkenning of EBW', '#de0367'],
   DigiD: ['DigiD', '#e17000'], Wallet: ['Persoonlijke wallet', '#42145f'], 'Wallet en EBW': ['Persoonlijke wallet en EBW', '#42145f'],
   'E-mail': ['E-mail', '#535353'], Internet: ['Internet', '#535353'],
   Ondernemer: ['Situatieschets', '#696969'], Persona: ['Situatieschets', '#696969'],
