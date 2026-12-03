@@ -44,8 +44,8 @@
       <nldd-rich-text><ul>
 <li><strong>Verzoek namens de dienstaanbieder.</strong> MOZa vraagt een inlog aan voor de dienst van UWV, niet voor zichzelf.</li>
 <li><strong>De dienstencatalogus bepaalt wie mag bemiddelen.</strong> Daarin staat dat de dienst van MOZa de dienst van UWV mag bemiddelen. Daarnaast moet het OIN van MOZa op de lijst met toegestane dienstbemiddelaars staan.</li>
-<li><strong>Eén verklaring, twee delen.</strong> De leverancier maakt ID@UWV en ID@MOZa: de identiteit van Bilal, elk versleuteld voor één partij. Alleen UWV kan ID@UWV openen, alleen MOZa ID@MOZa. De leverancier ondertekent het geheel.</li>
-<li><strong>MOZa geeft door, maar kijkt niet mee.</strong> MOZa stuurt de hele verklaring met de transactie naar UWV. ID@UWV kan MOZa niet lezen.</li>
+<li><strong>Eén verklaring, twee delen.</strong> De leverancier maakt ID@UWV en ID@MOZa: de identiteit van Bilal, elk versleuteld voor één partij. Alleen UWV kan ID@UWV openen, alleen MOZa ID@MOZa. De leverancier ondertekent de verklaring.</li>
+<li><strong>MOZa geeft door, maar kijkt niet mee.</strong> MOZa stuurt ID@UWV met de transactie naar UWV. ID@UWV kan MOZa niet lezen.</li>
 <li><strong>Nu alleen bij eIDAS.</strong> In de praktijk wordt dit nu alleen gebruikt door de eIDAS BerichtenService (EB) van RVO, die gegevens ophaalt bij de BRP-Attributendienst van RvIG. Dat wordt afgedwongen op basis van het OIN van de EB.</li>
 <li><strong>Leverancier = authenticatiedienst en machtigingenregister.</strong> Bij eHerkenning doet de leverancier (hier Z login) allebei.</li>
 </ul></nldd-rich-text>
@@ -60,7 +60,7 @@
       <div class="canvas" id="statisch-schema" role="img" aria-labelledby="statisch-titel statisch-uitleg">
 <svg viewBox="0 0 1280 1300" xmlns="http://www.w3.org/2000/svg">
   <title id="statisch-titel">Volgordediagram: Dienstbemiddeling voor één dienst (statisch)</title>
-  <desc id="statisch-uitleg">Stap 1: Bilal Yılmaz naar MOZa, klikt op &quot;Werknemer ziekmelden bij UWV&quot;. Stap 2: MOZa naar Herkenningsmakelaar, Inlogverzoek namens UWV (via de browser). Stap 3: Herkenningsmakelaar, Controle dienstencatalogus. Stap 4: Herkenningsmakelaar naar Bilal Yılmaz, Verzoek aan Bilal: selecteer je leverancier. Stap 5: Bilal Yılmaz naar Herkenningsmakelaar, Bilal selecteert zijn leverancier. Stap 6: Herkenningsmakelaar naar Leverancier Z login, Anoniem inlogverzoek namens UWV, via MOZa. Stap 7: Leverancier Z login naar Bilal Yılmaz, Verzoek aan Bilal: vul gebruikersnaam en wachtwoord in. Stap 8: Bilal Yılmaz naar Leverancier Z login, Bilal logt in met zijn accountgegevens van Z login. Stap 9: Leverancier Z login, Controle niveau. Stap 10: Leverancier Z login naar Bilal Yılmaz, Verzoek aan Bilal: namens welk bedrijf wil je inloggen?. Stap 11: Bilal Yılmaz naar Leverancier Z login, Bilal selecteert Koffiezaak Noon. Stap 12: Leverancier Z login, Controle machtiging. Stap 13: Leverancier Z login naar Herkenningsmakelaar, Eén ondertekende verklaring met ID@UWV en ID@MOZa. Stap 14: Herkenningsmakelaar naar MOZa, Doorgeven aan MOZa. Stap 15: MOZa, Opent alleen ID@MOZa. Stap 16: MOZa naar UWV, Ziekmelding met de hele verklaring (server-to-server). Stap 17: UWV, Controle verklaring. Stap 18: UWV naar MOZa, Ziekmelding verwerkt. Stap 19: MOZa naar Bilal Yılmaz, Bevestiging op het MOZa-portaal.</desc>
+  <desc id="statisch-uitleg">Stap 1: Bilal Yılmaz naar MOZa, klikt op &quot;Werknemer ziekmelden bij UWV&quot;. Stap 2: MOZa naar Herkenningsmakelaar, Inlogverzoek namens UWV (via de browser). Stap 3: Herkenningsmakelaar, Controle dienstencatalogus. Stap 4: Herkenningsmakelaar naar Bilal Yılmaz, Verzoek aan Bilal: selecteer je leverancier. Stap 5: Bilal Yılmaz naar Herkenningsmakelaar, Bilal selecteert zijn leverancier. Stap 6: Herkenningsmakelaar naar Leverancier Z login, Anoniem inlogverzoek namens UWV, via MOZa. Stap 7: Leverancier Z login naar Bilal Yılmaz, Verzoek aan Bilal: vul gebruikersnaam en wachtwoord in. Stap 8: Bilal Yılmaz naar Leverancier Z login, Bilal logt in met zijn accountgegevens van Z login. Stap 9: Leverancier Z login, Controle niveau. Stap 10: Leverancier Z login naar Bilal Yılmaz, Verzoek aan Bilal: namens welk bedrijf wil je inloggen?. Stap 11: Bilal Yılmaz naar Leverancier Z login, Bilal selecteert Koffiezaak Noon. Stap 12: Leverancier Z login, Controle machtiging. Stap 13: Leverancier Z login naar Herkenningsmakelaar, Eén ondertekende verklaring met ID@UWV en ID@MOZa. Stap 14: Herkenningsmakelaar naar MOZa, Doorgeven aan MOZa. Stap 15: MOZa, Opent alleen ID@MOZa. Stap 16: MOZa naar UWV, Ziekmelding met ID@UWV (server-to-server). Stap 17: UWV, Controle verklaring. Stap 18: UWV naar MOZa, Ziekmelding verwerkt. Stap 19: MOZa naar Bilal Yılmaz, Bevestiging op het MOZa-portaal.</desc>
   <defs>
     <pattern id="statisch-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#eef0f3" stroke-width="1"/></pattern>
     <marker id="statisch-0e7c86" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0e7c86"/></marker>
@@ -154,7 +154,7 @@
   <rect data-stap="16" x="384" y="1040" width="754" height="38" fill="transparent"/>
   <path data-stap="16" d="M416 1064H1120" stroke="#b46504" stroke-width="1.8" fill="none" marker-end="url(#statisch-b46504)"/>
   <circle data-stap="16" cx="398" cy="1064" r="12" fill="#b46504"/><text data-stap="16" x="398" y="1068" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">16</text>
-  <text data-stap="16" x="761" y="1056" font-size="11.5" fill="#b46504" text-anchor="middle">Ziekmelding met de hele verklaring (server-to-server)</text>
+  <text data-stap="16" x="761" y="1056" font-size="11.5" fill="#b46504" text-anchor="middle">Ziekmelding met ID@UWV (server-to-server)</text>
   <rect data-stap="17" x="994" y="1110" width="260" height="32" rx="8" fill="#f3eef6" stroke="#7a4f8c"/>
   <circle data-stap="17" cx="994" cy="1126" r="12" fill="#7a4f8c"/><text data-stap="17" x="994" y="1130" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">17</text>
   <text data-stap="17" x="1130" y="1130" font-size="11.5" fill="#7a4f8c" text-anchor="middle">Controle verklaring</text>
@@ -596,8 +596,8 @@
     "De identiteit van Bilal voor UWV: zijn pseudoniem voor UWV, het KVK-nummer van Noon en de dienst. Versleuteld, zodat alleen UWV dit deel kan openen.",
     "**ID@MOZa**",
     "De identiteit van Bilal voor MOZa: een eigen pseudoniem voor MOZa. Versleuteld, zodat alleen MOZa dit deel kan openen.",
-    "**Ondertekend als geheel**",
-    "Z login ondertekent de hele verklaring, met ID@UWV en ID@MOZa samen. Haalt iemand er een deel uit, dan klopt de handtekening niet meer."
+    "**Ondertekend**",
+    "Z login ondertekent de verklaring, zodat MOZa en UWV kunnen controleren dat die echt van Z login komt."
    ],
    "aannames": [
     "Een ID bestaat bij eHerkenning uit een pseudoniem plus het KVK-nummer, zoals in deel 4.",
@@ -631,7 +631,7 @@
       [
        "Handtekening",
        "Z login",
-       "Over de hele verklaring"
+       ""
       ]
      ]
     }
@@ -688,9 +688,9 @@
     "van MOZa naar UWV",
     "#b46504"
    ],
-   "lead": "MOZa stuurt de ziekmelding rechtstreeks naar UWV, met de hele ondertekende verklaring erbij.",
+   "lead": "MOZa stuurt de ziekmelding rechtstreeks naar UWV, met ID@UWV erbij.",
    "punten": [
-    "De hele verklaring gaat mee, ook ID@MOZa. Zo blijft de handtekening geldig en ziet UWV via welke bemiddelaar de ziekmelding komt.",
+    "Zo weet UWV wie er namens Noon de ziekmelding doet, ook al komt die via MOZa.",
     "Het doorgeven kan server-to-server, via een REST-API of met een doorverwijzing in de browser."
    ],
    "aannames": [],
@@ -717,8 +717,7 @@
    ],
    "lead": "UWV controleert de handtekening en opent ID@UWV.",
    "punten": [
-    "UWV ziet het pseudoniem van Bilal, het KVK-nummer van Noon en dat Bilal gemachtigd is voor deze dienst.",
-    "ID@MOZa kan UWV niet lezen."
+    "UWV ziet het pseudoniem van Bilal, het KVK-nummer van Noon en dat Bilal gemachtigd is voor deze dienst."
    ],
    "aannames": [],
    "vragen": [],
@@ -805,8 +804,8 @@
     "href": "eherkenning-moza-portaal.html",
     "soort": "Conceptflow",
     "naam": "MOZa-portaal via dienstbemiddeling voor meerdere diensten (dynamisch)",
-    "uitleg": "Eerst inloggen op MOZa zelf, daarna met SSO één verzoek voor alle diensten waarvoor Bilal gemachtigd is.",
-    "stappen": 23
+    "uitleg": "Eerst inloggen op MOZa zelf; bij het openen van de Berichtenbox met SSO één verzoek voor de berichtendiensten van alle dienstaanbieders.",
+    "stappen": 24
    }
   ]
  }
