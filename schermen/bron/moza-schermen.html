@@ -28,6 +28,15 @@
     .inbox-rij { display: grid; grid-template-columns: 220px 1fr auto; gap: 16px; padding: 14px 20px; border-bottom: 1px solid #eef0f3; font-size: 15px; color: #39424d; }
     .inbox-rij.nieuw { background: #eef4fb; border-left: 4px solid #154273; }
     .inbox-rij small { color: #66707c; }
+    /* Schermen buiten een website (e-mail, zoekmachine, AI-tool): in een app- of browservenster, zonder sitefooter */
+    .venster { border: 1px solid #c4ccd6; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 10px 28px rgba(16, 24, 40, .18); }
+    .venster-balk { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: #e4e8ed; border-bottom: 1px solid #c4ccd6; font-size: 13px; color: #39424d; }
+    .venster-balk i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #c4ccd6; margin-right: 6px; }
+    .venster-adres { flex: 1; padding: 5px 12px; border-radius: 999px; background: #fff; color: #4a5562; }
+    .venster-titel { flex: 1; text-align: center; font-weight: 600; margin-right: 54px; }
+    .venster-inhoud { padding: 24px; }
+    .venster .mail { border: 0; border-radius: 0; }
+    .venster-inhoud.mail-app { padding: 0; }
     .qr { display: block; width: 220px; height: 220px; padding: 12px; border: 1px solid #d5dae1; border-radius: 12px; background: #fff; }
   </style>
 </head>
@@ -339,9 +348,21 @@
   const s = new URLSearchParams(location.search).get('s') || 'email';
   document.getElementById('inhoud').innerHTML = SCHERMEN[s]();
   // Schermen van de Belastingdienst zelf (doorverwijzen): niet de footer van MijnOverheid Zakelijk
-  const SITE = { bd: 'Mijn Belastingdienst Zakelijk', uwv: 'Werkgeversportaal UWV', sit: 'Situatieschets', inbox: 'E-mail', email: 'E-mail' };
+  // Geen website maar een app of browser: in een venster, zonder de footer van een site
+  const VENSTER = { inbox: ['app', 'E-mail'], email: ['app', 'E-mail'], zoekmachine: ['browser', 'zoeken.example'], aitool: ['browser', 'ai-assistent.example'] };
+  const buiten = VENSTER[s] || (s.startsWith('sit') && ['geen']);
+  if (buiten) {
+    document.querySelector('nldd-page-footer').remove();
+    if (buiten[0] !== 'geen') {
+      document.querySelector('nldd-shell').setAttribute('background', 'tinted');
+      const [soort, naam] = buiten, inhoud = document.getElementById('inhoud');
+      const balk = soort === 'app' ? `<span class="venster-titel">${naam}</span>` : `<span class="venster-adres">${naam}</span>`;
+      inhoud.innerHTML = `<div class="venster"><div class="venster-balk"><span><i></i><i></i><i></i></span>${balk}</div><div class="venster-inhoud${soort === 'app' ? ' mail-app' : ''}">${inhoud.innerHTML}</div></div>`;
+    }
+  }
+  const SITE = { bd: 'Mijn Belastingdienst Zakelijk', uwv: 'Werkgeversportaal UWV' };
   const site = Object.keys(SITE).find(k => s.startsWith(k));
-  if (site) document.querySelector('nldd-page-footer-legal-bar-item[slot="start"]').setAttribute('text', SITE[site]);
+  if (site && !buiten) document.querySelector('nldd-page-footer-legal-bar-item[slot="start"]').setAttribute('text', SITE[site]);
   customElements.whenDefined('nldd-text-field').then(() => { const w = document.getElementById('wie'); if (w) w.value = 'Bilal Yılmaz'; const t = document.getElementById('toelichting'); if (t) t.value = 'Graag doe ik dit ook voor u.'; const zd = document.getElementById('ziekdag'); if (zd) zd.value = ZIEK.sinds; const wi = document.getElementById('winst'); if (wi) wi.value = '€ 180.000'; const re = document.getElementById('reden'); if (re) re.value = 'Lagere omzet door verbouwing in het voorjaar'; });
 </script>
 </body>
