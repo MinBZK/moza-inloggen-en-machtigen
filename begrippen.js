@@ -89,10 +89,10 @@
     'pseudoniem': { u: 'Uniek nummer dat een dienstverlener in plaats van de naam van de gebruiker krijgt. Het is per dienstverlener anders, zodat dienstverleners personen niet aan elkaar kunnen koppelen.' },
     'assertion': { u: 'Het ondertekende bericht waarin de leverancier verklaart wie er is ingelogd, op welk niveau en namens welke onderneming.' },
     'dienstbemiddelaar': { u: 'Partij die namens andere dienstverleners toegang tot hun diensten regelt, bijvoorbeeld een portaal.' },
-    'dienstaanbieder': { u: 'Dienstverlener die zelf een dienst aanbiedt en die op eigen naam in de dienstencatalogus van eHerkenning heeft staan, bijvoorbeeld UWV.' },
-    'portaaldienst': { u: 'Speciaal type dienst in de dienstencatalogus van eHerkenning (IsPortal) dat verwijst naar andere diensten van dezelfde dienstaanbieder. De machtigingen voor al die diensten worden in één keer opgevraagd.' },
+    'dienstaanbieder': { u: 'Dienstverlener die een dienst op eigen naam in de dienstencatalogus van eHerkenning heeft staan, bijvoorbeeld UWV.' },
+    'portaaldienst': { u: 'Speciaal type dienst in de dienstencatalogus van eHerkenning (IsPortal): de ingang van een portaal. Voor een portaaldienst wordt geen machtiging geregistreerd.' },
     'OIN': { u: 'Organisatie-identificatienummer: uniek nummer van 20 cijfers waarmee een overheidsorganisatie zich in berichtenverkeer tussen systemen identificeert, onder andere via haar PKIoverheid-certificaat. Logius geeft het uit.', l: 'https://www.logius.nl/domeinen/toegang/oin' },
-    'server-to-server': { u: 'Rechtstreekse koppeling tussen twee systemen, zonder tussenkomst van de browser van de gebruiker (S2S).' },
+    'server-to-server': { u: 'Rechtstreekse koppeling tussen twee systemen, zonder tussenkomst van de browser van de gebruiker.' },
     'BRP': { u: 'Basisregistratie Personen: de registratie van persoonsgegevens van inwoners, beheerd door de Rijksdienst voor Identiteitsgegevens (RvIG).' },
   };
 
