@@ -35,6 +35,8 @@
       <nldd-spacer size="16"></nldd-spacer>
       <nldd-banner data-ai-disclaimer variant="warning" size="sm" icon="sparkles" text="Bij het maken van deze content is gebruikgemaakt van AI."></nldd-banner>
       <nldd-spacer size="16"></nldd-spacer>
+      <nldd-banner variant="warning" icon="question-mark-circle" text="Onduidelijk of dienstbemiddeling al bruikbaar is" supporting-text="Het is ons op dit moment niet duidelijk of dienstbemiddeling al een bruikbare functionaliteit van eHerkenning is, of dat deze nog in ontwikkeling is."></nldd-banner>
+      <nldd-spacer size="16"></nldd-spacer>
       <nldd-banner variant="warning" icon="exclamation-triangle" text="Eigen interpretatie, nog niet geverifieerd" supporting-text="Deze plaat is een eigen interpretatie van de gebruikte bronnen. Of die interpretatie klopt, moet nog worden geverifieerd. Beschouw de informatie op deze plaat daarom als aannames, niet als definitieve waarheid."></nldd-banner>
       <nldd-spacer size="16"></nldd-spacer>
       <nldd-rich-text><p>Bij <strong>dynamische</strong> dienstbemiddeling treedt de dienstbemiddelaar op als portaal voor diensten van meerdere dienstaanbieders. Met SSO (single sign-on) hoeft de gebruiker maar één keer in te loggen.</p>
@@ -81,7 +83,7 @@
     </nldd-simple-section>
 
     <nldd-simple-section background="base" id="stappen">
-      <nldd-title size="2"><h2>Van inloggen tot overzicht op het MOZa-portaal</h2><p slot="supporting-text">Klik op een stap of presenteer de stappen voor de uitleg. Groen gestippeld is wat een persoon doet, grijs een vraag aan de gebruiker, oranje een verzoek, blauw een (versleutelde) verklaring, paars een eigen controle of bevraging en turquoise het resultaat.</p></nldd-title>
+      <nldd-title size="2"><h2>Van inloggen tot overzicht op het MOZa-portaal</h2><p slot="supporting-text">Klik op een stap of presenteer de stappen, voor de uitleg en de open vragen. Groen gestippeld is wat een persoon doet, grijs een vraag aan de gebruiker, oranje een verzoek, blauw een (versleutelde) verklaring, paars een eigen controle of bevraging en turquoise het resultaat.</p></nldd-title>
       <nldd-spacer size="16"></nldd-spacer>
       <nldd-button id="presenteer-stappen" appearance="neutral-tinted" size="sm" start-icon="desk-with-screen" text="Presenteer de stappen (Shift+P)"
         accessible-label="Presenteer de stappen uit het schema hieronder (Shift+P)"></nldd-button>
@@ -267,7 +269,26 @@
       </nldd-list>
     </nldd-simple-section>
 
-    <nldd-simple-section background="base" id="bronnen">
+    <nldd-simple-section background="base" id="open-vragen">
+      <nldd-title size="2"><h2>Open vragen</h2><p slot="supporting-text">De open vragen zijn over alle delen heen doorgenummerd. Vraag 3 en 4 zijn eerder gesteld in deel 5 en spelen hier ook.</p></nldd-title>
+      <nldd-spacer size="16"></nldd-spacer>
+      <nldd-list appearance="box-tinted" aria-label="Open vragen">
+        <nldd-list-item>
+          <nldd-spacer-cell size="12"></nldd-spacer-cell>
+          <nldd-text-cell vertical-alignment="top" width="120px" text="**Open vraag 3**"></nldd-text-cell>
+          <nldd-spacer-cell size="12"></nldd-spacer-cell>
+          <nldd-text-cell text="**Wat is er nodig om MOZa op de lijst met toegestane dienstbemiddelaars te krijgen, en welke voorwaarden gelden daarvoor?**" supporting-text="Stap 15: Mag MOZa bemiddelen? Deze vraag is eerder gesteld in deel 5, &quot;Statische dienstbemiddeling: één dienstaanbieder&quot; (stap 3). Het antwoord geldt ook hier: MOZa moet op dezelfde lijst staan."></nldd-text-cell>
+        </nldd-list-item>
+        <nldd-list-item>
+          <nldd-spacer-cell size="12"></nldd-spacer-cell>
+          <nldd-text-cell vertical-alignment="top" width="120px" text="**Open vraag 4**"></nldd-text-cell>
+          <nldd-spacer-cell size="12"></nldd-spacer-cell>
+          <nldd-text-cell text="**Welk koppelvlak gebruiken MOZa en de dienstaanbieders om de gegevens op te vragen, en staat dat in het afsprakenstelsel of spreken ze dat per dienst af?**" supporting-text="Stap 21: Gegevens opvragen. Deze vraag is eerder gesteld in deel 5, &quot;Statische dienstbemiddeling: één dienstaanbieder&quot; (stap 16). Hier speelt hij voor elke dienstaanbieder: is het koppelvlak overal gelijk, of verschilt het?"></nldd-text-cell>
+        </nldd-list-item>
+      </nldd-list>
+    </nldd-simple-section>
+
+    <nldd-simple-section id="bronnen">
       <nldd-title size="3"><h3>Bronnen</h3></nldd-title>
       <nldd-spacer size="8"></nldd-spacer>
       <nldd-rich-text><ul>
@@ -667,7 +688,13 @@
     "De diensten zelf vallen niet onder de portaaldienst van MOZa: een portaaldienst kan geen diensten van een andere dienstaanbieder bevatten. De koppeling loopt via dienstbemiddeling."
    ],
    "aannames": [],
-   "vragen": [],
+   "vragen": [
+    [
+     "3",
+     "Wat is er nodig om MOZa op de lijst met toegestane dienstbemiddelaars te krijgen, en welke voorwaarden gelden daarvoor?",
+     "Deze vraag is eerder gesteld in deel 5, [Statische dienstbemiddeling: één dienstaanbieder](dienstbemiddeling-statisch.html) (stap 3). Het antwoord geldt ook hier: MOZa moet op dezelfde lijst staan."
+    ]
+   ],
    "kaarten": [
     {
      "label": "Dienstencatalogus",
@@ -850,7 +877,13 @@
     "Dit gaat van systeem naar systeem (server-to-server). Het kan ook met een REST-API of met een doorverwijzing in de browser."
    ],
    "aannames": [],
-   "vragen": [],
+   "vragen": [
+    [
+     "4",
+     "Welk koppelvlak gebruiken MOZa en de dienstaanbieders om de gegevens op te vragen, en staat dat in het afsprakenstelsel of spreken ze dat per dienst af?",
+     "Deze vraag is eerder gesteld in deel 5, [Statische dienstbemiddeling: één dienstaanbieder](dienstbemiddeling-statisch.html) (stap 16). Hier speelt hij voor elke dienstaanbieder: is het koppelvlak overal gelijk, of verschilt het?"
+    ]
+   ],
    "kaarten": [],
    "bron": ""
   },

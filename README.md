@@ -16,8 +16,8 @@ Online: https://roadmap-moza.rijksapp.dev (ZAD-project `mr-7qd`). Het EBW-landsc
 | `eherkenning-machtigen.html` | Deel 2: Karin neemt eHerkenning af en machtigt Bilal (bestaande flow). |
 | `eherkenning-dienstencatalogus.html` | Deel 3: de dienstencatalogus, de kaart bij deel 4, 5 en 6. Open vraag 1. |
 | `eherkenning-inloggen.html` | Deel 4: Bilal logt in bij een losse dienst, zonder dienstbemiddelaar (bestaande flow). Open vraag 2. |
-| `dienstbemiddeling-statisch.html` | Deel 5: statische dienstbemiddeling, één vaste dienst van één dienstaanbieder (bestaande flow, voorbeeld MOZa en UWV). |
-| `dienstbemiddeling-dynamisch.html` | Deel 6: dynamische dienstbemiddeling, diensten van meerdere dienstaanbieders via een portaal met SSO (bestaande flow, voorbeeld MOZa-portaal). |
+| `dienstbemiddeling-statisch.html` | Deel 5: statische dienstbemiddeling, één vaste dienst van één dienstaanbieder (bestaande flow, voorbeeld MOZa en UWV). Open vraag 3 en 4. |
+| `dienstbemiddeling-dynamisch.html` | Deel 6: dynamische dienstbemiddeling, diensten van meerdere dienstaanbieders via een portaal met SSO (bestaande flow, voorbeeld MOZa-portaal). Open vraag 3 en 4 komen hier terug. |
 | `ebw.html` | Achtergrondpagina EBW, met links naar: |
 | `european-business-wallet-landschap.html` | Schema EBW-landschap en vier presentaties (openbaar). |
 | `webuild.html` | Analyses van WE BUILD-use cases BU3, BU4 en BU6 (op basis van D2.1 en D4.1). |
