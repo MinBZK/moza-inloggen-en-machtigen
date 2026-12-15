@@ -15,6 +15,10 @@
     .canvas { overflow-x: auto; border-radius: var(--primitives-corner-radius-md, 12px); }
     .canvas > svg { display: block; width: 100%; min-width: 960px; height: auto; }
     .canvas text { font-family: "RijksSans", system-ui, sans-serif; }
+    /* Deel 3 in het klein: hetzelfde papieren canvas, smaller en zonder minimale breedte */
+    .deel3-mini { max-width: 560px; border-radius: var(--primitives-corner-radius-md, 12px); overflow: hidden; }
+    .deel3-mini > svg { display: block; width: 100%; height: auto; }
+    .deel3-mini text { font-family: "RijksSans", system-ui, sans-serif; }
   </style>
 </head>
 <body>
@@ -31,11 +35,38 @@
       <nldd-spacer size="16"></nldd-spacer>
       <nldd-banner data-ai-disclaimer variant="warning" size="sm" icon="sparkles" text="Bij het maken van deze content is gebruikgemaakt van AI."></nldd-banner>
       <nldd-spacer size="16"></nldd-spacer>
-      <nldd-rich-text><p>Zo werkt inloggen met eHerkenning nu bij één dienst: het werkgeversportaal van UWV. Deze pagina beschrijft de huidige situatie en is de basis voor de conceptflows <a href="eherkenning-dienstbemiddeling.html">Dienstbemiddeling voor één dienst</a> en <a href="eherkenning-moza-portaal.html">MOZa-portaal via dienstbemiddeling voor meerdere diensten</a>.</p></nldd-rich-text>
+      <nldd-rich-text><p>Zo werkt inloggen met eHerkenning nu bij één dienst: het werkgeversportaal van UWV. Er zit geen dienstbemiddelaar tussen. Dit is de basis voor <a href="dienstbemiddeling-statisch.html">Statische dienstbemiddeling: één dienstaanbieder</a> (deel 5) en <a href="dienstbemiddeling-dynamisch.html">Dynamische dienstbemiddeling: meerdere dienstaanbieders</a> (deel 6).</p></nldd-rich-text>
       <div id="opm-hint"></div>
     </nldd-simple-section>
 
-    <nldd-simple-section background="base" id="stappen">
+    <nldd-simple-section background="base" id="plek-in-deel-3">
+      <nldd-title size="2"><h2>Waar zit dit in de dienstencatalogus?</h2><p slot="supporting-text">Dit is het schema van deel 3 in het klein. Wat op deze pagina wordt uitgewerkt, is uitgelicht.</p></nldd-title>
+      <nldd-spacer size="16"></nldd-spacer>
+      <div class="deel3-mini">
+<svg viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mini4-titel mini4-uitleg">
+  <title id="mini4-titel">Deel 3 in het klein: waar dit deel in de dienstencatalogus zit</title>
+  <desc id="mini4-uitleg">Bovenaan de dienstaanbieders en de dienstbemiddelaars, onderaan de diensten. Uitgelicht: de gebruiker gaat rechtstreeks naar een dienst van de dienstaanbieder zelf, zonder dienstbemiddelaar.</desc>
+  <defs><marker id="mini4-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker><marker id="mini4-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0e7c86"/></marker><marker id="mini4-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b46504"/></marker></defs>
+  <rect width="640" height="330" fill="#fff"/>
+  <rect x="8" y="8" width="372" height="92" rx="12" fill="#f5f5f5" stroke="#ccc"/><text x="194" y="29" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Dienstaanbieders</text>
+  <rect x="392" y="8" width="240" height="92" rx="12" fill="#f5f5f5" stroke="#ccc"/><text x="512" y="29" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Dienstbemiddelaars</text>
+  <rect x="8" y="132" width="624" height="190" rx="12" fill="#fff" stroke="#bbb"/><text x="560" y="155" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Diensten</text>
+  <rect x="18" y="46" width="108" height="38" rx="8" fill="#fff" stroke="#666"/><text x="72" y="70" font-size="13" font-weight="700" fill="#333" text-anchor="middle">RVO</text>
+  <rect x="26" y="172" width="92" height="34" rx="17" fill="#fff" stroke="#666"/><text x="72" y="194" font-size="13" font-weight="400" fill="#333" text-anchor="middle">dienst</text>
+  <rect x="140" y="46" width="108" height="38" rx="8" fill="#fff" stroke="#666"/><text x="194" y="70" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Belastingdienst</text>
+  <rect x="148" y="172" width="92" height="34" rx="17" fill="#fff" stroke="#666"/><text x="194" y="194" font-size="13" font-weight="400" fill="#333" text-anchor="middle">dienst</text>
+  <rect x="262" y="46" width="108" height="38" rx="8" fill="#fff" stroke="#666"/><text x="316" y="70" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Justis</text>
+  <rect x="270" y="172" width="92" height="34" rx="17" fill="#fff" stroke="#666"/><text x="316" y="194" font-size="13" font-weight="400" fill="#333" text-anchor="middle">dienst</text>
+  <g><path d="M72 84V168" stroke="#444" stroke-width="2.4" fill="none" marker-end="url(#mini4-4)"/><path d="M194 84V168" stroke="#444" stroke-width="2.4" fill="none" marker-end="url(#mini4-4)"/><path d="M316 84V168" stroke="#444" stroke-width="2.4" fill="none" marker-end="url(#mini4-4)"/></g>
+  <g opacity="0.22"><rect x="402" y="46" width="106" height="38" rx="8" fill="#fff" stroke="#0e7c86" stroke-width="2"/><text x="455" y="62" font-size="12" font-weight="700" fill="#333" text-anchor="middle">Loket</text><text x="455" y="77" font-size="12" font-weight="400" fill="#333" text-anchor="middle">Zorgtoeslag</text><path d="M455 84V116H256V189H244" stroke="#0e7c86" stroke-width="2.4" fill="none" marker-end="url(#mini4-5)"/></g>
+  <g opacity="0.22"><rect x="518" y="46" width="104" height="38" rx="8" fill="#fff" stroke="#b46504" stroke-width="2"/><text x="570" y="70" font-size="13" font-weight="700" fill="#333" text-anchor="middle">MOZa</text><path d="M620 84V270H494" stroke="#b46504" stroke-width="2.4" fill="none" marker-end="url(#mini4-6)"/><rect x="20" y="248" width="472" height="44" rx="22" fill="#fff" stroke="#b46504" stroke-width="2"/><text x="256" y="275" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Portaaldienst &quot;MOZa-portaal&quot;</text><path d="M72 248V210" stroke="#b46504" stroke-width="2.4" fill="none" marker-end="url(#mini4-6)"/><path d="M194 248V210" stroke="#b46504" stroke-width="2.4" fill="none" marker-end="url(#mini4-6)"/><path d="M316 248V210" stroke="#b46504" stroke-width="2.4" fill="none" marker-end="url(#mini4-6)"/></g>
+</svg>
+      </div>
+      <nldd-spacer size="12"></nldd-spacer>
+      <nldd-rich-text><p>Deel 4 is de route <strong>zonder dienstbemiddelaar</strong>: Bilal logt rechtstreeks in bij de dienstaanbieder. In dit deel is dat UWV. UWV staat niet in het schema, maar heeft dezelfde plek als RVO, de Belastingdienst en Justis. Het hele schema staat in <a href="eherkenning-dienstencatalogus.html">deel 3, de dienstencatalogus</a>.</p></nldd-rich-text>
+    </nldd-simple-section>
+
+    <nldd-simple-section id="stappen">
       <nldd-title size="2"><h2>Van klik tot ingelogd</h2><p slot="supporting-text">Klik op een stap of presenteer de stappen, voor de uitleg en de open vragen. Groen gestippeld is wat een persoon doet, grijs een vraag aan de gebruiker, oranje een verzoek, blauw de (versleutelde) verklaring, paars een eigen controle en turquoise het resultaat.</p></nldd-title>
       <nldd-spacer size="16"></nldd-spacer>
       <nldd-button id="presenteer-stappen" appearance="neutral-tinted" size="sm" start-icon="desk-with-screen" text="Presenteer de stappen (Shift+P)"
@@ -133,21 +164,20 @@
       </div>
     </nldd-simple-section>
 
-
-    <nldd-simple-section id="open-vragen">
-      <nldd-title size="2"><h2>Open vragen</h2><p slot="supporting-text">De vragen zijn over alle delen heen doorgenummerd. Hier de nieuwe vragen van dit deel; eerder gestelde vragen staan bij de stap waar ze weer terugkomen.</p></nldd-title>
+    <nldd-simple-section background="base" id="open-vragen">
+      <nldd-title size="2"><h2>Open vragen</h2><p slot="supporting-text">De open vragen zijn over alle delen heen doorgenummerd, vanaf 1.</p></nldd-title>
       <nldd-spacer size="16"></nldd-spacer>
       <nldd-list appearance="box-tinted" aria-label="Open vragen">
         <nldd-list-item>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell vertical-alignment="top" width="48px" text="**V12**"></nldd-text-cell>
+          <nldd-text-cell vertical-alignment="top" width="120px" text="**Open vraag 2**"></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-text-cell text="**Wat zijn de privacyoverwegingen achter een apart PseudoID per dienstaanbieder, en hoe zwaar wegen die? (Bijv.: zo kan niet worden achterhaald voor welke diensten Bilal allemaal gemachtigd is. Waarom is dat belangrijk?)**" supporting-text="Stap 11: Assertion en PseudoID"></nldd-text-cell>
         </nldd-list-item>
       </nldd-list>
     </nldd-simple-section>
 
-    <nldd-simple-section background="base" id="bronnen">
+    <nldd-simple-section id="bronnen">
       <nldd-title size="3"><h3>Bronnen</h3></nldd-title>
       <nldd-spacer size="8"></nldd-spacer>
       <nldd-rich-text>
@@ -424,7 +454,7 @@
    "aannames": [],
    "vragen": [
     [
-     "12",
+     "2",
      "Wat zijn de privacyoverwegingen achter een apart PseudoID per dienstaanbieder, en hoe zwaar wegen die? (Bijv.: zo kan niet worden achterhaald voor welke diensten Bilal allemaal gemachtigd is. Waarom is dat belangrijk?)",
      ""
     ]
@@ -516,7 +546,7 @@
     "href": "eherkenning-dienstencatalogus.html",
     "soort": "Overzicht",
     "naam": "Dienstencatalogus eHerkenning",
-    "uitleg": "Dienstaanbieders, diensten, portaaldiensten en dienstbemiddelaars, en hoe MOZa via een portaaldienst bemiddelt.",
+    "uitleg": "Dienstaanbieders, diensten, portaaldiensten en dienstbemiddelaars, en hoe deel 4, 5 en 6 daarin passen.",
     "stappen": 6
    },
    {
@@ -527,18 +557,18 @@
     "stappen": 13
    },
    {
-    "href": "eherkenning-dienstbemiddeling.html",
-    "soort": "Conceptflow",
-    "naam": "Dienstbemiddeling voor één dienst (statisch)",
-    "uitleg": "MOZa bemiddelt voor één dienst van UWV: één verklaring met een deel voor UWV en een deel voor MOZa.",
+    "href": "dienstbemiddeling-statisch.html",
+    "soort": "Bestaande flow",
+    "naam": "Statische dienstbemiddeling: één dienstaanbieder",
+    "uitleg": "De dienstbemiddelaar regelt het inloggen voor één vaste dienst. Voorbeeld: MOZa voor een dienst van UWV.",
     "stappen": 19
    },
    {
-    "href": "eherkenning-moza-portaal.html",
-    "soort": "Conceptflow",
-    "naam": "MOZa-portaal via dienstbemiddeling voor meerdere diensten (dynamisch)",
-    "uitleg": "Eerst inloggen op MOZa zelf; bij het openen van de Berichtenbox met SSO één verzoek voor de berichtendiensten van alle dienstaanbieders.",
-    "stappen": 24
+    "href": "dienstbemiddeling-dynamisch.html",
+    "soort": "Bestaande flow",
+    "naam": "Dynamische dienstbemiddeling: meerdere dienstaanbieders",
+    "uitleg": "De dienstbemiddelaar is een portaal voor diensten van meerdere dienstaanbieders, met één keer inloggen (SSO). Voorbeeld: het MOZa-portaal.",
+    "stappen": 23
    }
   ]
  }

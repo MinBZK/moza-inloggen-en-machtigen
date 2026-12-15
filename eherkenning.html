@@ -28,11 +28,12 @@
       <nldd-banner data-ai-disclaimer variant="warning" size="sm" icon="sparkles" text="Bij het maken van deze content is gebruikgemaakt van AI."></nldd-banner>
       <nldd-spacer size="16"></nldd-spacer>
       <nldd-rich-text>
-        <p>Achtergrondinformatie over eHerkenning: hoe inloggen met eHerkenning nu werkt, en hoe MOZa als dienstbemiddelaar diensten van meerdere dienstverleners in één portaal zou kunnen ontsluiten.</p>
+        <p>Achtergrondinformatie over eHerkenning: hoe inloggen met eHerkenning werkt, rechtstreeks bij een dienstverlener of via een dienstbemiddelaar.</p>
         <ul>
           <li>De delen bouwen op elkaar voort: begin bovenaan.</li>
-          <li>Bestaande flows werken nu al zo; van de conceptflows staat nog niet vast of ze kunnen.</li>
-          <li>De open vragen zijn over alle delen heen doorgenummerd.</li>
+          <li>Alle flows zijn bestaande flows van eHerkenning. In deel 5 en 6 is MOZa het voorbeeld van een dienstbemiddelaar; MOZa is dat nu nog niet.</li>
+          <li>Deel 3 is de kaart: deel 4, 5 en 6 werken elk één route daaruit uit.</li>
+          <li>De open vragen zijn over alle delen heen doorgenummerd, vanaf 1.</li>
         </ul>
       </nldd-rich-text>
       <nldd-spacer size="24"></nldd-spacer>
@@ -56,7 +57,7 @@
         </nldd-list-item>
         <nldd-list-item href="eherkenning-dienstencatalogus.html">
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell text="**3. Dienstencatalogus eHerkenning**" supporting-text="Hoe dienstaanbieders, diensten, portaaldiensten en dienstbemiddelaars in de dienstencatalogus samenhangen, en hoe MOZa als dienstbemiddelaar via een portaaldienst werkt."></nldd-text-cell>
+          <nldd-text-cell text="**3. Dienstencatalogus eHerkenning**" supporting-text="Hoe dienstaanbieders, diensten, portaaldiensten en dienstbemiddelaars in de dienstencatalogus samenhangen. Dit is de kaart bij deel 4, 5 en 6."></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-cell width="128px" vertical-alignment="top"><nldd-tag color="neutral" size="sm" text="Overzicht"></nldd-tag></nldd-cell>
           <nldd-icon-cell icon="chevron-right" color="secondary" size="20"></nldd-icon-cell>
@@ -68,18 +69,18 @@
           <nldd-cell width="128px" vertical-alignment="top"><nldd-tag color="success" size="sm" text="Bestaande flow"></nldd-tag></nldd-cell>
           <nldd-icon-cell icon="chevron-right" color="secondary" size="20"></nldd-icon-cell>
         </nldd-list-item>
-        <nldd-list-item href="eherkenning-dienstbemiddeling.html">
+        <nldd-list-item href="dienstbemiddeling-statisch.html">
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell text="**5. Dienstbemiddeling voor één dienst (statisch)**" supporting-text="Bilal meldt via MOZa een werknemer ziek bij UWV: MOZa vraagt de inlog aan namens UWV, en krijgt één verklaring met een deel voor UWV en een deel voor MOZa."></nldd-text-cell>
+          <nldd-text-cell text="**5. Statische dienstbemiddeling: één dienstaanbieder**" supporting-text="Een dienstbemiddelaar regelt het inloggen voor één vaste dienst van één dienstaanbieder. Voorbeeld: Bilal bekijkt op het MOZa-portaal de gegevens van Noon bij UWV."></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-cell width="128px" vertical-alignment="top"><nldd-tag color="accent" size="sm" text="Conceptflow"></nldd-tag></nldd-cell>
+          <nldd-cell width="128px" vertical-alignment="top"><nldd-tag color="success" size="sm" text="Bestaande flow"></nldd-tag></nldd-cell>
           <nldd-icon-cell icon="chevron-right" color="secondary" size="20"></nldd-icon-cell>
         </nldd-list-item>
-        <nldd-list-item href="eherkenning-moza-portaal.html">
+        <nldd-list-item href="dienstbemiddeling-dynamisch.html">
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell text="**6. MOZa-portaal via dienstbemiddeling voor meerdere diensten (dynamisch)**" supporting-text="Bilal logt in op MOZa en opent de Berichtenbox. MOZa vraagt dan met SSO in één keer een inlog aan voor de berichtendiensten van alle dienstaanbieders. Bilal ziet de berichten van alle dienstaanbieders waarvoor hij gemachtigd is bij elkaar."></nldd-text-cell>
+          <nldd-text-cell text="**6. Dynamische dienstbemiddeling: meerdere dienstaanbieders**" supporting-text="Een dienstbemiddelaar met een portaal voor diensten van meerdere dienstaanbieders. Voorbeeld: Bilal logt één keer in op het MOZa-portaal en ziet met SSO de gegevens van alle dienstaanbieders waarvoor hij gemachtigd is."></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-cell width="128px" vertical-alignment="top"><nldd-tag color="accent" size="sm" text="Conceptflow"></nldd-tag></nldd-cell>
+          <nldd-cell width="128px" vertical-alignment="top"><nldd-tag color="success" size="sm" text="Bestaande flow"></nldd-tag></nldd-cell>
           <nldd-icon-cell icon="chevron-right" color="secondary" size="20"></nldd-icon-cell>
         </nldd-list-item>
       </nldd-list>
@@ -106,7 +107,7 @@
           <nldd-rich-text spacing="tight"><p>Heb je feedback of wil je meedenken? Dat kan altijd: stuur een e-mail naar <a href="mailto:moza@minbzk.nl">moza@minbzk.nl</a>.</p><p>Heb je een Rijksaccount? Dan kun je <a href="/auth/inloggen?voor=opmerkingen&amp;rd=/eherkenning.html">inloggen</a> en opmerkingen plaatsen op de pagina's.</p></nldd-rich-text>
         </nldd-container>
         <nldd-divider style="--semantics-dividers-color: var(--primitives-color-neutral-200)"></nldd-divider>
-        <nldd-rich-text spacing="tight"><p>Concept MOZa - inlog- en machtigingsmiddelen. Versie november 2026.</p></nldd-rich-text>
+        <nldd-rich-text spacing="tight"><p>Concept MOZa - inlog- en machtigingsmiddelen. Versie december 2026.</p></nldd-rich-text>
       </nldd-container>
     </nldd-page-footer>
   </nldd-page>

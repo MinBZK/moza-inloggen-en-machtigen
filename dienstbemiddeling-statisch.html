@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>eHerkenning: Statische dienstbemiddeling</title>
+  <title>eHerkenning: Statische dienstbemiddeling: één dienstaanbieder</title>
   <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="icons/favicon-192x192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="icons/touch-icon.png">
@@ -15,6 +15,10 @@
     .canvas { overflow-x: auto; border-radius: var(--primitives-corner-radius-md, 12px); }
     .canvas > svg { display: block; width: 100%; min-width: 960px; height: auto; }
     .canvas text { font-family: "RijksSans", system-ui, sans-serif; }
+    /* Deel 3 in het klein: hetzelfde papieren canvas, smaller en zonder minimale breedte */
+    .deel3-mini { max-width: 560px; border-radius: var(--primitives-corner-radius-md, 12px); overflow: hidden; }
+    .deel3-mini > svg { display: block; width: 100%; height: auto; }
+    .deel3-mini text { font-family: "RijksSans", system-ui, sans-serif; }
   </style>
 </head>
 <body>
@@ -25,8 +29,8 @@
       <nldd-link size="sm" href="eherkenning.html" start-icon="chevron-left" text="Terug naar eHerkenning: achtergrond"></nldd-link>
       <nldd-spacer size="24"></nldd-spacer>
       <nldd-title size="1">
-        <span slot="overline">eHerkenning · dienstbemiddeling</span>
-        <h1>Statische dienstbemiddeling</h1>
+        <span slot="overline">eHerkenning · deel 5 · bestaande flow</span>
+        <h1>Statische dienstbemiddeling: één dienstaanbieder</h1>
       </nldd-title>
       <nldd-spacer size="16"></nldd-spacer>
       <nldd-banner data-ai-disclaimer variant="warning" size="sm" icon="sparkles" text="Bij het maken van deze content is gebruikgemaakt van AI."></nldd-banner>
@@ -34,7 +38,7 @@
       <nldd-banner variant="warning" icon="exclamation-triangle" text="Eigen interpretatie, nog niet geverifieerd" supporting-text="Deze plaat is een eigen interpretatie van de gebruikte bronnen. Of die interpretatie klopt, moet nog worden geverifieerd. Beschouw de informatie op deze plaat daarom als aannames, niet als definitieve waarheid."></nldd-banner>
       <nldd-spacer size="16"></nldd-spacer>
       <nldd-rich-text><p>Bij dienstbemiddeling regelt een tussenpartij, de dienstbemiddelaar, het inloggen voor een dienst van een andere partij, de dienstaanbieder. Bij <strong>statische</strong> dienstbemiddeling gaat het om één vaste dienst van één dienstaanbieder.</p>
-<p>In dit voorbeeld bekijkt Bilal Yılmaz, werknemer van Koffiezaak Noon, op het MOZa-portaal de gegevens van Noon bij UWV. MOZa is de dienstbemiddelaar, UWV de dienstaanbieder. Voor meerdere dienstaanbieders tegelijk: zie <a href="dienstbemiddeling-dynamisch.html">Dynamische dienstbemiddeling met portaal en SSO</a>.</p></nldd-rich-text>
+<p>In dit voorbeeld bekijkt Bilal Yılmaz, werknemer van Koffiezaak Noon, op het MOZa-portaal de gegevens van Noon bij UWV. MOZa is de dienstbemiddelaar, UWV de dienstaanbieder. Voor meerdere dienstaanbieders tegelijk: zie <a href="dienstbemiddeling-dynamisch.html">Dynamische dienstbemiddeling: meerdere dienstaanbieders</a> (deel 6).</p></nldd-rich-text>
       <div id="opm-hint"></div>
     </nldd-simple-section>
 
@@ -50,7 +54,34 @@
 </ul></nldd-rich-text>
     </nldd-simple-section>
 
-    <nldd-simple-section id="stappen">
+    <nldd-simple-section id="plek-in-deel-3">
+      <nldd-title size="2"><h2>Waar zit dit in de dienstencatalogus?</h2><p slot="supporting-text">Dit is het schema van deel 3 in het klein. Wat op deze pagina wordt uitgewerkt, is uitgelicht.</p></nldd-title>
+      <nldd-spacer size="16"></nldd-spacer>
+      <div class="deel3-mini">
+<svg viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mini5-titel mini5-uitleg">
+  <title id="mini5-titel">Deel 3 in het klein: waar dit deel in de dienstencatalogus zit</title>
+  <desc id="mini5-uitleg">Bovenaan de dienstaanbieders en de dienstbemiddelaars, onderaan de diensten. Uitgelicht: een dienstbemiddelaar bemiddelt voor één vaste dienst van één dienstaanbieder.</desc>
+  <defs><marker id="mini5-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker><marker id="mini5-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0e7c86"/></marker><marker id="mini5-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b46504"/></marker></defs>
+  <rect width="640" height="330" fill="#fff"/>
+  <rect x="8" y="8" width="372" height="92" rx="12" fill="#f5f5f5" stroke="#ccc"/><text x="194" y="29" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Dienstaanbieders</text>
+  <rect x="392" y="8" width="240" height="92" rx="12" fill="#f5f5f5" stroke="#ccc"/><text x="512" y="29" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Dienstbemiddelaars</text>
+  <rect x="8" y="132" width="624" height="190" rx="12" fill="#fff" stroke="#bbb"/><text x="560" y="155" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Diensten</text>
+  <rect x="18" y="46" width="108" height="38" rx="8" fill="#fff" stroke="#666"/><text x="72" y="70" font-size="13" font-weight="700" fill="#333" text-anchor="middle">RVO</text>
+  <rect x="26" y="172" width="92" height="34" rx="17" fill="#fff" stroke="#666"/><text x="72" y="194" font-size="13" font-weight="400" fill="#333" text-anchor="middle">dienst</text>
+  <rect x="140" y="46" width="108" height="38" rx="8" fill="#fff" stroke="#666"/><text x="194" y="70" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Belastingdienst</text>
+  <rect x="148" y="172" width="92" height="34" rx="17" fill="#fff" stroke="#666"/><text x="194" y="194" font-size="13" font-weight="400" fill="#333" text-anchor="middle">dienst</text>
+  <rect x="262" y="46" width="108" height="38" rx="8" fill="#fff" stroke="#666"/><text x="316" y="70" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Justis</text>
+  <rect x="270" y="172" width="92" height="34" rx="17" fill="#fff" stroke="#666"/><text x="316" y="194" font-size="13" font-weight="400" fill="#333" text-anchor="middle">dienst</text>
+  <g opacity="0.22"><path d="M72 84V168" stroke="#444" stroke-width="2.4" fill="none" marker-end="url(#mini5-4)"/><path d="M194 84V168" stroke="#444" stroke-width="2.4" fill="none" marker-end="url(#mini5-4)"/><path d="M316 84V168" stroke="#444" stroke-width="2.4" fill="none" marker-end="url(#mini5-4)"/></g>
+  <g><rect x="402" y="46" width="106" height="38" rx="8" fill="#fff" stroke="#0e7c86" stroke-width="2"/><text x="455" y="62" font-size="12" font-weight="700" fill="#333" text-anchor="middle">Loket</text><text x="455" y="77" font-size="12" font-weight="400" fill="#333" text-anchor="middle">Zorgtoeslag</text><path d="M455 84V116H256V189H244" stroke="#0e7c86" stroke-width="2.4" fill="none" marker-end="url(#mini5-5)"/></g>
+  <g opacity="0.22"><rect x="518" y="46" width="104" height="38" rx="8" fill="#fff" stroke="#b46504" stroke-width="2"/><text x="570" y="70" font-size="13" font-weight="700" fill="#333" text-anchor="middle">MOZa</text><path d="M620 84V270H494" stroke="#b46504" stroke-width="2.4" fill="none" marker-end="url(#mini5-6)"/><rect x="20" y="248" width="472" height="44" rx="22" fill="#fff" stroke="#b46504" stroke-width="2"/><text x="256" y="275" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Portaaldienst &quot;MOZa-portaal&quot;</text><path d="M72 248V210" stroke="#b46504" stroke-width="2.4" fill="none" marker-end="url(#mini5-6)"/><path d="M194 248V210" stroke="#b46504" stroke-width="2.4" fill="none" marker-end="url(#mini5-6)"/><path d="M316 248V210" stroke="#b46504" stroke-width="2.4" fill="none" marker-end="url(#mini5-6)"/></g>
+</svg>
+      </div>
+      <nldd-spacer size="12"></nldd-spacer>
+      <nldd-rich-text><p>Deel 5 is de route met een dienstbemiddelaar voor <strong>één vaste dienst van één dienstaanbieder</strong>. In deel 3 is "Loket Zorgtoeslag" daarvan het voorbeeld, voor de Belastingdienst. Op deze pagina is MOZa de dienstbemiddelaar en UWV de dienstaanbieder; het werkt hetzelfde. Het hele schema staat in <a href="eherkenning-dienstencatalogus.html">deel 3, de dienstencatalogus</a>.</p><p>De andere routes: <a href="eherkenning-inloggen.html">Bilal logt in bij een losse dienst</a> (deel 4) en <a href="dienstbemiddeling-dynamisch.html">Dynamische dienstbemiddeling: meerdere dienstaanbieders</a> (deel 6).</p></nldd-rich-text>
+    </nldd-simple-section>
+
+    <nldd-simple-section background="base" id="stappen">
       <nldd-title size="2"><h2>Van klik tot gegevens van UWV</h2><p slot="supporting-text">Klik op een stap of presenteer de stappen voor de uitleg. Groen gestippeld is wat een persoon doet, grijs een vraag aan de gebruiker, oranje een verzoek, blauw een (versleutelde) verklaring, paars een eigen controle of bevraging en turquoise het resultaat.</p></nldd-title>
       <nldd-spacer size="16"></nldd-spacer>
       <nldd-button id="presenteer-stappen" appearance="neutral-tinted" size="sm" start-icon="desk-with-screen" text="Presenteer de stappen (Shift+P)"
@@ -58,7 +89,7 @@
       <nldd-spacer size="12"></nldd-spacer>
       <div class="canvas" id="statisch-schema" role="img" aria-labelledby="statisch-titel statisch-uitleg">
 <svg viewBox="0 0 1280 1300" xmlns="http://www.w3.org/2000/svg">
-  <title id="statisch-titel">Volgordediagram: Statische dienstbemiddeling</title>
+  <title id="statisch-titel">Volgordediagram: Statische dienstbemiddeling: één dienstaanbieder</title>
   <desc id="statisch-uitleg">Stap 1: Bilal Yılmaz naar MOZa-portaal, kiest &quot;Mijn gegevens bij UWV&quot;. Stap 2: MOZa-portaal naar Herkenningsmakelaar, Inlogverzoek namens de dienst van UWV. Stap 3: Herkenningsmakelaar, Controle dienstencatalogus. Stap 4: Herkenningsmakelaar naar Bilal Yılmaz, Verzoek aan Bilal: selecteer je leverancier. Stap 5: Bilal Yılmaz naar Herkenningsmakelaar, Bilal selecteert Z login. Stap 6: Herkenningsmakelaar naar Leverancier Z login, Verzoek: authenticeer en controleer de machtiging. Stap 7: Leverancier Z login naar Bilal Yılmaz, Verzoek aan Bilal: log in. Stap 8: Bilal Yılmaz naar Leverancier Z login, Bilal logt in met zijn account van Z login. Stap 9: Leverancier Z login, Controle niveau. Stap 10: Leverancier Z login naar Bilal Yılmaz, Verzoek aan Bilal: namens welk bedrijf?. Stap 11: Bilal Yılmaz naar Leverancier Z login, Bilal selecteert Koffiezaak Noon. Stap 12: Leverancier Z login, Controle machtiging. Stap 13: Leverancier Z login naar Herkenningsmakelaar, Verklaringen over identiteit en machtiging. Stap 14: Herkenningsmakelaar naar MOZa-portaal, Eén verklaring met ID@UWV en ID@MOZa. Stap 15: MOZa-portaal, Opent alleen ID@MOZa. Stap 16: MOZa-portaal naar UWV, Gegevens opvragen met ID@UWV (server-to-server). Stap 17: UWV, Opent ID@UWV. Stap 18: UWV naar MOZa-portaal, Werkgeversgegevens van Noon. Stap 19: MOZa-portaal naar Bilal Yılmaz, Gegevens van UWV op het MOZa-portaal.</desc>
   <defs>
     <pattern id="statisch-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#eef0f3" stroke-width="1"/></pattern>
@@ -169,7 +200,7 @@
       </div>
     </nldd-simple-section>
 
-    <nldd-simple-section background="base" id="rollen">
+    <nldd-simple-section id="rollen">
       <nldd-title size="2"><h2>Wie is wie</h2><p slot="supporting-text">De rollen in het stelsel en wie ze in dit voorbeeld invult.</p></nldd-title>
       <nldd-spacer size="16"></nldd-spacer>
       <nldd-list appearance="box-tinted" aria-label="Rollen">
@@ -212,7 +243,7 @@
       </nldd-list>
     </nldd-simple-section>
 
-    <nldd-simple-section id="bronnen">
+    <nldd-simple-section background="base" id="bronnen">
       <nldd-title size="3"><h3>Bronnen</h3></nldd-title>
       <nldd-spacer size="8"></nldd-spacer>
       <nldd-rich-text><ul>
@@ -736,21 +767,49 @@
   }
  ],
  "reeks": {
-  "titel": "Dienstbemiddeling in eHerkenning",
-  "sub": "in 2 presentaties",
+  "titel": "eHerkenning en MOZa",
+  "sub": "in 6 presentaties",
   "items": [
    {
+    "href": "eherkenning-aansluiten.html",
+    "soort": "Bestaande flow",
+    "naam": "Dienstverlener sluit een dienst aan op eHerkenning",
+    "uitleg": "Hoe Justis via een herkenningsmakelaar een dienst registreert in de dienstencatalogus.",
+    "stappen": 6
+   },
+   {
+    "href": "eherkenning-machtigen.html",
+    "soort": "Bestaande flow",
+    "naam": "Karin neemt eHerkenning af en machtigt Bilal",
+    "uitleg": "Een account voor Karin en voor Bilal, en een machtiging voor diensten uit de dienstencatalogus.",
+    "stappen": 11
+   },
+   {
+    "href": "eherkenning-dienstencatalogus.html",
+    "soort": "Overzicht",
+    "naam": "Dienstencatalogus eHerkenning",
+    "uitleg": "Dienstaanbieders, diensten, portaaldiensten en dienstbemiddelaars, en hoe deel 4, 5 en 6 daarin passen.",
+    "stappen": 6
+   },
+   {
+    "href": "eherkenning-inloggen.html",
+    "soort": "Bestaande flow",
+    "naam": "Bilal logt in bij een losse dienst",
+    "uitleg": "Inloggen bij het werkgeversportaal van UWV: makelaar, leverancier, machtigingen en de assertion.",
+    "stappen": 13
+   },
+   {
     "href": "dienstbemiddeling-statisch.html",
-    "soort": "Dienstbemiddeling",
-    "naam": "Statische dienstbemiddeling",
-    "uitleg": "MOZa regelt het inloggen voor één dienst van UWV.",
+    "soort": "Bestaande flow",
+    "naam": "Statische dienstbemiddeling: één dienstaanbieder",
+    "uitleg": "De dienstbemiddelaar regelt het inloggen voor één vaste dienst. Voorbeeld: MOZa voor een dienst van UWV.",
     "stappen": 19
    },
    {
     "href": "dienstbemiddeling-dynamisch.html",
-    "soort": "Dienstbemiddeling",
-    "naam": "Dynamische dienstbemiddeling met portaal en SSO",
-    "uitleg": "Eén keer inloggen op het MOZa-portaal, daarna met SSO de gegevens van alle dienstaanbieders waarvoor Bilal gemachtigd is.",
+    "soort": "Bestaande flow",
+    "naam": "Dynamische dienstbemiddeling: meerdere dienstaanbieders",
+    "uitleg": "De dienstbemiddelaar is een portaal voor diensten van meerdere dienstaanbieders, met één keer inloggen (SSO). Voorbeeld: het MOZa-portaal.",
     "stappen": 23
    }
   ]
