@@ -40,7 +40,7 @@
       <nldd-banner variant="warning" icon="exclamation-triangle" text="Eigen interpretatie, nog niet geverifieerd" supporting-text="Deze plaat is een eigen interpretatie van de gebruikte bronnen. Of die interpretatie klopt, moet nog worden geverifieerd. Beschouw de informatie op deze plaat daarom als aannames, niet als definitieve waarheid."></nldd-banner>
       <nldd-spacer size="16"></nldd-spacer>
       <nldd-rich-text><p>Bij dienstbemiddeling regelt een tussenpartij, de dienstbemiddelaar, het inloggen voor een dienst van een andere partij, de dienstaanbieder. Bij <strong>statische</strong> dienstbemiddeling gaat het om één vaste dienst van één dienstaanbieder.</p>
-<p>In dit voorbeeld bekijkt Bilal Yılmaz, werknemer van Koffiezaak Noon, op het MOZa-portaal de gegevens van Noon bij UWV. MOZa is de dienstbemiddelaar, UWV de dienstaanbieder. Voor meerdere dienstaanbieders tegelijk: zie <a href="dienstbemiddeling-dynamisch.html">Dynamische dienstbemiddeling: meerdere dienstaanbieders</a> (deel 6).</p></nldd-rich-text>
+<p>In dit voorbeeld vraagt Bilal Yılmaz, werknemer van Koffiezaak Noon, een VOG (Verklaring Omtrent het Gedrag) aan voor een nieuwe medewerker. Dat doet hij op de website van Loket VOG. Loket VOG is de dienstbemiddelaar en is fictief; Justis is de dienstaanbieder. Voor meerdere dienstaanbieders tegelijk: zie <a href="dienstbemiddeling-dynamisch.html">Dynamische dienstbemiddeling: meerdere dienstaanbieders</a> (deel 6).</p></nldd-rich-text>
       <div id="opm-hint"></div>
     </nldd-simple-section>
 
@@ -48,10 +48,10 @@
       <nldd-title size="2"><h2>In het kort</h2></nldd-title>
       <nldd-spacer size="12"></nldd-spacer>
       <nldd-rich-text><ul>
-<li><strong>Verzoek namens de dienstaanbieder.</strong> MOZa vraagt een inlog aan voor de dienst van UWV, niet voor zichzelf.</li>
-<li><strong>De dienstencatalogus bepaalt wie mag bemiddelen.</strong> De dienst van MOZa verwijst naar de dienst van UWV, UWV staat bemiddeling door MOZa toe, en het OIN van MOZa staat op de lijst met toegestane dienstbemiddelaars.</li>
-<li><strong>Eén verklaring, een ID per partij.</strong> MOZa krijgt een verklaring met ID@UWV en ID@MOZa: de identiteit van Bilal, versleuteld voor UWV en voor MOZa. Elke partij kan alleen zijn eigen ID openen.</li>
-<li><strong>MOZa geeft ID@UWV door.</strong> MOZa vraagt de gegevens server-to-server op bij UWV, met ID@UWV erbij. UWV weet zo wie er namens Noon de gegevens opvraagt.</li>
+<li><strong>Verzoek namens de dienstaanbieder.</strong> Loket VOG vraagt een inlog aan voor de dienst van Justis, niet voor zichzelf.</li>
+<li><strong>De dienstencatalogus bepaalt wie mag bemiddelen.</strong> De dienst van Loket VOG verwijst naar de dienst van Justis, Justis staat bemiddeling door Loket VOG toe, en het OIN van Loket VOG staat op de lijst met toegestane dienstbemiddelaars.</li>
+<li><strong>Eén verklaring, een ID per partij.</strong> Loket VOG krijgt een verklaring met ID@Justis en ID@LoketVOG: de identiteit van Bilal, versleuteld voor Justis en voor Loket VOG. Elke partij kan alleen zijn eigen ID openen.</li>
+<li><strong>Loket VOG geeft ID@Justis door.</strong> Loket VOG stuurt de aanvraag server-to-server naar Justis, met ID@Justis erbij. Justis weet zo wie er namens Noon de VOG aanvraagt.</li>
 <li><strong>Nu alleen bij eIDAS.</strong> In de praktijk gebruikt nu alleen de eIDAS BerichtenService (EB) van RVO dienstbemiddeling, voor de BRP-Attributendienst van RvIG.</li>
 </ul></nldd-rich-text>
     </nldd-simple-section>
@@ -75,16 +75,16 @@
   <rect x="262" y="46" width="108" height="38" rx="8" fill="#fff" stroke="#666"/><text x="316" y="70" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Justis</text>
   <rect x="270" y="172" width="92" height="34" rx="17" fill="#fff" stroke="#666"/><text x="316" y="194" font-size="13" font-weight="400" fill="#333" text-anchor="middle">dienst</text>
   <g opacity="0.22"><path d="M72 84V168" stroke="#444" stroke-width="2.4" fill="none" marker-end="url(#mini5-4)"/><path d="M194 84V168" stroke="#444" stroke-width="2.4" fill="none" marker-end="url(#mini5-4)"/><path d="M316 84V168" stroke="#444" stroke-width="2.4" fill="none" marker-end="url(#mini5-4)"/></g>
-  <g><rect x="402" y="46" width="106" height="38" rx="8" fill="#fff" stroke="#0e7c86" stroke-width="2"/><text x="455" y="62" font-size="12" font-weight="700" fill="#333" text-anchor="middle">Loket</text><text x="455" y="77" font-size="12" font-weight="400" fill="#333" text-anchor="middle">Zorgtoeslag</text><path d="M455 84V116H256V189H244" stroke="#0e7c86" stroke-width="2.4" fill="none" marker-end="url(#mini5-5)"/></g>
+  <g><rect x="402" y="46" width="106" height="38" rx="8" fill="#fff" stroke="#0e7c86" stroke-width="2"/><text x="455" y="62" font-size="12" font-weight="700" fill="#333" text-anchor="middle">Loket</text><text x="455" y="77" font-size="12" font-weight="400" fill="#333" text-anchor="middle">VOG</text><path d="M455 84V116H384V189H366" stroke="#0e7c86" stroke-width="2.4" fill="none" marker-end="url(#mini5-5)"/></g>
   <g opacity="0.22"><rect x="518" y="46" width="104" height="38" rx="8" fill="#fff" stroke="#b46504" stroke-width="2"/><text x="570" y="70" font-size="13" font-weight="700" fill="#333" text-anchor="middle">MOZa</text><path d="M620 84V270H494" stroke="#b46504" stroke-width="2.4" fill="none" marker-end="url(#mini5-6)"/><rect x="20" y="248" width="472" height="44" rx="22" fill="#fff" stroke="#b46504" stroke-width="2"/><text x="256" y="275" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Portaaldienst &quot;MOZa-portaal&quot;</text><path d="M72 248V210" stroke="#b46504" stroke-width="2.4" fill="none" marker-end="url(#mini5-6)"/><path d="M194 248V210" stroke="#b46504" stroke-width="2.4" fill="none" marker-end="url(#mini5-6)"/><path d="M316 248V210" stroke="#b46504" stroke-width="2.4" fill="none" marker-end="url(#mini5-6)"/></g>
 </svg>
       </div>
       <nldd-spacer size="12"></nldd-spacer>
-      <nldd-rich-text><p>Deel 5 is de route met een dienstbemiddelaar voor <strong>één vaste dienst van één dienstaanbieder</strong>. In deel 1 is "Loket Zorgtoeslag" daarvan het voorbeeld, voor de Belastingdienst. Op deze pagina is MOZa de dienstbemiddelaar en UWV de dienstaanbieder; het werkt hetzelfde. Het hele schema staat in <a href="eherkenning-dienstencatalogus.html">deel 1, de dienstencatalogus</a>.</p><p>De andere routes: <a href="eherkenning-inloggen.html">Bilal logt in bij een losse dienst</a> (deel 4) en <a href="dienstbemiddeling-dynamisch.html">Dynamische dienstbemiddeling: meerdere dienstaanbieders</a> (deel 6).</p></nldd-rich-text>
+      <nldd-rich-text><p>Deel 5 is de route met een dienstbemiddelaar voor <strong>één vaste dienst van één dienstaanbieder</strong>. Het voorbeeld is hetzelfde als in deel 1: "Loket VOG" bemiddelt voor de dienst "VOG aanvragen voor nieuwe medewerker" van Justis. Het hele schema staat in <a href="eherkenning-dienstencatalogus.html">deel 1, de dienstencatalogus</a>.</p><p>De andere routes: <a href="eherkenning-inloggen.html">Bilal logt in bij een losse dienst</a> (deel 4) en <a href="dienstbemiddeling-dynamisch.html">Dynamische dienstbemiddeling: meerdere dienstaanbieders</a> (deel 6).</p></nldd-rich-text>
     </nldd-simple-section>
 
     <nldd-simple-section background="base" id="stappen">
-      <nldd-title size="2"><h2>Van klik tot gegevens van UWV</h2><p slot="supporting-text">Klik op een stap of presenteer de stappen, voor de uitleg en de open vragen. Groen gestippeld is wat een persoon doet, grijs een vraag aan de gebruiker, oranje een verzoek, blauw een (versleutelde) verklaring, paars een eigen controle of bevraging en turquoise het resultaat.</p></nldd-title>
+      <nldd-title size="2"><h2>Van klik tot aanvraag bij Justis</h2><p slot="supporting-text">Klik op een stap of presenteer de stappen, voor de uitleg en de open vragen. Groen gestippeld is wat een persoon doet, grijs een vraag aan de gebruiker, oranje een verzoek, blauw een (versleutelde) verklaring, paars een eigen controle of bevraging en turquoise het resultaat.</p></nldd-title>
       <nldd-spacer size="16"></nldd-spacer>
       <nldd-button id="presenteer-stappen" appearance="neutral-tinted" size="sm" start-icon="desk-with-screen" text="Presenteer de stappen (Shift+P)"
         accessible-label="Presenteer de stappen uit het schema hieronder (Shift+P)"></nldd-button>
@@ -92,7 +92,7 @@
       <div class="canvas" id="statisch-schema" role="img" aria-labelledby="statisch-titel statisch-uitleg">
 <svg viewBox="0 0 1280 1300" xmlns="http://www.w3.org/2000/svg">
   <title id="statisch-titel">Volgordediagram: Statische dienstbemiddeling: één dienstaanbieder</title>
-  <desc id="statisch-uitleg">Stap 1: Bilal Yılmaz naar MOZa-portaal, kiest &quot;Mijn gegevens bij UWV&quot;. Stap 2: MOZa-portaal naar Herkenningsmakelaar, Inlogverzoek namens de dienst van UWV. Stap 3: Herkenningsmakelaar, Controle dienstencatalogus. Stap 4: Herkenningsmakelaar naar Bilal Yılmaz, Verzoek aan Bilal: selecteer je leverancier. Stap 5: Bilal Yılmaz naar Herkenningsmakelaar, Bilal selecteert Z login. Stap 6: Herkenningsmakelaar naar Leverancier Z login, Verzoek: authenticeer en controleer de machtiging. Stap 7: Leverancier Z login naar Bilal Yılmaz, Verzoek aan Bilal: log in. Stap 8: Bilal Yılmaz naar Leverancier Z login, Bilal logt in met zijn account van Z login. Stap 9: Leverancier Z login, Controle niveau. Stap 10: Leverancier Z login naar Bilal Yılmaz, Verzoek aan Bilal: namens welk bedrijf?. Stap 11: Bilal Yılmaz naar Leverancier Z login, Bilal selecteert Koffiezaak Noon. Stap 12: Leverancier Z login, Controle machtiging. Stap 13: Leverancier Z login naar Herkenningsmakelaar, Verklaringen over identiteit en machtiging. Stap 14: Herkenningsmakelaar naar MOZa-portaal, Eén verklaring met ID@UWV en ID@MOZa. Stap 15: MOZa-portaal, Opent alleen ID@MOZa. Stap 16: MOZa-portaal naar UWV, Gegevens opvragen met ID@UWV (server-to-server). Stap 17: UWV, Opent ID@UWV. Stap 18: UWV naar MOZa-portaal, Werkgeversgegevens van Noon. Stap 19: MOZa-portaal naar Bilal Yılmaz, Gegevens van UWV op het MOZa-portaal.</desc>
+  <desc id="statisch-uitleg">Stap 1: Bilal Yılmaz naar Loket VOG, kiest &quot;VOG aanvragen&quot;. Stap 2: Loket VOG naar Herkenningsmakelaar, Inlogverzoek namens de dienst van Justis. Stap 3: Herkenningsmakelaar, Controle dienstencatalogus. Stap 4: Herkenningsmakelaar naar Bilal Yılmaz, Verzoek aan Bilal: selecteer je leverancier. Stap 5: Bilal Yılmaz naar Herkenningsmakelaar, Bilal selecteert Z login. Stap 6: Herkenningsmakelaar naar Leverancier Z login, Verzoek: authenticeer en controleer de machtiging. Stap 7: Leverancier Z login naar Bilal Yılmaz, Verzoek aan Bilal: log in. Stap 8: Bilal Yılmaz naar Leverancier Z login, Bilal logt in met zijn account van Z login. Stap 9: Leverancier Z login, Controle niveau. Stap 10: Leverancier Z login naar Bilal Yılmaz, Verzoek aan Bilal: namens welk bedrijf?. Stap 11: Bilal Yılmaz naar Leverancier Z login, Bilal selecteert Koffiezaak Noon. Stap 12: Leverancier Z login, Controle machtiging. Stap 13: Leverancier Z login naar Herkenningsmakelaar, Verklaringen over identiteit en machtiging. Stap 14: Herkenningsmakelaar naar Loket VOG, Verklaring met ID@Justis en ID@LoketVOG. Stap 15: Loket VOG, Opent alleen ID@LoketVOG. Stap 16: Loket VOG naar Justis, Aanvraag doorsturen met ID@Justis (server-to-server). Stap 17: Justis, Opent ID@Justis. Stap 18: Justis naar Loket VOG, Bevestiging: aanvraag ontvangen. Stap 19: Loket VOG naar Bilal Yılmaz, Bevestiging op de website van Loket VOG.</desc>
   <defs>
     <pattern id="statisch-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#eef0f3" stroke-width="1"/></pattern>
     <marker id="statisch-0e7c86" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0e7c86"/></marker>
@@ -112,28 +112,28 @@
   <text x="174" y="63" font-size="11.5" fill="#555" text-anchor="middle">werknemer van Koffiezaak Noon</text>
   <path d="M398 78V1288" stroke="#bbb" stroke-dasharray="4 4"/>
   <rect x="292" y="18" width="212" height="60" rx="10" fill="#e1d5e7" stroke="#9673a6"/>
-  <text x="398" y="45" font-size="13" font-weight="700" fill="#333" text-anchor="middle">MOZa-portaal</text>
+  <text x="398" y="45" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Loket VOG</text>
   <text x="398" y="63" font-size="11.5" fill="#555" text-anchor="middle">dienstbemiddelaar</text>
   <path d="M640 78V1288" stroke="#bbb" stroke-dasharray="4 4"/>
   <rect x="534" y="18" width="212" height="60" rx="10" fill="#ffe6cc" stroke="#d79b00"/>
   <text x="640" y="45" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Herkenningsmakelaar</text>
-  <text x="640" y="63" font-size="11.5" fill="#555" text-anchor="middle">gekozen door MOZa</text>
+  <text x="640" y="63" font-size="11.5" fill="#555" text-anchor="middle">gekozen door Loket VOG</text>
   <path d="M882 78V1288" stroke="#bbb" stroke-dasharray="4 4"/>
   <rect x="776" y="18" width="212" height="60" rx="10" fill="#fff2cc" stroke="#d6b656"/>
   <text x="882" y="45" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Leverancier Z login</text>
   <text x="882" y="63" font-size="11.5" fill="#555" text-anchor="middle">authenticatiedienst en machtigingen</text>
   <path d="M1124 78V1288" stroke="#bbb" stroke-dasharray="4 4"/>
   <rect x="1018" y="18" width="212" height="60" rx="10" fill="#dae8fc" stroke="#6c8ebf"/>
-  <text x="1124" y="45" font-size="13" font-weight="700" fill="#333" text-anchor="middle">UWV</text>
+  <text x="1124" y="45" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Justis</text>
   <text x="1124" y="63" font-size="11.5" fill="#555" text-anchor="middle">dienstaanbieder</text>
   <rect data-stap="1" x="142" y="94" width="270" height="38" fill="transparent"/>
   <path data-stap="1" d="M174 118H394" stroke="#2d7a46" stroke-width="1.8" fill="none" stroke-dasharray="6 4" marker-end="url(#statisch-2d7a46)"/>
   <circle data-stap="1" cx="156" cy="118" r="12" fill="#2d7a46"/><text data-stap="1" x="156" y="122" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">1</text>
-  <text data-stap="1" x="277" y="110" font-size="11.5" fill="#2d7a46" text-anchor="middle">kiest &quot;Mijn gegevens bij UWV&quot;</text>
+  <text data-stap="1" x="277" y="110" font-size="11.5" fill="#2d7a46" text-anchor="middle">kiest &quot;VOG aanvragen&quot;</text>
   <rect data-stap="2" x="384" y="154" width="270" height="38" fill="transparent"/>
   <path data-stap="2" d="M416 178H636" stroke="#b46504" stroke-width="1.8" fill="none" marker-end="url(#statisch-b46504)"/>
   <circle data-stap="2" cx="398" cy="178" r="12" fill="#b46504"/><text data-stap="2" x="398" y="182" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">2</text>
-  <text data-stap="2" x="519" y="170" font-size="11.5" fill="#b46504" text-anchor="middle">Inlogverzoek namens de dienst van UWV</text>
+  <text data-stap="2" x="519" y="170" font-size="11.5" fill="#b46504" text-anchor="middle">Inlogverzoek namens de dienst van Justis</text>
   <rect data-stap="3" x="510" y="224" width="260" height="32" rx="8" fill="#f3eef6" stroke="#7a4f8c"/>
   <circle data-stap="3" cx="510" cy="240" r="12" fill="#7a4f8c"/><text data-stap="3" x="510" y="244" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">3</text>
   <text data-stap="3" x="646" y="244" font-size="11.5" fill="#7a4f8c" text-anchor="middle">Controle dienstencatalogus</text>
@@ -179,25 +179,25 @@
   <rect data-stap="14" x="384" y="912" width="270" height="38" fill="transparent"/>
   <path data-stap="14" d="M622 936H402" stroke="#1f5fa8" stroke-width="1.8" fill="none" marker-end="url(#statisch-1f5fa8)"/>
   <circle data-stap="14" cx="640" cy="936" r="12" fill="#1f5fa8"/><text data-stap="14" x="640" y="940" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">14</text>
-  <text data-stap="14" x="519" y="928" font-size="11.5" fill="#1f5fa8" text-anchor="middle">Eén verklaring met ID@UWV en ID@MOZa</text>
+  <text data-stap="14" x="519" y="928" font-size="11.5" fill="#1f5fa8" text-anchor="middle">Verklaring met ID@Justis en ID@LoketVOG</text>
   <rect data-stap="15" x="268" y="982" width="260" height="32" rx="8" fill="#f3eef6" stroke="#7a4f8c"/>
   <circle data-stap="15" cx="268" cy="998" r="12" fill="#7a4f8c"/><text data-stap="15" x="268" y="1002" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">15</text>
-  <text data-stap="15" x="404" y="1002" font-size="11.5" fill="#7a4f8c" text-anchor="middle">Opent alleen ID@MOZa</text>
+  <text data-stap="15" x="404" y="1002" font-size="11.5" fill="#7a4f8c" text-anchor="middle">Opent alleen ID@LoketVOG</text>
   <rect data-stap="16" x="384" y="1040" width="754" height="38" fill="transparent"/>
-  <path data-stap="16" d="M416 1064H1120" stroke="#7a4f8c" stroke-width="1.8" fill="none" marker-end="url(#statisch-7a4f8c)"/>
-  <circle data-stap="16" cx="398" cy="1064" r="12" fill="#7a4f8c"/><text data-stap="16" x="398" y="1068" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">16</text>
-  <text data-stap="16" x="761" y="1056" font-size="11.5" fill="#7a4f8c" text-anchor="middle">Gegevens opvragen met ID@UWV (server-to-server)</text>
+  <path data-stap="16" d="M416 1064H1120" stroke="#b46504" stroke-width="1.8" fill="none" marker-end="url(#statisch-b46504)"/>
+  <circle data-stap="16" cx="398" cy="1064" r="12" fill="#b46504"/><text data-stap="16" x="398" y="1068" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">16</text>
+  <text data-stap="16" x="761" y="1056" font-size="11.5" fill="#b46504" text-anchor="middle">Aanvraag doorsturen met ID@Justis (server-to-server)</text>
   <rect data-stap="17" x="994" y="1110" width="260" height="32" rx="8" fill="#f3eef6" stroke="#7a4f8c"/>
   <circle data-stap="17" cx="994" cy="1126" r="12" fill="#7a4f8c"/><text data-stap="17" x="994" y="1130" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">17</text>
-  <text data-stap="17" x="1130" y="1130" font-size="11.5" fill="#7a4f8c" text-anchor="middle">Opent ID@UWV</text>
+  <text data-stap="17" x="1130" y="1130" font-size="11.5" fill="#7a4f8c" text-anchor="middle">Opent ID@Justis</text>
   <rect data-stap="18" x="384" y="1168" width="754" height="38" fill="transparent"/>
   <path data-stap="18" d="M1106 1192H402" stroke="#0e7c86" stroke-width="1.8" fill="none" marker-end="url(#statisch-0e7c86)"/>
   <circle data-stap="18" cx="1124" cy="1192" r="12" fill="#0e7c86"/><text data-stap="18" x="1124" y="1196" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">18</text>
-  <text data-stap="18" x="761" y="1184" font-size="11.5" fill="#0e7c86" text-anchor="middle">Werkgeversgegevens van Noon</text>
+  <text data-stap="18" x="761" y="1184" font-size="11.5" fill="#0e7c86" text-anchor="middle">Bevestiging: aanvraag ontvangen</text>
   <rect data-stap="19" x="142" y="1228" width="270" height="38" fill="transparent"/>
   <path data-stap="19" d="M380 1252H160" stroke="#0e7c86" stroke-width="1.8" fill="none" marker-end="url(#statisch-0e7c86)"/>
   <circle data-stap="19" cx="398" cy="1252" r="12" fill="#0e7c86"/><text data-stap="19" x="398" y="1256" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">19</text>
-  <text data-stap="19" x="277" y="1244" font-size="11.5" fill="#0e7c86" text-anchor="middle">Gegevens van UWV op het MOZa-portaal</text>
+  <text data-stap="19" x="277" y="1244" font-size="11.5" fill="#0e7c86" text-anchor="middle">Bevestiging op de website van Loket VOG</text>
 </svg>
       </div>
     </nldd-simple-section>
@@ -210,19 +210,19 @@
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-text-cell vertical-alignment="top" width="240px" text="**Dienstbemiddelaar (DB)**"></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell text="**MOZa-portaal**" supporting-text="Regelt het inloggen namens de dienstaanbieder en biedt de dienst aan op het eigen portaal."></nldd-text-cell>
+          <nldd-text-cell text="**Loket VOG**" supporting-text="Regelt het inloggen namens de dienstaanbieder en biedt de dienst aan op de eigen website. Fictief voorbeeld."></nldd-text-cell>
         </nldd-list-item>
         <nldd-list-item>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-text-cell vertical-alignment="top" width="240px" text="**Dienstaanbieder (DA)**"></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell text="**UWV**" supporting-text="Eigenaar van de dienst &quot;Werkgeversgegevens&quot;. Bepaalt zelf of de dienst bemiddeld mag worden."></nldd-text-cell>
+          <nldd-text-cell text="**Justis**" supporting-text="Eigenaar van de dienst &quot;VOG aanvragen voor nieuwe medewerker&quot;. Bepaalt zelf of de dienst bemiddeld mag worden."></nldd-text-cell>
         </nldd-list-item>
         <nldd-list-item>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-text-cell vertical-alignment="top" width="240px" text="**Herkenningsmakelaar (HM)**"></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell text="**Herkenningsmakelaar van MOZa**" supporting-text="Ontvangt het inlogverzoek, controleert de dienstencatalogus en stuurt het verzoek naar de leverancier van Bilal."></nldd-text-cell>
+          <nldd-text-cell text="**Herkenningsmakelaar van Loket VOG**" supporting-text="Ontvangt het inlogverzoek, controleert de dienstencatalogus en stuurt het verzoek naar de leverancier van Bilal."></nldd-text-cell>
         </nldd-list-item>
         <nldd-list-item>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
@@ -238,9 +238,9 @@
         </nldd-list-item>
         <nldd-list-item>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell vertical-alignment="top" width="240px" text="**ID@UWV en ID@MOZa**"></nldd-text-cell>
+          <nldd-text-cell vertical-alignment="top" width="240px" text="**ID@Justis en ID@LoketVOG**"></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell text="**Identiteit van Bilal per partij**" supporting-text="Pseudoniem van Bilal met het KVK-nummer van Noon, versleuteld zodat alleen UWV of alleen MOZa het kan openen."></nldd-text-cell>
+          <nldd-text-cell text="**Identiteit van Bilal per partij**" supporting-text="Pseudoniem van Bilal met het KVK-nummer van Noon, versleuteld zodat alleen Justis of alleen Loket VOG het kan openen."></nldd-text-cell>
         </nldd-list-item>
       </nldd-list>
     </nldd-simple-section>
@@ -253,13 +253,13 @@
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-text-cell vertical-alignment="top" width="120px" text="**Open vraag 3**"></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell text="**Wat is er nodig om MOZa op de lijst met toegestane dienstbemiddelaars te krijgen, en welke voorwaarden gelden daarvoor?**" supporting-text="Stap 3: Mag MOZa bemiddelen?"></nldd-text-cell>
+          <nldd-text-cell text="**Wat is er nodig om MOZa op de lijst met toegestane dienstbemiddelaars te krijgen, en welke voorwaarden gelden daarvoor?**" supporting-text="Stap 3: Mag Loket VOG bemiddelen? Loket VOG is hier het voorbeeld; voor MOZa geldt dezelfde lijst."></nldd-text-cell>
         </nldd-list-item>
         <nldd-list-item>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-text-cell vertical-alignment="top" width="120px" text="**Open vraag 4**"></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell text="**Welk koppelvlak gebruiken MOZa en UWV om de gegevens op te vragen, en staat dat in het afsprakenstelsel of spreken ze dat per dienst af?**" supporting-text="Stap 16: Gegevens opvragen bij UWV"></nldd-text-cell>
+          <nldd-text-cell text="**Welk koppelvlak gebruiken de dienstbemiddelaar en de dienstaanbieder om gegevens uit te wisselen, en staat dat in het afsprakenstelsel of spreken ze dat per dienst af?**" supporting-text="Stap 16: Aanvraag doorsturen naar Justis"></nldd-text-cell>
         </nldd-list-item>
       </nldd-list>
     </nldd-simple-section>
@@ -301,14 +301,15 @@
    ],
    "soort": [
     "Handeling",
-    "van Bilal Yılmaz naar MOZa-portaal",
+    "van Bilal Yılmaz naar Loket VOG",
     "#2d7a46"
    ],
-   "lead": "Bilal is op het MOZa-portaal en wil de gegevens van Koffiezaak Noon bij UWV bekijken.",
+   "lead": "Bilal is op de website van Loket VOG en wil namens Koffiezaak Noon een VOG aanvragen voor een nieuwe medewerker.",
    "punten": [
-    "De dienst \"Werkgeversgegevens\" is van UWV. UWV is de dienstaanbieder: de dienst staat op naam van UWV in de dienstencatalogus.",
-    "MOZa biedt de dienst aan op het eigen portaal, als dienstbemiddelaar. Bilal hoeft daarvoor niet naar de website van UWV.",
-    "Dit heet **statische** dienstbemiddeling: MOZa bemiddelt voor één vaste dienst van één dienstaanbieder."
+    "De dienst \"VOG aanvragen voor nieuwe medewerker\" is van Justis. Justis is de dienstaanbieder: de dienst staat op naam van Justis in de dienstencatalogus.",
+    "Loket VOG biedt de dienst aan op de eigen website, als dienstbemiddelaar. Bilal hoeft daarvoor niet naar de website van Justis.",
+    "Dit heet **statische** dienstbemiddeling: Loket VOG bemiddelt voor één vaste dienst van één dienstaanbieder.",
+    "Loket VOG is een fictief voorbeeld."
    ],
    "aannames": [],
    "vragen": [],
@@ -317,20 +318,20 @@
   },
   {
    "n": "2",
-   "kop": "Inlogverzoek namens UWV",
+   "kop": "Inlogverzoek namens Justis",
    "kenmerken": [
     "Dienstbemiddeling"
    ],
    "soort": [
     "Verzoek",
-    "van MOZa-portaal naar Herkenningsmakelaar",
+    "van Loket VOG naar Herkenningsmakelaar",
     "#b46504"
    ],
-   "lead": "MOZa stuurt een inlogverzoek naar zijn herkenningsmakelaar. Het verzoek is voor de dienst van UWV, niet voor MOZa zelf.",
+   "lead": "Loket VOG stuurt een inlogverzoek naar zijn herkenningsmakelaar. Het verzoek is voor de dienst van Justis, niet voor Loket VOG zelf.",
    "punten": [
     "Het verzoek gaat via de browser van Bilal.",
-    "MOZa ondertekent het verzoek. De makelaar herkent MOZa aan zijn OIN, het organisatie-identificatienummer in het certificaat van MOZa.",
-    "In het verzoek staat welke dienst van welke dienstaanbieder het betreft, en dat MOZa bemiddelt."
+    "Loket VOG ondertekent het verzoek. De makelaar herkent Loket VOG aan zijn OIN, het organisatie-identificatienummer in het certificaat van Loket VOG.",
+    "In het verzoek staat welke dienst van welke dienstaanbieder het betreft, en dat Loket VOG bemiddelt."
    ],
    "aannames": [],
    "vragen": [],
@@ -339,22 +340,22 @@
      "soort": "verzoek",
      "kleur": "#b46504",
      "label": "Gegevens van het verzoek",
-     "titel": "Inlogverzoek namens UWV",
-     "bij": "Van MOZa-portaal · aan Herkenningsmakelaar",
+     "titel": "Inlogverzoek namens Justis",
+     "bij": "Van Loket VOG · aan Herkenningsmakelaar",
      "rijen": [
       [
        "Bemiddelaar",
-       "MOZa (OIN 00000001234567890000)",
+       "Loket VOG (OIN 00000001234567890000)",
        "Afzender, herkend aan het OIN"
       ],
       [
        "ServiceProvider",
-       "UWV",
+       "Justis",
        "Dienstaanbieder"
       ],
       [
        "ServiceName",
-       "Werkgeversgegevens",
+       "VOG aanvragen voor nieuwe medewerker",
        "Dienst"
       ],
       [
@@ -369,7 +370,7 @@
   },
   {
    "n": "3",
-   "kop": "Mag MOZa bemiddelen?",
+   "kop": "Mag Loket VOG bemiddelen?",
    "kenmerken": [
     "Dienstbemiddeling"
    ],
@@ -378,14 +379,14 @@
     "van Herkenningsmakelaar",
     "#7a4f8c"
    ],
-   "lead": "De makelaar controleert in de dienstencatalogus of MOZa voor deze dienst van UWV mag bemiddelen.",
+   "lead": "De makelaar controleert in de dienstencatalogus of Loket VOG voor deze dienst van Justis mag bemiddelen.",
    "punten": [
-    "**Bij de dienst van MOZa**",
-    "De dienst van MOZa verwijst naar de dienst van UWV (IntermediatedService). Kort gezegd: Dienst@MOZa bemiddelt Dienst@UWV.",
-    "**Bij de dienst van UWV**",
-    "UWV bepaalt zelf wie zijn dienst mag bemiddelen (intermediationAllowed). Bij \"requiresApproval\" mogen alleen bemiddelaars waarvan het OIN in de lijst ServiceIntermediationAllowed staat.",
+    "**Bij de dienst van Loket VOG**",
+    "De dienst van Loket VOG verwijst naar de dienst van Justis (IntermediatedService). Kort gezegd: Dienst@Loket VOG bemiddelt Dienst@Justis.",
+    "**Bij de dienst van Justis**",
+    "Justis bepaalt zelf wie zijn dienst mag bemiddelen (intermediationAllowed). Bij \"requiresApproval\" mogen alleen bemiddelaars waarvan het OIN in de lijst ServiceIntermediationAllowed staat.",
     "**In het hele stelsel**",
-    "Logius publiceert een lijst met toegestane dienstbemiddelaars (Allowed4ServiceIntermediation). Het OIN van MOZa moet daarop staan.",
+    "Logius publiceert een lijst met toegestane dienstbemiddelaars (Allowed4ServiceIntermediation). Het OIN van Loket VOG moet daarop staan.",
     "Nu staat daar alleen de eIDAS BerichtenService (EB) van RVO op. Die bemiddelt voor de BRP-Attributendienst van RvIG, zodat Nederlanders bij buitenlandse diensten kunnen inloggen."
    ],
    "aannames": [],
@@ -393,33 +394,33 @@
     [
      "3",
      "Wat is er nodig om MOZa op de lijst met toegestane dienstbemiddelaars te krijgen, en welke voorwaarden gelden daarvoor?",
-     "Een wijziging van die lijst krijgt een implementatietermijn via het Leveranciersoverleg."
+     "Een wijziging van die lijst krijgt een implementatietermijn via het Leveranciersoverleg. Loket VOG is hier het voorbeeld; voor MOZa geldt dezelfde lijst."
     ]
    ],
    "kaarten": [
     {
      "label": "Dienstencatalogus",
      "titel": "Instellingen voor dienstbemiddeling",
-     "bij": "Dienst van MOZa en dienst van UWV",
+     "bij": "Dienst van Loket VOG en dienst van Justis",
      "rijen": [
       [
        "IntermediatedService",
-       "Service_123 (UWV)",
-       "Bij de dienst van MOZa: welke dienst MOZa bemiddelt"
+       "Service_123 (Justis)",
+       "Bij de dienst van Loket VOG: welke dienst Loket VOG bemiddelt"
       ],
       [
        "intermediationAllowed",
        "requiresApproval",
-       "Bij de dienst van UWV: alleen goedgekeurde bemiddelaars"
+       "Bij de dienst van Justis: alleen goedgekeurde bemiddelaars"
       ],
       [
        "ServiceIntermediationAllowed",
-       "OIN van MOZa",
-       "Bij de dienst van UWV: de goedgekeurde bemiddelaars"
+       "OIN van Loket VOG",
+       "Bij de dienst van Justis: de goedgekeurde bemiddelaars"
       ],
       [
        "Allowed4ServiceIntermediation",
-       "OIN van MOZa",
+       "OIN van Loket VOG",
        "Lijst van Logius, voor het hele stelsel"
       ]
      ]
@@ -474,10 +475,10 @@
     "van Herkenningsmakelaar naar Leverancier Z login",
     "#b46504"
    ],
-   "lead": "De makelaar vraagt Z login om Bilal te authenticeren en te controleren of hij gemachtigd is voor de dienst van UWV.",
+   "lead": "De makelaar vraagt Z login om Bilal te authenticeren en te controleren of hij gemachtigd is voor de dienst van Justis.",
    "punten": [
     "Z login is de authenticatiedienst (wie is Bilal?) en het machtigingenregister (mag hij dit namens Noon?).",
-    "Het verzoek is anoniem: Z login weet nog niet wie er inlogt. Wel staat erin dat MOZa bemiddelt, zodat Z login straks ook een ID voor MOZa maakt."
+    "Het verzoek is anoniem: Z login weet nog niet wie er inlogt. Wel staat erin dat Loket VOG bemiddelt, zodat Z login straks ook een ID voor Loket VOG maakt."
    ],
    "aannames": [],
    "vragen": [],
@@ -492,17 +493,17 @@
       [
        "ServiceID",
        "Service_123",
-       "Werkgeversgegevens van UWV"
+       "VOG aanvragen voor nieuwe medewerker van Justis"
       ],
       [
        "Bemiddelaar",
-       "MOZa",
+       "Loket VOG",
        ""
       ],
       [
        "Vereist niveau",
        "EH3",
-       "Uit de dienstencatalogus, bij de dienst van UWV"
+       "Uit de dienstencatalogus, bij de dienst van Justis"
       ]
      ]
     }
@@ -556,7 +557,7 @@
     "van Leverancier Z login",
     "#7a4f8c"
    ],
-   "lead": "Z login controleert of het account van Bilal minstens het niveau heeft dat de dienst van UWV vereist (EH3).",
+   "lead": "Z login controleert of het account van Bilal minstens het niveau heeft dat de dienst van Justis vereist (EH3).",
    "punten": [],
    "aannames": [],
    "vragen": [],
@@ -610,10 +611,10 @@
     "van Leverancier Z login",
     "#7a4f8c"
    ],
-   "lead": "Z login controleert of Bilal namens Noon gemachtigd is voor de dienst van UWV.",
+   "lead": "Z login controleert of Bilal namens Noon gemachtigd is voor de dienst van Justis.",
    "punten": [
-    "Karin Jansen, eigenaar van Noon, heeft Bilal gemachtigd voor de dienst \"Werkgeversgegevens\" van UWV.",
-    "Het gaat om de machtiging voor de dienst van UWV. Dat MOZa bemiddelt, verandert daar niets aan."
+    "Karin Jansen, eigenaar van Noon, heeft Bilal gemachtigd voor de dienst \"VOG aanvragen voor nieuwe medewerker\" van Justis.",
+    "Het gaat om de machtiging voor de dienst van Justis. Dat Loket VOG bemiddelt, verandert daar niets aan."
    ],
    "aannames": [],
    "vragen": [],
@@ -631,11 +632,11 @@
     "van Leverancier Z login naar Herkenningsmakelaar",
     "#1f5fa8"
    ],
-   "lead": "Z login stuurt de makelaar ondertekende verklaringen: Bilal is ingelogd op niveau EH3 en is namens Noon gemachtigd voor de dienst van UWV.",
+   "lead": "Z login stuurt de makelaar ondertekende verklaringen: Bilal is ingelogd op niveau EH3 en is namens Noon gemachtigd voor de dienst van Justis.",
    "punten": [
     "De identiteit van Bilal zit er twee keer in, elk versleuteld voor één partij:",
-    "**ID@UWV**: het pseudoniem van Bilal voor UWV, met het KVK-nummer van Noon. Alleen UWV kan dit openen.",
-    "**ID@MOZa**: een eigen pseudoniem van Bilal voor MOZa, met het KVK-nummer van Noon. Alleen MOZa kan dit openen.",
+    "**ID@Justis**: het pseudoniem van Bilal voor Justis, met het KVK-nummer van Noon. Alleen Justis kan dit openen.",
+    "**ID@LoketVOG**: een eigen pseudoniem van Bilal voor Loket VOG, met het KVK-nummer van Noon. Alleen Loket VOG kan dit openen.",
     "De makelaar kan geen van beide openen."
    ],
    "aannames": [],
@@ -645,19 +646,19 @@
   },
   {
    "n": "14",
-   "kop": "Verklaring voor MOZa",
+   "kop": "Verklaring voor Loket VOG",
    "kenmerken": [
     "Dienstbemiddeling"
    ],
    "soort": [
     "Verklaring",
-    "van Herkenningsmakelaar naar MOZa-portaal",
+    "van Herkenningsmakelaar naar Loket VOG",
     "#1f5fa8"
    ],
-   "lead": "De makelaar maakt van de verklaringen één antwoord en stuurt dat naar MOZa.",
+   "lead": "De makelaar maakt van de verklaringen één antwoord en stuurt dat naar Loket VOG.",
    "punten": [
     "Het betrouwbaarheidsniveau in het antwoord is het laagste niveau uit de verklaringen van Z login, hier EH3.",
-    "ID@UWV en ID@MOZa gaan ongeopend mee."
+    "ID@Justis en ID@LoketVOG gaan ongeopend mee."
    ],
    "aannames": [],
    "vragen": [],
@@ -666,23 +667,23 @@
      "soort": "verklaring",
      "kleur": "#1f5fa8",
      "label": "Versleutelde verklaring (assertion)",
-     "titel": "Verklaring voor MOZa",
-     "bij": "Van Herkenningsmakelaar · aan MOZa-portaal",
+     "titel": "Verklaring voor Loket VOG",
+     "bij": "Van Herkenningsmakelaar · aan Loket VOG",
      "rijen": [
       [
-       "ID@UWV",
+       "ID@Justis",
        "PseudoID1234 · KVK-nummer1234",
-       "Versleuteld voor UWV"
+       "Versleuteld voor Justis"
       ],
       [
-       "ID@MOZa",
+       "ID@LoketVOG",
        "PseudoID7777 · KVK-nummer1234",
-       "Versleuteld voor MOZa"
+       "Versleuteld voor Loket VOG"
       ],
       [
        "Dienst",
        "Service_123",
-       "Werkgeversgegevens van UWV"
+       "VOG aanvragen voor nieuwe medewerker van Justis"
       ],
       [
        "Niveau",
@@ -696,19 +697,19 @@
   },
   {
    "n": "15",
-   "kop": "MOZa opent ID@MOZa",
+   "kop": "Loket VOG opent ID@LoketVOG",
    "kenmerken": [
     "Dienstbemiddeling"
    ],
    "soort": [
     "Eigen controle",
-    "van MOZa-portaal",
+    "van Loket VOG",
     "#7a4f8c"
    ],
-   "lead": "MOZa controleert de handtekening en opent ID@MOZa.",
+   "lead": "Loket VOG controleert de handtekening en opent ID@LoketVOG.",
    "punten": [
-    "MOZa weet nu dat er iemand namens Koffiezaak Noon is ingelogd, en herkent Bilal bij een volgende keer aan zijn pseudoniem voor MOZa.",
-    "ID@UWV kan MOZa niet openen. MOZa stuurt het door naar UWV."
+    "Loket VOG weet nu dat er iemand namens Koffiezaak Noon is ingelogd, en herkent Bilal bij een volgende keer aan zijn pseudoniem voor Loket VOG.",
+    "ID@Justis kan Loket VOG niet openen. Loket VOG stuurt het door naar Justis."
    ],
    "aannames": [],
    "vragen": [],
@@ -717,24 +718,25 @@
   },
   {
    "n": "16",
-   "kop": "Gegevens opvragen bij UWV",
+   "kop": "Aanvraag doorsturen naar Justis",
    "kenmerken": [
     "Dienstbemiddeling"
    ],
    "soort": [
-    "Bevraging",
-    "van MOZa-portaal naar UWV",
-    "#7a4f8c"
+    "Verzoek",
+    "van Loket VOG naar Justis",
+    "#b46504"
    ],
-   "lead": "MOZa vraagt de gegevens rechtstreeks op bij UWV, en stuurt ID@UWV mee.",
+   "lead": "Loket VOG stuurt de aanvraag rechtstreeks naar Justis, en stuurt ID@Justis mee.",
    "punten": [
+    "Bilal vult eerst op de website van Loket VOG de gegevens voor de aanvraag in. Dat staat niet als aparte stap in het schema.",
     "Dit gaat van systeem naar systeem (server-to-server). Het kan ook met een REST-API of met een doorverwijzing in de browser."
    ],
    "aannames": [],
    "vragen": [
     [
      "4",
-     "Welk koppelvlak gebruiken MOZa en UWV om de gegevens op te vragen, en staat dat in het afsprakenstelsel of spreken ze dat per dienst af?",
+     "Welk koppelvlak gebruiken de dienstbemiddelaar en de dienstaanbieder om gegevens uit te wisselen, en staat dat in het afsprakenstelsel of spreken ze dat per dienst af?",
      ""
     ]
    ],
@@ -743,19 +745,19 @@
   },
   {
    "n": "17",
-   "kop": "UWV opent ID@UWV",
+   "kop": "Justis opent ID@Justis",
    "kenmerken": [
     "Dienstbemiddeling"
    ],
    "soort": [
     "Eigen controle",
-    "van UWV",
+    "van Justis",
     "#7a4f8c"
    ],
-   "lead": "UWV controleert de handtekening en opent ID@UWV.",
+   "lead": "Justis controleert de handtekening en opent ID@Justis.",
    "punten": [
-    "UWV ziet het pseudoniem van Bilal, het KVK-nummer van Noon en dat Bilal gemachtigd is voor deze dienst.",
-    "Het is hetzelfde ID als wanneer Bilal rechtstreeks bij UWV inlogt. UWV herkent Bilal dus, ook als hij via MOZa komt."
+    "Justis ziet het pseudoniem van Bilal, het KVK-nummer van Noon en dat Bilal gemachtigd is voor deze dienst.",
+    "Het is hetzelfde ID als wanneer Bilal rechtstreeks bij Justis inlogt. Justis herkent Bilal dus, ook als hij via Loket VOG komt."
    ],
    "aannames": [],
    "vragen": [],
@@ -764,16 +766,16 @@
   },
   {
    "n": "18",
-   "kop": "Gegevens terug",
+   "kop": "Bevestiging terug",
    "kenmerken": [
     "Dienstbemiddeling"
    ],
    "soort": [
     "Resultaat",
-    "van UWV naar MOZa-portaal",
+    "van Justis naar Loket VOG",
     "#0e7c86"
    ],
-   "lead": "UWV stuurt de gegevens van Koffiezaak Noon terug naar MOZa.",
+   "lead": "Justis bevestigt aan Loket VOG dat de aanvraag van Koffiezaak Noon is ontvangen.",
    "punten": [],
    "aannames": [],
    "vragen": [],
@@ -782,16 +784,16 @@
   },
   {
    "n": "19",
-   "kop": "Gegevens op MOZa",
+   "kop": "Bevestiging voor Bilal",
    "kenmerken": [
     "Dienstbemiddeling"
    ],
    "soort": [
     "Resultaat",
-    "van MOZa-portaal naar Bilal Yılmaz",
+    "van Loket VOG naar Bilal Yılmaz",
     "#0e7c86"
    ],
-   "lead": "Bilal ziet op het MOZa-portaal de gegevens van Noon bij UWV.",
+   "lead": "Bilal ziet op de website van Loket VOG dat de aanvraag bij Justis is ontvangen.",
    "punten": [],
    "aannames": [],
    "vragen": [],
@@ -807,8 +809,8 @@
     "href": "eherkenning-dienstencatalogus.html",
     "soort": "Overzicht",
     "naam": "Dienstencatalogus eHerkenning",
-    "uitleg": "Dienstaanbieders, diensten, portaaldiensten en dienstbemiddelaars, en hoe deel 4, 5 en 6 daarin passen.",
-    "stappen": 6
+    "uitleg": "Dienstaanbieders, diensten, portaaldiensten en dienstbemiddelaars, en de drie manieren om bij een dienst te komen.",
+    "stappen": 7
    },
    {
     "href": "eherkenning-aansluiten.html",
@@ -835,7 +837,7 @@
     "href": "dienstbemiddeling-statisch.html",
     "soort": "Status onbekend",
     "naam": "Statische dienstbemiddeling: één dienstaanbieder",
-    "uitleg": "De dienstbemiddelaar regelt het inloggen voor één vaste dienst. Voorbeeld: MOZa voor een dienst van UWV.",
+    "uitleg": "De dienstbemiddelaar regelt het inloggen voor één vaste dienst. Voorbeeld: Loket VOG voor een dienst van Justis.",
     "stappen": 19
    },
    {
