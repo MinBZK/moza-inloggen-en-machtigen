@@ -12,12 +12,12 @@ Online: https://roadmap-moza.rijksapp.dev (ZAD-project `mr-7qd`). Het EBW-landsc
 |---|---|
 | `index.html` | De roadmap. Alle inhoud (sporen, releases, kaders, tabellen) staat als data bovenaan het script: `LANES`, `EXPERIENCE`, `WISHES`, `LOGIN_MATRIX`. |
 | `eherkenning.html` | Achtergrondpagina eHerkenning, met links naar: |
-| `eherkenning-aansluiten.html` | Deel 1: een dienstverlener sluit een dienst aan op eHerkenning (bestaande flow, met het landschap). |
-| `eherkenning-machtigen.html` | Deel 2: Karin neemt eHerkenning af en machtigt Bilal (bestaande flow). |
-| `eherkenning-dienstencatalogus.html` | Deel 3: de dienstencatalogus en hoe MOZa via een portaaldienst bemiddelt, vraag 4. |
-| `eherkenning-inloggen.html` | Deel 4: Bilal logt in bij een losse dienst (bestaande flow), vraag 12. |
-| `eherkenning-dienstbemiddeling.html` | Deel 5: conceptflow statische dienstbemiddeling, MOZa bemiddelt voor één dienst van UWV, vragen 24-28. |
-| `eherkenning-moza-portaal.html` | Deel 6: conceptflow dynamische dienstbemiddeling, MOZa-portaal (Berichtenbox) voor meerdere dienstaanbieders met SSO, vragen 29-34 en wat er met de eerdere vragen 13-23 is gebeurd. |
+| `eherkenning-dienstencatalogus.html` | Deel 1: de dienstencatalogus, de kaart bij deel 4, 5 en 6. Open vraag 1. |
+| `eherkenning-aansluiten.html` | Deel 2: een dienstverlener sluit een dienst aan op eHerkenning (bestaande flow, met het landschap). |
+| `eherkenning-machtigen.html` | Deel 3: Karin neemt eHerkenning af en machtigt Bilal (bestaande flow). |
+| `eherkenning-inloggen.html` | Deel 4: Bilal logt in bij een losse dienst, zonder dienstbemiddelaar (bestaande flow). Open vraag 2. |
+| `dienstbemiddeling-statisch.html` | Deel 5: statische dienstbemiddeling, één vaste dienst van één dienstaanbieder (status onbekend, voorbeeld Loket VOG en Justis). Open vraag 3 en 4. |
+| `dienstbemiddeling-dynamisch.html` | Deel 6: dynamische dienstbemiddeling, diensten van meerdere dienstaanbieders via een portaal met SSO (status onbekend, voorbeeld MOZa-portaal). Open vraag 3 en 4 komen hier terug. |
 | `ebw.html` | Achtergrondpagina EBW, met links naar: |
 | `european-business-wallet-landschap.html` | Schema EBW-landschap en vier presentaties (openbaar). |
 | `webuild.html` | Analyses van WE BUILD-use cases BU3, BU4 en BU6 (op basis van D2.1 en D4.1). |

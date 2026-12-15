@@ -25,18 +25,18 @@
       <nldd-link size="sm" href="eherkenning.html" start-icon="chevron-left" text="Terug naar eHerkenning: achtergrond"></nldd-link>
       <nldd-spacer size="24"></nldd-spacer>
       <nldd-title size="1">
-        <span slot="overline">eHerkenning · deel 1 · bestaande flow</span>
+        <span slot="overline">eHerkenning · deel 2 · bestaande flow</span>
         <h1>Dienstverlener sluit een dienst aan op eHerkenning</h1>
       </nldd-title>
       <nldd-spacer size="16"></nldd-spacer>
       <nldd-banner data-ai-disclaimer variant="warning" size="sm" icon="sparkles" text="Bij het maken van deze content is gebruikgemaakt van AI."></nldd-banner>
       <nldd-spacer size="16"></nldd-spacer>
-      <nldd-rich-text><p>Zo sluit een dienstverlener nu een dienst aan op het eHerkenningsstelsel, zodat ondernemers voor die dienst kunnen inloggen met eHerkenning. Voorbeeld: Justis registreert de dienst "VOG aanvragen".</p></nldd-rich-text>
+      <nldd-rich-text><p>Zo sluit een dienstverlener nu een dienst aan op het eHerkenningsstelsel, zodat ondernemers voor die dienst kunnen inloggen met eHerkenning. Voorbeeld: Justis registreert de dienst "VOG aanvragen voor nieuwe medewerker".</p></nldd-rich-text>
       <div id="opm-hint"></div>
     </nldd-simple-section>
 
     <nldd-simple-section background="base" id="landschap">
-      <nldd-title size="2"><h2>Hoe hangt het samen???</h2><p slot="supporting-text">Een ondernemer neemt eHerkenning af bij een leverancier, een dienstverlener kiest een herkenningsmakelaar. Elke herkenningsmakelaar werkt met alle leveranciers. Daardoor kan Karin, met een account bij Z login, net zo goed bij UWV als bij de Belastingdienst inloggen, en kan Yassin dat met een account bij Digidentity ook.</p></nldd-title>
+      <nldd-title size="2"><h2>Hoe hangt het samen?</h2><p slot="supporting-text">Een ondernemer neemt eHerkenning af bij een leverancier, een dienstverlener kiest een herkenningsmakelaar. Elke herkenningsmakelaar werkt met alle leveranciers. Daardoor kan Karin, met een account bij Z login, net zo goed bij UWV als bij de Belastingdienst inloggen, en kan Yassin dat met een account bij Digidentity ook.</p></nldd-title>
       <nldd-spacer size="16"></nldd-spacer>
       <div class="canvas" id="landschap-schema" role="img" aria-labelledby="ehl-titel ehl-uitleg">
 <svg viewBox="0 0 1280 700" xmlns="http://www.w3.org/2000/svg">
@@ -349,12 +349,12 @@
       ],
       [
        "ServiceName",
-       "VOG aanvragen",
+       "VOG aanvragen voor nieuwe medewerker",
        "Dienstnaam"
       ],
       [
        "ServiceDescription",
-       "Aanvragen van een Verklaring Omtrent het Gedrag",
+       "Aanvragen van een Verklaring Omtrent het Gedrag voor een nieuwe medewerker",
        "Dienstomschrijving"
       ],
       [
@@ -400,7 +400,7 @@
     "van Dienstencatalogus",
     "#7a4f8c"
    ],
-   "lead": "De dienst wordt geregistreerd in de dienstencatalogus: Justis staat er nu in als dienstaanbieder, met \"VOG aanvragen\" als dienst.",
+   "lead": "De dienst wordt geregistreerd in de dienstencatalogus: Justis staat er nu in als dienstaanbieder, met \"VOG aanvragen voor nieuwe medewerker\" als dienst.",
    "punten": [
     "Dit is het diagram van [Dienstencatalogus eHerkenning](eherkenning-dienstencatalogus.html), met daarin gemarkeerd waar Justis en de nieuwe dienst nu staan. Klik op het diagram om het groter te bekijken.",
     "De [dienstencatalogus](eherkenning-dienstencatalogus.html) is het centrale register van alle diensten die op het eHerkenningsstelsel zijn aangesloten. Per dienst staat er onder andere in welke dienstverlener de dienst aanbiedt, wat de dienst is en welk betrouwbaarheidsniveau nodig is.",
@@ -436,6 +436,13 @@
   "sub": "in 6 presentaties",
   "items": [
    {
+    "href": "eherkenning-dienstencatalogus.html",
+    "soort": "Overzicht",
+    "naam": "Dienstencatalogus eHerkenning",
+    "uitleg": "Dienstaanbieders, diensten, portaaldiensten en dienstbemiddelaars, en de drie manieren om bij een dienst te komen.",
+    "stappen": 7
+   },
+   {
     "href": "eherkenning-aansluiten.html",
     "soort": "Bestaande flow",
     "naam": "Dienstverlener sluit een dienst aan op eHerkenning",
@@ -450,32 +457,25 @@
     "stappen": 11
    },
    {
-    "href": "eherkenning-dienstencatalogus.html",
-    "soort": "Overzicht",
-    "naam": "Dienstencatalogus eHerkenning",
-    "uitleg": "Dienstaanbieders, diensten, portaaldiensten en dienstbemiddelaars, en hoe MOZa via een portaaldienst bemiddelt.",
-    "stappen": 6
-   },
-   {
     "href": "eherkenning-inloggen.html",
     "soort": "Bestaande flow",
     "naam": "Bilal logt in bij een losse dienst",
-    "uitleg": "Inloggen bij het werkgeversportaal van UWV: makelaar, leverancier, machtigingen en de assertion.",
+    "uitleg": "Inloggen bij Justis om een VOG aan te vragen: makelaar, leverancier, machtigingen en de assertion.",
     "stappen": 13
    },
    {
-    "href": "eherkenning-dienstbemiddeling.html",
-    "soort": "Conceptflow",
-    "naam": "Dienstbemiddeling voor één dienst (statisch)",
-    "uitleg": "MOZa bemiddelt voor één dienst van UWV: één verklaring met een deel voor UWV en een deel voor MOZa.",
+    "href": "dienstbemiddeling-statisch.html",
+    "soort": "Status onbekend",
+    "naam": "Statische dienstbemiddeling: één dienstaanbieder",
+    "uitleg": "De dienstbemiddelaar regelt het inloggen voor één vaste dienst. Voorbeeld: Loket VOG voor een dienst van Justis.",
     "stappen": 19
    },
    {
-    "href": "eherkenning-moza-portaal.html",
-    "soort": "Conceptflow",
-    "naam": "MOZa-portaal via dienstbemiddeling voor meerdere diensten (dynamisch)",
-    "uitleg": "Eerst inloggen op MOZa zelf; bij het openen van de Berichtenbox met SSO één verzoek voor de berichtendiensten van alle dienstaanbieders.",
-    "stappen": 24
+    "href": "dienstbemiddeling-dynamisch.html",
+    "soort": "Status onbekend",
+    "naam": "Dynamische dienstbemiddeling: meerdere dienstaanbieders",
+    "uitleg": "De dienstbemiddelaar is een portaal voor diensten van meerdere dienstaanbieders, met één keer inloggen (SSO). Voorbeeld: het MOZa-portaal.",
+    "stappen": 23
    }
   ]
  }

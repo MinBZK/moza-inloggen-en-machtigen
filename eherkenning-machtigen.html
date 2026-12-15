@@ -25,7 +25,7 @@
       <nldd-link size="sm" href="eherkenning.html" start-icon="chevron-left" text="Terug naar eHerkenning: achtergrond"></nldd-link>
       <nldd-spacer size="24"></nldd-spacer>
       <nldd-title size="1">
-        <span slot="overline">eHerkenning · deel 2 · bestaande flow</span>
+        <span slot="overline">eHerkenning · deel 3 · bestaande flow</span>
         <h1>Karin neemt eHerkenning af en machtigt Bilal</h1>
       </nldd-title>
       <nldd-spacer size="16"></nldd-spacer>
@@ -275,7 +275,7 @@
     "van Karin Jansen naar Leverancier Z login",
     "#2d7a46"
    ],
-   "lead": "Karin wil Bilal machtigen om namens Koffiezaak Noon bepaalde diensten te gebruiken, bijvoorbeeld VOG aanvragen.",
+   "lead": "Karin wil Bilal machtigen om namens Koffiezaak Noon bepaalde diensten te gebruiken, bijvoorbeeld \"VOG aanvragen voor nieuwe medewerker\" van Justis.",
    "punten": [],
    "aannames": [],
    "vragen": [],
@@ -329,17 +329,17 @@
      "rijen": [
       [
        "Justis",
-       "VOG aanvragen",
+       "VOG aanvragen voor nieuwe medewerker",
        "Vereist niveau EH3"
       ],
       [
-       "UWV",
-       "werkgeversportaal",
+       "Belastingdienst",
+       "Belastingaangifte doen",
        "Vereist niveau EH3"
       ],
       [
        "RVO",
-       "Vergunning aanvragen",
+       "Subsidie aanvragen",
        "Vereist niveau EH3"
       ],
       [
@@ -405,7 +405,7 @@
       ],
       [
        "Diensten",
-       "VOG aanvragen (Justis) en werkgeversportaal (UWV)",
+       "VOG aanvragen voor nieuwe medewerker (Justis) en Belastingaangifte doen (Belastingdienst)",
        ""
       ]
      ]
@@ -429,9 +429,10 @@
     "Elke leverancier houdt een machtigingenregister bij. Daarin staat per machtiging:",
     "wie gemachtigd is (Bilal Yılmaz)",
     "namens welk bedrijf (Koffiezaak Noon)",
-    "voor welke diensten (VOG aanvragen, werkgeversportaal van UWV)",
+    "voor welke diensten (\"VOG aanvragen voor nieuwe medewerker\" van Justis en \"Belastingaangifte doen\" van de Belastingdienst)",
+    "Voor \"Subsidie aanvragen\" van RVO machtigt Karin Bilal niet. Daar kan hij dus niet namens Noon inloggen.",
     "**Gebruikt bij het inloggen**",
-    "Wanneer Bilal later inlogt bij het werkgeversportaal van UWV, raadpleegt Z login dit register om te controleren of hij namens Noon gemachtigd is (zie [Bilal logt in bij een losse dienst](eherkenning-inloggen.html), stap 10)."
+    "Wanneer Bilal later inlogt bij Justis om een VOG aan te vragen, raadpleegt Z login dit register om te controleren of hij namens Noon gemachtigd is (zie [Bilal logt in bij een losse dienst](eherkenning-inloggen.html), stap 10)."
    ],
    "aannames": [],
    "vragen": [],
@@ -443,6 +444,13 @@
   "titel": "eHerkenning en MOZa",
   "sub": "in 6 presentaties",
   "items": [
+   {
+    "href": "eherkenning-dienstencatalogus.html",
+    "soort": "Overzicht",
+    "naam": "Dienstencatalogus eHerkenning",
+    "uitleg": "Dienstaanbieders, diensten, portaaldiensten en dienstbemiddelaars, en de drie manieren om bij een dienst te komen.",
+    "stappen": 7
+   },
    {
     "href": "eherkenning-aansluiten.html",
     "soort": "Bestaande flow",
@@ -458,32 +466,25 @@
     "stappen": 11
    },
    {
-    "href": "eherkenning-dienstencatalogus.html",
-    "soort": "Overzicht",
-    "naam": "Dienstencatalogus eHerkenning",
-    "uitleg": "Dienstaanbieders, diensten, portaaldiensten en dienstbemiddelaars, en hoe MOZa via een portaaldienst bemiddelt.",
-    "stappen": 6
-   },
-   {
     "href": "eherkenning-inloggen.html",
     "soort": "Bestaande flow",
     "naam": "Bilal logt in bij een losse dienst",
-    "uitleg": "Inloggen bij het werkgeversportaal van UWV: makelaar, leverancier, machtigingen en de assertion.",
+    "uitleg": "Inloggen bij Justis om een VOG aan te vragen: makelaar, leverancier, machtigingen en de assertion.",
     "stappen": 13
    },
    {
-    "href": "eherkenning-dienstbemiddeling.html",
-    "soort": "Conceptflow",
-    "naam": "Dienstbemiddeling voor één dienst (statisch)",
-    "uitleg": "MOZa bemiddelt voor één dienst van UWV: één verklaring met een deel voor UWV en een deel voor MOZa.",
+    "href": "dienstbemiddeling-statisch.html",
+    "soort": "Status onbekend",
+    "naam": "Statische dienstbemiddeling: één dienstaanbieder",
+    "uitleg": "De dienstbemiddelaar regelt het inloggen voor één vaste dienst. Voorbeeld: Loket VOG voor een dienst van Justis.",
     "stappen": 19
    },
    {
-    "href": "eherkenning-moza-portaal.html",
-    "soort": "Conceptflow",
-    "naam": "MOZa-portaal via dienstbemiddeling voor meerdere diensten (dynamisch)",
-    "uitleg": "Eerst inloggen op MOZa zelf; bij het openen van de Berichtenbox met SSO één verzoek voor de berichtendiensten van alle dienstaanbieders.",
-    "stappen": 24
+    "href": "dienstbemiddeling-dynamisch.html",
+    "soort": "Status onbekend",
+    "naam": "Dynamische dienstbemiddeling: meerdere dienstaanbieders",
+    "uitleg": "De dienstbemiddelaar is een portaal voor diensten van meerdere dienstaanbieders, met één keer inloggen (SSO). Voorbeeld: het MOZa-portaal.",
+    "stappen": 23
    }
   ]
  }
