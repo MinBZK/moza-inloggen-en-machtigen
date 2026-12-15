@@ -15,10 +15,10 @@
     .canvas { overflow-x: auto; border-radius: var(--primitives-corner-radius-md, 12px); }
     .canvas > svg { display: block; width: 100%; min-width: 960px; height: auto; }
     .canvas text { font-family: "RijksSans", system-ui, sans-serif; }
-    /* Deel 3 in het klein: hetzelfde papieren canvas, smaller en zonder minimale breedte */
-    .deel3-mini { max-width: 560px; border-radius: var(--primitives-corner-radius-md, 12px); overflow: hidden; }
-    .deel3-mini > svg { display: block; width: 100%; height: auto; }
-    .deel3-mini text { font-family: "RijksSans", system-ui, sans-serif; }
+    /* Deel 1 in het klein: hetzelfde papieren canvas, smaller en zonder minimale breedte */
+    .deel1-mini { max-width: 560px; border-radius: var(--primitives-corner-radius-md, 12px); overflow: hidden; }
+    .deel1-mini > svg { display: block; width: 100%; height: auto; }
+    .deel1-mini text { font-family: "RijksSans", system-ui, sans-serif; }
   </style>
 </head>
 <body>
@@ -39,12 +39,12 @@
       <div id="opm-hint"></div>
     </nldd-simple-section>
 
-    <nldd-simple-section background="base" id="plek-in-deel-3">
-      <nldd-title size="2"><h2>Waar zit dit in de dienstencatalogus?</h2><p slot="supporting-text">Dit is het schema van deel 3 in het klein. Wat op deze pagina wordt uitgewerkt, is uitgelicht.</p></nldd-title>
+    <nldd-simple-section background="base" id="plek-in-deel-1">
+      <nldd-title size="2"><h2>Waar zit dit in de dienstencatalogus?</h2><p slot="supporting-text">Dit is het schema van deel 1 in het klein. Wat op deze pagina wordt uitgewerkt, is uitgelicht.</p></nldd-title>
       <nldd-spacer size="16"></nldd-spacer>
-      <div class="deel3-mini">
+      <div class="deel1-mini">
 <svg viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mini4-titel mini4-uitleg">
-  <title id="mini4-titel">Deel 3 in het klein: waar dit deel in de dienstencatalogus zit</title>
+  <title id="mini4-titel">Deel 1 in het klein: waar dit deel in de dienstencatalogus zit</title>
   <desc id="mini4-uitleg">Bovenaan de dienstaanbieders en de dienstbemiddelaars, onderaan de diensten. Uitgelicht: de gebruiker gaat rechtstreeks naar een dienst van de dienstaanbieder zelf, zonder dienstbemiddelaar.</desc>
   <defs><marker id="mini4-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker><marker id="mini4-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0e7c86"/></marker><marker id="mini4-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b46504"/></marker></defs>
   <rect width="640" height="330" fill="#fff"/>
@@ -63,7 +63,7 @@
 </svg>
       </div>
       <nldd-spacer size="12"></nldd-spacer>
-      <nldd-rich-text><p>Deel 4 is de route <strong>zonder dienstbemiddelaar</strong>: Bilal logt rechtstreeks in bij de dienstaanbieder. In dit deel is dat UWV. UWV staat niet in het schema, maar heeft dezelfde plek als RVO, de Belastingdienst en Justis. Het hele schema staat in <a href="eherkenning-dienstencatalogus.html">deel 3, de dienstencatalogus</a>.</p></nldd-rich-text>
+      <nldd-rich-text><p>Deel 4 is de route <strong>zonder dienstbemiddelaar</strong>: Bilal logt rechtstreeks in bij de dienstaanbieder. In dit deel is dat UWV. UWV staat niet in het schema, maar heeft dezelfde plek als RVO, de Belastingdienst en Justis. Het hele schema staat in <a href="eherkenning-dienstencatalogus.html">deel 1, de dienstencatalogus</a>.</p></nldd-rich-text>
     </nldd-simple-section>
 
     <nldd-simple-section id="stappen">
@@ -529,6 +529,13 @@
   "sub": "in 6 presentaties",
   "items": [
    {
+    "href": "eherkenning-dienstencatalogus.html",
+    "soort": "Overzicht",
+    "naam": "Dienstencatalogus eHerkenning",
+    "uitleg": "Dienstaanbieders, diensten, portaaldiensten en dienstbemiddelaars, en hoe deel 4, 5 en 6 daarin passen.",
+    "stappen": 6
+   },
+   {
     "href": "eherkenning-aansluiten.html",
     "soort": "Bestaande flow",
     "naam": "Dienstverlener sluit een dienst aan op eHerkenning",
@@ -541,13 +548,6 @@
     "naam": "Karin neemt eHerkenning af en machtigt Bilal",
     "uitleg": "Een account voor Karin en voor Bilal, en een machtiging voor diensten uit de dienstencatalogus.",
     "stappen": 11
-   },
-   {
-    "href": "eherkenning-dienstencatalogus.html",
-    "soort": "Overzicht",
-    "naam": "Dienstencatalogus eHerkenning",
-    "uitleg": "Dienstaanbieders, diensten, portaaldiensten en dienstbemiddelaars, en hoe deel 4, 5 en 6 daarin passen.",
-    "stappen": 6
    },
    {
     "href": "eherkenning-inloggen.html",
