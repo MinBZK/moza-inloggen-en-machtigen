@@ -116,7 +116,7 @@
       <nldd-list appearance="box-tinted" type="navigation" aria-label="Routes uit het schema, uitgewerkt in deel 4, 5 en 6">
         <nldd-list-item href="eherkenning-inloggen.html">
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell text="**Deel 4. Bilal logt in bij een losse dienst**" supporting-text="Geen dienstbemiddelaar. In het schema: de pijlen van een dienstaanbieder naar zijn eigen diensten (toelichting 4). In deel 4 is UWV de dienstaanbieder."></nldd-text-cell>
+          <nldd-text-cell text="**Deel 4. Bilal logt in bij een losse dienst**" supporting-text="Geen dienstbemiddelaar. In het schema: de pijlen van een dienstaanbieder naar zijn eigen diensten (toelichting 4). In deel 4 vraagt Bilal rechtstreeks bij Justis een VOG aan voor een nieuwe medewerker."></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-icon-cell icon="chevron-right" color="secondary" size="20"></nldd-icon-cell>
         </nldd-list-item>
@@ -128,7 +128,7 @@
         </nldd-list-item>
         <nldd-list-item href="dienstbemiddeling-dynamisch.html">
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell text="**Deel 6. Dynamische dienstbemiddeling: meerdere dienstaanbieders**" supporting-text="Een dienstbemiddelaar met een portaal voor diensten van meerdere dienstaanbieders. In het schema: MOZa met de portaaldienst MOZa-portaal (toelichting 3 en 7). In deel 6 zijn UWV, RVO en de Belastingdienst de dienstaanbieders."></nldd-text-cell>
+          <nldd-text-cell text="**Deel 6. Dynamische dienstbemiddeling: meerdere dienstaanbieders**" supporting-text="Een dienstbemiddelaar met een portaal voor diensten van meerdere dienstaanbieders. In het schema: MOZa met de portaaldienst MOZa-portaal (toelichting 3 en 7). In deel 6 zijn RVO, de Belastingdienst en Justis de dienstaanbieders, met dezelfde diensten als in het schema."></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-icon-cell icon="chevron-right" color="secondary" size="20"></nldd-icon-cell>
         </nldd-list-item>
@@ -251,10 +251,10 @@
    "lead": "Een portaal kan diensten van meerdere dienstaanbieders aanbieden, als de partij achter het portaal zich aansluit als dienstbemiddelaar. Dat is geval 3 uit het afsprakenstelsel: hetzelfde portaal wordt namens meer dan één dienstverlener aangeboden.",
    "punten": [
     "Zie [Aansluiten als dienstbemiddelaar | Afsprakenstelsel eToegang](https://afsprakenstelsel.etoegang.nl/Startpagina/as/aansluiten-als-dienstbemiddelaar).",
-    "De regel uit toelichting 2 (PortalForService alleen voor diensten van dezelfde dienstaanbieder) blijft gelden voor eigen diensten. De diensten van andere dienstaanbieders legt de catalogus vast als bemiddeling: Dienst@MOZa bemiddelt Dienst@UWV.",
+    "De regel uit toelichting 2 (PortalForService alleen voor diensten van dezelfde dienstaanbieder) blijft gelden voor eigen diensten. De diensten van andere dienstaanbieders legt de catalogus vast als bemiddeling: Dienst@MOZa bemiddelt Dienst@Justis.",
     "**Dienstaanbieder en dienstbemiddelaar**",
     "De dienstaanbieder, bijvoorbeeld de Belastingdienst, blijft eigenaar van de dienst en kan die ook zelf blijven aanbieden. MOZa is voor die dienst dienstbemiddelaar, geen dienstaanbieder.",
-    "Bilal kan dus rechtstreeks bij de dienstaanbieder inloggen of via MOZa. In beide gevallen krijgt de dienstaanbieder zijn eigen ID van Bilal (zoals ID@UWV)."
+    "Bilal kan dus rechtstreeks bij de dienstaanbieder inloggen of via MOZa. In beide gevallen krijgt de dienstaanbieder zijn eigen ID van Bilal (zoals ID@Justis)."
    ],
    "aannames": [],
    "vragen": [],
@@ -341,7 +341,7 @@
     "**Hoe het werkt**",
     "Bilal logt één keer in op het MOZa-portaal.",
     "Daarna vraagt MOZa met SSO in één verzoek een inlog aan voor alle aangesloten diensten. De leverancier controleert dan per dienst of Bilal gemachtigd is.",
-    "Elke dienstaanbieder waarvoor Bilal gemachtigd is, krijgt een eigen versleuteld ID (zoals ID@UWV). MOZa krijgt ID@MOZa.",
+    "Elke dienstaanbieder waarvoor Bilal gemachtigd is, krijgt een eigen versleuteld ID (zoals ID@Justis). MOZa krijgt ID@MOZa.",
     "Stap voor stap uitgewerkt: [Dynamische dienstbemiddeling: meerdere dienstaanbieders](dienstbemiddeling-dynamisch.html).",
     "**Voorwaarde**",
     "Het OIN van MOZa moet op de lijst met toegestane dienstbemiddelaars staan (zie toelichting 5)."
@@ -381,7 +381,7 @@
     "href": "eherkenning-inloggen.html",
     "soort": "Bestaande flow",
     "naam": "Bilal logt in bij een losse dienst",
-    "uitleg": "Inloggen bij het werkgeversportaal van UWV: makelaar, leverancier, machtigingen en de assertion.",
+    "uitleg": "Inloggen bij Justis om een VOG aan te vragen: makelaar, leverancier, machtigingen en de assertion.",
     "stappen": 13
    },
    {
