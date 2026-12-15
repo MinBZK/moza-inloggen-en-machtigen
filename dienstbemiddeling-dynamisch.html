@@ -31,6 +31,8 @@
       <nldd-spacer size="16"></nldd-spacer>
       <nldd-banner data-ai-disclaimer variant="warning" size="sm" icon="sparkles" text="Bij het maken van deze content is gebruikgemaakt van AI."></nldd-banner>
       <nldd-spacer size="16"></nldd-spacer>
+      <nldd-banner variant="warning" icon="exclamation-triangle" text="Eigen interpretatie, nog niet geverifieerd" supporting-text="Deze plaat is een eigen interpretatie van de gebruikte bronnen. Of die interpretatie klopt, moet nog worden geverifieerd. Beschouw de informatie op deze plaat daarom als aannames, niet als definitieve waarheid."></nldd-banner>
+      <nldd-spacer size="16"></nldd-spacer>
       <nldd-rich-text><p>Bij <strong>dynamische</strong> dienstbemiddeling treedt de dienstbemiddelaar op als portaal voor diensten van meerdere dienstaanbieders. Met SSO (single sign-on) hoeft de gebruiker maar één keer in te loggen.</p>
 <p>In dit voorbeeld logt Bilal Yılmaz, werknemer van Koffiezaak Noon, in op het MOZa-portaal. Daarna ziet hij in één overzicht de gegevens van alle aangesloten dienstaanbieders waarvoor hij namens Noon gemachtigd is. De basis staat op <a href="dienstbemiddeling-statisch.html">Statische dienstbemiddeling</a>.</p></nldd-rich-text>
       <div id="opm-hint"></div>
@@ -41,7 +43,6 @@
       <nldd-spacer size="12"></nldd-spacer>
       <nldd-rich-text><ul>
 <li><strong>Twee fasen.</strong> Eerst logt Bilal in op het MOZa-portaal zelf (fase A). Daarna vraagt MOZa met SSO in één keer een inlog aan namens alle dienstaanbieders (fase B). Bilal logt maar één keer in.</li>
-<li><strong>MOZa heeft een portaaldienst.</strong> Voor de portaaldienst "MOZa-portaal" wordt geen machtiging geregistreerd: in fase A stelt Z login alleen vast wie Bilal is.</li>
 <li><strong>De diensten lopen via dienstbemiddeling.</strong> Per dienst legt de dienstencatalogus vast dat MOZa mag bemiddelen. Elke dienstaanbieder beslist daar zelf over.</li>
 <li><strong>Eén verklaring, een ID per partij.</strong> MOZa krijgt ID@MOZa, en elke dienstaanbieder waarvoor Bilal gemachtigd is een eigen versleuteld ID, zoals ID@UWV. Elke partij kan alleen haar eigen ID openen.</li>
 <li><strong>MOZa haalt de gegevens op.</strong> MOZa stuurt elke dienstaanbieder zijn eigen ID server-to-server en zet de gegevens in één overzicht.</li>
