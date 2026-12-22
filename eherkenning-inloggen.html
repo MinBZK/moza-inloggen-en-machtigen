@@ -15,6 +15,10 @@
     .canvas { overflow-x: auto; border-radius: var(--primitives-corner-radius-md, 12px); }
     .canvas > svg { display: block; width: 100%; min-width: 960px; height: auto; }
     .canvas text { font-family: "RijksSans", system-ui, sans-serif; }
+    /* Deel 1 in het klein: hetzelfde papieren canvas, smaller en zonder minimale breedte */
+    .deel1-mini { max-width: 560px; border-radius: var(--primitives-corner-radius-md, 12px); overflow: hidden; }
+    .deel1-mini > svg { display: block; width: 100%; height: auto; }
+    .deel1-mini text { font-family: "RijksSans", system-ui, sans-serif; }
   </style>
 </head>
 <body>
@@ -31,11 +35,38 @@
       <nldd-spacer size="16"></nldd-spacer>
       <nldd-banner data-ai-disclaimer variant="warning" size="sm" icon="sparkles" text="Bij het maken van deze content is gebruikgemaakt van AI."></nldd-banner>
       <nldd-spacer size="16"></nldd-spacer>
-      <nldd-rich-text><p>Zo werkt inloggen met eHerkenning nu bij één dienst: het werkgeversportaal van UWV. Deze pagina beschrijft de huidige situatie en is de basis voor de conceptflows <a href="eherkenning-dienstbemiddeling.html">Dienstbemiddeling voor één dienst</a> en <a href="eherkenning-moza-portaal.html">MOZa-portaal via dienstbemiddeling voor meerdere diensten</a>.</p></nldd-rich-text>
+      <nldd-rich-text><p>Zo werkt inloggen met eHerkenning nu bij één dienst. Voorbeeld: Bilal Yılmaz, werknemer van Koffiezaak Noon, logt in bij Justis om een VOG (Verklaring Omtrent het Gedrag) aan te vragen voor een nieuwe medewerker. Er zit geen dienstbemiddelaar tussen. Dit is de basis voor <a href="dienstbemiddeling-statisch.html">Statische dienstbemiddeling: één dienstaanbieder</a> (deel 5) en <a href="dienstbemiddeling-dynamisch.html">Dynamische dienstbemiddeling: meerdere dienstaanbieders</a> (deel 6).</p></nldd-rich-text>
       <div id="opm-hint"></div>
     </nldd-simple-section>
 
-    <nldd-simple-section background="base" id="stappen">
+    <nldd-simple-section background="base" id="plek-in-deel-1">
+      <nldd-title size="2"><h2>Waar zit dit in de dienstencatalogus?</h2><p slot="supporting-text">Dit is het schema van deel 1 in het klein. Wat op deze pagina wordt uitgewerkt, is uitgelicht.</p></nldd-title>
+      <nldd-spacer size="16"></nldd-spacer>
+      <div class="deel1-mini">
+<svg viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mini4-titel mini4-uitleg">
+  <title id="mini4-titel">Deel 1 in het klein: waar dit deel in de dienstencatalogus zit</title>
+  <desc id="mini4-uitleg">Bovenaan de dienstaanbieders en de dienstbemiddelaars, onderaan de diensten. Uitgelicht: de gebruiker gaat rechtstreeks naar een dienst van de dienstaanbieder zelf, zonder dienstbemiddelaar.</desc>
+  <defs><marker id="mini4-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker><marker id="mini4-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0e7c86"/></marker><marker id="mini4-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b46504"/></marker></defs>
+  <rect width="640" height="330" fill="#fff"/>
+  <rect x="8" y="8" width="372" height="92" rx="12" fill="#f5f5f5" stroke="#ccc"/><text x="194" y="29" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Dienstaanbieders</text>
+  <rect x="392" y="8" width="240" height="92" rx="12" fill="#f5f5f5" stroke="#ccc"/><text x="512" y="29" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Dienstbemiddelaars</text>
+  <rect x="8" y="132" width="624" height="190" rx="12" fill="#fff" stroke="#bbb"/><text x="560" y="155" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Diensten</text>
+  <rect x="18" y="46" width="108" height="38" rx="8" fill="#fff" stroke="#666"/><text x="72" y="70" font-size="13" font-weight="700" fill="#333" text-anchor="middle">RVO</text>
+  <rect x="26" y="172" width="92" height="34" rx="17" fill="#fff" stroke="#666"/><text x="72" y="194" font-size="13" font-weight="400" fill="#333" text-anchor="middle">dienst</text>
+  <rect x="140" y="46" width="108" height="38" rx="8" fill="#fff" stroke="#666"/><text x="194" y="70" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Belastingdienst</text>
+  <rect x="148" y="172" width="92" height="34" rx="17" fill="#fff" stroke="#666"/><text x="194" y="194" font-size="13" font-weight="400" fill="#333" text-anchor="middle">dienst</text>
+  <rect x="262" y="46" width="108" height="38" rx="8" fill="#fff" stroke="#666"/><text x="316" y="70" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Justis</text>
+  <rect x="270" y="172" width="92" height="34" rx="17" fill="#fff" stroke="#666"/><text x="316" y="194" font-size="13" font-weight="400" fill="#333" text-anchor="middle">dienst</text>
+  <g><path d="M72 84V168" stroke="#444" stroke-width="2.4" fill="none" marker-end="url(#mini4-4)"/><path d="M194 84V168" stroke="#444" stroke-width="2.4" fill="none" marker-end="url(#mini4-4)"/><path d="M316 84V168" stroke="#444" stroke-width="2.4" fill="none" marker-end="url(#mini4-4)"/></g>
+  <g opacity="0.22"><rect x="402" y="46" width="106" height="38" rx="8" fill="#fff" stroke="#0e7c86" stroke-width="2"/><text x="455" y="62" font-size="12" font-weight="700" fill="#333" text-anchor="middle">Loket</text><text x="455" y="77" font-size="12" font-weight="400" fill="#333" text-anchor="middle">VOG</text><path d="M455 84V116H384V189H366" stroke="#0e7c86" stroke-width="2.4" fill="none" marker-end="url(#mini4-5)"/></g>
+  <g opacity="0.22"><rect x="518" y="46" width="104" height="38" rx="8" fill="#fff" stroke="#b46504" stroke-width="2"/><text x="570" y="70" font-size="13" font-weight="700" fill="#333" text-anchor="middle">MOZa</text><path d="M620 84V270H494" stroke="#b46504" stroke-width="2.4" fill="none" marker-end="url(#mini4-6)"/><rect x="20" y="248" width="472" height="44" rx="22" fill="#fff" stroke="#b46504" stroke-width="2"/><text x="256" y="275" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Portaaldienst &quot;MOZa-portaal&quot;</text><path d="M72 248V210" stroke="#b46504" stroke-width="2.4" fill="none" marker-end="url(#mini4-6)"/><path d="M194 248V210" stroke="#b46504" stroke-width="2.4" fill="none" marker-end="url(#mini4-6)"/><path d="M316 248V210" stroke="#b46504" stroke-width="2.4" fill="none" marker-end="url(#mini4-6)"/></g>
+</svg>
+      </div>
+      <nldd-spacer size="12"></nldd-spacer>
+      <nldd-rich-text><p>Deel 4 is de route <strong>zonder dienstbemiddelaar</strong>: Bilal logt rechtstreeks in bij de dienstaanbieder. In dit deel is dat Justis, met de dienst "VOG aanvragen voor nieuwe medewerker". Het hele schema staat in <a href="eherkenning-dienstencatalogus.html">deel 1, de dienstencatalogus</a>.</p></nldd-rich-text>
+    </nldd-simple-section>
+
+    <nldd-simple-section id="stappen">
       <nldd-title size="2"><h2>Van klik tot ingelogd</h2><p slot="supporting-text">Klik op een stap of presenteer de stappen, voor de uitleg en de open vragen. Groen gestippeld is wat een persoon doet, grijs een vraag aan de gebruiker, oranje een verzoek, blauw de (versleutelde) verklaring, paars een eigen controle en turquoise het resultaat.</p></nldd-title>
       <nldd-spacer size="16"></nldd-spacer>
       <nldd-button id="presenteer-stappen" appearance="neutral-tinted" size="sm" start-icon="desk-with-screen" text="Presenteer de stappen (Shift+P)"
@@ -44,7 +75,7 @@
       <div class="canvas" id="inloggen-schema" role="img" aria-labelledby="inloggen-titel inloggen-uitleg">
 <svg viewBox="0 0 1280 962" xmlns="http://www.w3.org/2000/svg">
   <title id="inloggen-titel">Volgordediagram: Bilal logt in bij een losse dienst</title>
-  <desc id="inloggen-uitleg">Stap 1: Bilal Yılmaz naar Herkenningsmakelaar, klikt op &quot;Inloggen werkgeversportaal met eHerkenning&quot;. Stap 2: Herkenningsmakelaar naar Bilal Yılmaz, Verzoek aan Bilal: selecteer je leverancier. Stap 3: Bilal Yılmaz naar Herkenningsmakelaar, Bilal selecteert zijn leverancier. Stap 4: Herkenningsmakelaar naar Leverancier Z login, Anoniem inlogverzoek. Stap 5: Leverancier Z login naar Bilal Yılmaz, Verzoek aan Bilal: vul gebruikersnaam en wachtwoord in. Stap 6: Bilal Yılmaz naar Leverancier Z login, Bilal logt in met zijn accountgegevens van Z login. Stap 7: Leverancier Z login, Controle betrouwbaarheidsniveau. Stap 8: Leverancier Z login naar Bilal Yılmaz, Verzoek aan Bilal: namens welk bedrijf wil je inloggen?. Stap 9: Bilal Yılmaz naar Leverancier Z login, Bilal selecteert Koffiezaak Noon. Stap 10: Leverancier Z login, Controle machtiging. Stap 11: Leverancier Z login naar Herkenningsmakelaar, Versleutelde assertion. Stap 12: Herkenningsmakelaar naar UWV, Makelaar geeft het bericht ongeopend door aan UWV. Stap 13: UWV naar Bilal Yılmaz, Bilal krijgt toegang tot het werkgeversportaal.</desc>
+  <desc id="inloggen-uitleg">Stap 1: Bilal Yılmaz naar Herkenningsmakelaar, kiest &quot;VOG aanvragen voor nieuwe medewerker&quot; en klikt op &quot;Inloggen met eHerkenning&quot;. Stap 2: Herkenningsmakelaar naar Bilal Yılmaz, Verzoek aan Bilal: selecteer je leverancier. Stap 3: Bilal Yılmaz naar Herkenningsmakelaar, Bilal selecteert zijn leverancier. Stap 4: Herkenningsmakelaar naar Leverancier Z login, Anoniem inlogverzoek. Stap 5: Leverancier Z login naar Bilal Yılmaz, Verzoek aan Bilal: vul gebruikersnaam en wachtwoord in. Stap 6: Bilal Yılmaz naar Leverancier Z login, Bilal logt in met zijn accountgegevens van Z login. Stap 7: Leverancier Z login, Controle betrouwbaarheidsniveau. Stap 8: Leverancier Z login naar Bilal Yılmaz, Verzoek aan Bilal: namens welk bedrijf wil je inloggen?. Stap 9: Bilal Yılmaz naar Leverancier Z login, Bilal selecteert Koffiezaak Noon. Stap 10: Leverancier Z login, Controle machtiging. Stap 11: Leverancier Z login naar Herkenningsmakelaar, Versleutelde assertion. Stap 12: Herkenningsmakelaar naar Justis, Makelaar geeft het bericht ongeopend door aan Justis. Stap 13: Justis naar Bilal Yılmaz, Bilal krijgt toegang en kan de VOG aanvragen.</desc>
   <defs>
     <pattern id="inloggen-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#eef0f3" stroke-width="1"/></pattern>
     <marker id="inloggen-0e7c86" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0e7c86"/></marker>
@@ -61,15 +92,15 @@
   <circle cx="63" cy="48" r="16" fill="oklch(0.859 0.091 308.6)"/>
   <svg x="47" y="32" width="32" height="32" viewBox="0 0 264 264"><clipPath id="inloggen-bilal"><circle cx="132" cy="132" r="132"/></clipPath><image href="avatars/bilal.svg" width="264" height="280" clip-path="url(#inloggen-bilal)"/></svg>
   <text x="193" y="45" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Bilal Yılmaz</text>
-  <text x="193" y="63" font-size="11.5" fill="#555" text-anchor="middle">werknemer, op de website van UWV</text>
+  <text x="193" y="63" font-size="11.5" fill="#555" text-anchor="middle">werknemer, op de website van Justis</text>
   <path d="M485 78V950" stroke="#bbb" stroke-dasharray="4 4"/>
   <rect x="345" y="18" width="280" height="60" rx="10" fill="#dae8fc" stroke="#6c8ebf"/>
-  <text x="485" y="45" font-size="13" font-weight="700" fill="#333" text-anchor="middle">UWV</text>
+  <text x="485" y="45" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Justis</text>
   <text x="485" y="63" font-size="11.5" fill="#555" text-anchor="middle">dienstverlener</text>
   <path d="M795 78V950" stroke="#bbb" stroke-dasharray="4 4"/>
   <rect x="655" y="18" width="280" height="60" rx="10" fill="#ffe6cc" stroke="#d79b00"/>
   <text x="795" y="45" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Herkenningsmakelaar</text>
-  <text x="795" y="63" font-size="11.5" fill="#555" text-anchor="middle">bijv. Digidentity, gekozen door UWV</text>
+  <text x="795" y="63" font-size="11.5" fill="#555" text-anchor="middle">gekozen door Justis</text>
   <path d="M1105 78V950" stroke="#bbb" stroke-dasharray="4 4"/>
   <rect x="965" y="18" width="280" height="60" rx="10" fill="#fff2cc" stroke="#d6b656"/>
   <text x="1105" y="45" font-size="13" font-weight="700" fill="#333" text-anchor="middle">Leverancier Z login</text>
@@ -77,8 +108,8 @@
   <rect data-stap="1" x="161" y="94" width="648" height="52" fill="transparent"/>
   <path data-stap="1" d="M193 132H791" stroke="#2d7a46" stroke-width="1.8" fill="none" stroke-dasharray="6 4" marker-end="url(#inloggen-2d7a46)"/>
   <circle data-stap="1" cx="175" cy="132" r="12" fill="#2d7a46"/><text data-stap="1" x="175" y="136" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">1</text>
-  <text data-stap="1" x="485" y="110" font-size="11.5" fill="#2d7a46" text-anchor="middle">klikt op &quot;Inloggen werkgeversportaal met</text>
-  <text data-stap="1" x="485" y="124" font-size="11.5" fill="#2d7a46" text-anchor="middle">eHerkenning&quot;</text>
+  <text data-stap="1" x="485" y="110" font-size="11.5" fill="#2d7a46" text-anchor="middle">kiest &quot;VOG aanvragen voor nieuwe medewerker&quot;</text>
+  <text data-stap="1" x="485" y="124" font-size="11.5" fill="#2d7a46" text-anchor="middle">en klikt op &quot;Inloggen met eHerkenning&quot;</text>
   <rect data-stap="2" x="161" y="182" width="648" height="38" fill="transparent"/>
   <path data-stap="2" d="M777 206H179" stroke="#666666" stroke-width="1.8" fill="none" marker-end="url(#inloggen-666666)"/>
   <circle data-stap="2" cx="795" cy="206" r="12" fill="#666666"/><text data-stap="2" x="795" y="210" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">2</text>
@@ -124,30 +155,29 @@
   <path data-stap="12" d="M777 848H489" stroke="#1f5fa8" stroke-width="1.8" fill="none" marker-end="url(#inloggen-1f5fa8)"/>
   <circle data-stap="12" cx="795" cy="848" r="12" fill="#1f5fa8"/><text data-stap="12" x="795" y="852" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">12</text>
   <text data-stap="12" x="640" y="826" font-size="11.5" fill="#1f5fa8" text-anchor="middle">Makelaar geeft het bericht ongeopend door aan</text>
-  <text data-stap="12" x="640" y="840" font-size="11.5" fill="#1f5fa8" text-anchor="middle">UWV</text>
+  <text data-stap="12" x="640" y="840" font-size="11.5" fill="#1f5fa8" text-anchor="middle">Justis</text>
   <rect data-stap="13" x="161" y="898" width="338" height="38" fill="transparent"/>
   <path data-stap="13" d="M467 922H179" stroke="#0e7c86" stroke-width="1.8" fill="none" marker-end="url(#inloggen-0e7c86)"/>
   <circle data-stap="13" cx="485" cy="922" r="12" fill="#0e7c86"/><text data-stap="13" x="485" y="926" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">13</text>
-  <text data-stap="13" x="330" y="914" font-size="11.5" fill="#0e7c86" text-anchor="middle">Bilal krijgt toegang tot het werkgeversportaal</text>
+  <text data-stap="13" x="330" y="914" font-size="11.5" fill="#0e7c86" text-anchor="middle">Bilal krijgt toegang en kan de VOG aanvragen</text>
 </svg>
       </div>
     </nldd-simple-section>
 
-
-    <nldd-simple-section id="open-vragen">
-      <nldd-title size="2"><h2>Open vragen</h2><p slot="supporting-text">De vragen zijn over alle delen heen doorgenummerd. Hier de nieuwe vragen van dit deel; eerder gestelde vragen staan bij de stap waar ze weer terugkomen.</p></nldd-title>
+    <nldd-simple-section background="base" id="open-vragen">
+      <nldd-title size="2"><h2>Open vragen</h2><p slot="supporting-text">De open vragen zijn over alle delen heen doorgenummerd, vanaf 1.</p></nldd-title>
       <nldd-spacer size="16"></nldd-spacer>
       <nldd-list appearance="box-tinted" aria-label="Open vragen">
         <nldd-list-item>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
-          <nldd-text-cell vertical-alignment="top" width="48px" text="**V12**"></nldd-text-cell>
+          <nldd-text-cell vertical-alignment="top" width="120px" text="**Open vraag 2**"></nldd-text-cell>
           <nldd-spacer-cell size="12"></nldd-spacer-cell>
           <nldd-text-cell text="**Wat zijn de privacyoverwegingen achter een apart PseudoID per dienstaanbieder, en hoe zwaar wegen die? (Bijv.: zo kan niet worden achterhaald voor welke diensten Bilal allemaal gemachtigd is. Waarom is dat belangrijk?)**" supporting-text="Stap 11: Assertion en PseudoID"></nldd-text-cell>
         </nldd-list-item>
       </nldd-list>
     </nldd-simple-section>
 
-    <nldd-simple-section background="base" id="bronnen">
+    <nldd-simple-section id="bronnen">
       <nldd-title size="3"><h3>Bronnen</h3></nldd-title>
       <nldd-spacer size="8"></nldd-spacer>
       <nldd-rich-text>
@@ -188,7 +218,7 @@
     "van Bilal Yılmaz naar Herkenningsmakelaar",
     "#2d7a46"
    ],
-   "lead": "Bilal klikt op de website van UWV op \"Inloggen werkgeversportaal met eHerkenning\".",
+   "lead": "Bilal kiest op de website van Justis de dienst \"VOG aanvragen voor nieuwe medewerker\" en klikt op \"Inloggen met eHerkenning\".",
    "punten": [],
    "aannames": [],
    "vragen": [],
@@ -256,17 +286,17 @@
      "rijen": [
       [
        "ServiceProvider",
-       "UWV",
+       "Justis",
        "Dienstverlener"
       ],
       [
        "ServiceName",
-       "werkgeversportaal",
+       "VOG aanvragen voor nieuwe medewerker",
        "Dienstnaam"
       ],
       [
        "ServiceID",
-       "Service_ABC123",
+       "Service_123",
        "Dienstcode"
       ],
       [
@@ -413,18 +443,18 @@
    "punten": [
     "De leverancier maakt een PseudoID aan voor Bilal en stelt een assertion (verklaring) op dat:",
     "PseudoID1234 gemachtigd is namens KVK-nummer1234",
-    "voor het \"werkgeversportaal van UWV\"",
+    "voor de dienst \"VOG aanvragen voor nieuwe medewerker\" van Justis",
     "en dat de identiteit van deze gebruiker is gecontroleerd op het vereiste betrouwbaarheidsniveau (EH3).",
-    "De assertion gaat naar de makelaar. Die kan het bericht niet ontsleutelen en geeft het ongeopend door aan UWV.",
-    "UWV kan het bericht wel ontsleutelen en weet nu dat Bilal inderdaad mag inloggen.",
+    "De assertion gaat naar de makelaar. Die kan het bericht niet ontsleutelen en geeft het ongeopend door aan Justis.",
+    "Justis kan het bericht wel ontsleutelen en weet nu dat Bilal inderdaad mag inloggen.",
     "**PseudoID per dienstaanbieder**",
-    "Het PseudoID is een pseudoniem: UWV kan Bilal bij een volgende inlog herkennen, maar krijgt geen nummer waarmee andere partijen hem ook kennen.",
+    "Het PseudoID is een pseudoniem: Justis kan Bilal bij een volgende inlog herkennen, maar krijgt geen nummer waarmee andere partijen hem ook kennen.",
     "Het PseudoID is uniek per dienstaanbieder: logt Bilal in bij een andere dienstaanbieder, dan krijgt hij een ander PseudoID. Bij elke inlog bij dezelfde dienstaanbieder is het PseudoID wel steeds hetzelfde."
    ],
    "aannames": [],
    "vragen": [
     [
-     "12",
+     "2",
      "Wat zijn de privacyoverwegingen achter een apart PseudoID per dienstaanbieder, en hoe zwaar wegen die? (Bijv.: zo kan niet worden achterhaald voor welke diensten Bilal allemaal gemachtigd is. Waarom is dat belangrijk?)",
      ""
     ]
@@ -449,7 +479,7 @@
       ],
       [
        "ServiceID",
-       "Service_ABC123",
+       "Service_123",
        "Voor welke dienst(en) gemachtigd"
       ]
      ]
@@ -459,16 +489,16 @@
   },
   {
    "n": "12",
-   "kop": "Doorgeven aan UWV",
+   "kop": "Doorgeven aan Justis",
    "kenmerken": [
     "Bestaande flow"
    ],
    "soort": [
     "Verklaring",
-    "van Herkenningsmakelaar naar UWV",
+    "van Herkenningsmakelaar naar Justis",
     "#1f5fa8"
    ],
-   "lead": "De makelaar geeft het bericht ongeopend door aan UWV.",
+   "lead": "De makelaar geeft het bericht ongeopend door aan Justis.",
    "punten": [],
    "aannames": [],
    "vragen": [],
@@ -483,10 +513,10 @@
    ],
    "soort": [
     "Resultaat",
-    "van UWV naar Bilal Yılmaz",
+    "van Justis naar Bilal Yılmaz",
     "#0e7c86"
    ],
-   "lead": "Bilal krijgt toegang tot het werkgeversportaal.",
+   "lead": "Bilal krijgt toegang en kan de VOG aanvragen.",
    "punten": [],
    "aannames": [],
    "vragen": [],
@@ -498,6 +528,13 @@
   "titel": "eHerkenning en MOZa",
   "sub": "in 6 presentaties",
   "items": [
+   {
+    "href": "eherkenning-dienstencatalogus.html",
+    "soort": "Overzicht",
+    "naam": "Dienstencatalogus eHerkenning",
+    "uitleg": "Dienstaanbieders, diensten, portaaldiensten en dienstbemiddelaars, en de drie manieren om bij een dienst te komen.",
+    "stappen": 7
+   },
    {
     "href": "eherkenning-aansluiten.html",
     "soort": "Bestaande flow",
@@ -513,32 +550,25 @@
     "stappen": 11
    },
    {
-    "href": "eherkenning-dienstencatalogus.html",
-    "soort": "Overzicht",
-    "naam": "Dienstencatalogus eHerkenning",
-    "uitleg": "Dienstaanbieders, diensten, portaaldiensten en dienstbemiddelaars, en hoe MOZa via een portaaldienst bemiddelt.",
-    "stappen": 6
-   },
-   {
     "href": "eherkenning-inloggen.html",
     "soort": "Bestaande flow",
     "naam": "Bilal logt in bij een losse dienst",
-    "uitleg": "Inloggen bij het werkgeversportaal van UWV: makelaar, leverancier, machtigingen en de assertion.",
+    "uitleg": "Inloggen bij Justis om een VOG aan te vragen: makelaar, leverancier, machtigingen en de assertion.",
     "stappen": 13
    },
    {
-    "href": "eherkenning-dienstbemiddeling.html",
-    "soort": "Conceptflow",
-    "naam": "Dienstbemiddeling voor één dienst (statisch)",
-    "uitleg": "MOZa bemiddelt voor één dienst van UWV: één verklaring met een deel voor UWV en een deel voor MOZa.",
+    "href": "dienstbemiddeling-statisch.html",
+    "soort": "Status onbekend",
+    "naam": "Statische dienstbemiddeling: één dienstaanbieder",
+    "uitleg": "De dienstbemiddelaar regelt het inloggen voor één vaste dienst. Voorbeeld: Loket VOG voor een dienst van Justis.",
     "stappen": 19
    },
    {
-    "href": "eherkenning-moza-portaal.html",
-    "soort": "Conceptflow",
-    "naam": "MOZa-portaal via dienstbemiddeling voor meerdere diensten (dynamisch)",
-    "uitleg": "Eerst inloggen op MOZa zelf; bij het openen van de Berichtenbox met SSO één verzoek voor de berichtendiensten van alle dienstaanbieders.",
-    "stappen": 24
+    "href": "dienstbemiddeling-dynamisch.html",
+    "soort": "Status onbekend",
+    "naam": "Dynamische dienstbemiddeling: meerdere dienstaanbieders",
+    "uitleg": "De dienstbemiddelaar is een portaal voor diensten van meerdere dienstaanbieders, met één keer inloggen (SSO). Voorbeeld: het MOZa-portaal.",
+    "stappen": 23
    }
   ]
  }
