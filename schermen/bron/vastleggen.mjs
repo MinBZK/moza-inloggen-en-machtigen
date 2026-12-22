@@ -10,8 +10,11 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1.25, colorScheme: 'light' });
 await page.goto(`http://localhost:8905/schermen/bron/${bron.includes('.html') ? bron : bron + '.html'}`, { waitUntil: 'networkidle' });
 await page.waitForTimeout(800);
-// Zo hoog als de inhoud: tot onder de footer (niet langer, anders blijft er wit over)
-const hoogte = await page.evaluate(() => Math.ceil(document.querySelector('nldd-page-footer')?.getBoundingClientRect().bottom || 800));
+// Zo hoog als de inhoud: tot onder de footer, of zonder footer (e-mail, zoekmachine) tot onder de inhoud plus marge
+const hoogte = await page.evaluate(() => {
+  const f = document.querySelector('nldd-page-footer');
+  return Math.ceil(f ? f.getBoundingClientRect().bottom : Math.max(...[...document.getElementById('inhoud').children].map(e => e.getBoundingClientRect().bottom)) + 56);
+});
 await page.setViewportSize({ width: 1280, height: Math.min(hoogte, 1000) });
 await page.waitForTimeout(300);
 const maat = page.viewportSize();
